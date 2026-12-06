@@ -14,6 +14,34 @@ export const apps: AppItem[] = [
     status: "published",
   },
   {
+    id: "app-plantix",
+    title: { en: "Plantix", te: "ప్లాంటిక్స్" },
+    description: {
+      en: "Take a photo of an affected crop and get instant pest and disease diagnosis with treatment suggestions.",
+      te: "ప్రభావిత పంట ఫోటో తీయండి మరియు చీడపీడలు, వ్యాధుల తక్షణ నిర్ధారణతో పాటు చికిత్స సూచనలు పొందండి.",
+    },
+    category: { en: "Crop health", te: "పంట ఆరోగ్యం" },
+    platform: "Android & iOS",
+    officialUrl: "https://plantix.net",
+    downloadUrl:
+      "https://play.google.com/store/apps/details?id=com.peat.GartenBank&hl=en&utm_medium=web_farmer&utm_source=plantix_web&referrer=utm_medium%3Dweb_farmer%26utm_source%3Dplantix_web",
+    status: "published",
+  },
+  {
+    id: "app-damini",
+    title: { en: "Damini: Lightning Alert", te: "దామిని: పిడుగుల హెచ్చరిక" },
+    description: {
+      en: "Developed by IITM-Pune, this app tracks lightning activity across India and alerts you when strikes are within 20 km and 40 km of your location, with safety precautions.",
+      te: "IITM-పుణే అభివృద్ధి చేసిన ఈ యాప్ భారతదేశం అంతటా పిడుగుల కార్యకలాపాలను ట్రాక్ చేస్తుంది మరియు మీ స్థానానికి 20 కి.మీ మరియు 40 కి.మీ పరిధిలో పిడుగులు పడినప్పుడు భద్రతా జాగ్రత్తలతో హెచ్చరిస్తుంది.",
+    },
+    category: { en: "Weather & safety", te: "వాతావరణం & భద్రత" },
+    platform: "Android",
+    officialUrl: "https://www.tropmet.res.in",
+    downloadUrl:
+      "https://play.google.com/store/apps/details?id=com.lightening.app.damini&hl=en_IN",
+    status: "published",
+  },
+  {
     id: "app-kisan-suvidha",
     title: { en: "Kisan Suvidha", te: "కిసాన్ సువిధ" },
     description: {
@@ -59,18 +87,6 @@ export const apps: AppItem[] = [
     category: { en: "Market", te: "మార్కెట్" },
     platform: "Android",
     officialUrl: "https://agrimarket.gov.in",
-    status: "published",
-  },
-  {
-    id: "app-plantix",
-    title: { en: "Plantix", te: "ప్లాంటిక్స్" },
-    description: {
-      en: "Take a photo of a affected crop and get instant pest and disease diagnosis with treatment suggestions.",
-      te: "ప్రభావిత పంట ఫోటో తీయండి మరియు చీడపీడలు, వ్యాధుల తక్షణ నిర్ధారణతో పాటు చికిత్స సూచనలు పొందండి.",
-    },
-    category: { en: "Crop health", te: "పంట ఆరోగ్యం" },
-    platform: "Android & iOS",
-    officialUrl: "https://plantix.net",
     status: "published",
   },
   {

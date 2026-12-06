@@ -21,6 +21,8 @@ export function EventCard({ event, locale, labels, now }: EventCardProps) {
   const past = isPastDate(event.endDate ?? event.eventDate, now);
   const title = pick(locale, event.title);
   const description = pick(locale, event.description);
+  const webpageUrl = event.officialUrl ?? event.registrationUrl;
+  const place = [event.district, event.state].filter(Boolean).join(", ");
 
   return (
     <article className="group flex h-full gap-4 rounded-2xl border border-line bg-white p-5 transition hover:border-leaf/40 hover:shadow-[0_16px_36px_-24px_rgba(23,77,53,0.55)]">
@@ -41,7 +43,18 @@ export function EventCard({ event, locale, labels, now }: EventCardProps) {
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="flex items-start justify-between gap-2">
           <h3 className="text-base font-semibold leading-snug text-forest-dark">
-            {title}
+            {webpageUrl ? (
+              <a
+                href={webpageUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="transition hover:text-leaf hover:underline"
+              >
+                {title}
+              </a>
+            ) : (
+              title
+            )}
           </h3>
           <Badge
             tone={past ? "muted" : "leaf"}
@@ -60,19 +73,32 @@ export function EventCard({ event, locale, labels, now }: EventCardProps) {
             <MapPin className="size-3.5 text-leaf" aria-hidden />
             {event.location}
           </span>
-          {event.district ? (
-            <span className="text-muted/80">{event.district}</span>
-          ) : null}
-          {event.registrationUrl ? (
-            <a
-              href={event.registrationUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="ml-auto inline-flex items-center gap-1 font-semibold text-forest transition hover:text-leaf"
-            >
-              {labels.register}
-              <ArrowUpRight className="size-3.5" aria-hidden />
-            </a>
+          {place ? <span className="text-muted/80">{place}</span> : null}
+          {event.officialUrl || event.registrationUrl ? (
+            <span className="ml-auto flex flex-wrap items-center gap-3">
+              {event.officialUrl ? (
+                <a
+                  href={event.officialUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 font-semibold text-forest transition hover:text-leaf"
+                >
+                  {labels.officialLink}
+                  <ArrowUpRight className="size-3.5" aria-hidden />
+                </a>
+              ) : null}
+              {event.registrationUrl ? (
+                <a
+                  href={event.registrationUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 font-semibold text-forest transition hover:text-leaf"
+                >
+                  {labels.register}
+                  <ArrowUpRight className="size-3.5" aria-hidden />
+                </a>
+              ) : null}
+            </span>
           ) : null}
         </div>
       </div>

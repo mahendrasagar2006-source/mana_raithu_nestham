@@ -20,7 +20,9 @@ export interface EventItem {
   endDate?: string;
   location: string;
   district: string;
+  state?: string;
   imageUrl?: string;
+  officialUrl?: string;
   registrationUrl?: string;
   status: ContentStatus;
 }

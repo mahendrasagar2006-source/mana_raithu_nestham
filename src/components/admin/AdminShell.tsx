@@ -7,7 +7,6 @@ import {
   CalendarDays,
   ExternalLink,
   Globe2,
-  GraduationCap,
   Landmark,
   LayoutDashboard,
   LogOut,
@@ -28,7 +27,6 @@ const iconMap: Record<string, LucideIcon> = {
   websites: Globe2,
   "farmer-stories": Sprout,
   schemes: Landmark,
-  learning: GraduationCap,
 };
 
 type NavItem = {

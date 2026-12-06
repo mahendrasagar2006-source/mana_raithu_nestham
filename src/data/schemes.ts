@@ -39,7 +39,7 @@ export const schemes: SchemeItem[] = [
       en: "Per-acre investment support credited before the season to help purchase seeds, fertilizer and other inputs.",
       te: "సీజన్‌కు ముందు ఎకరాకు పెట్టుబడి మద్దతు, విత్తనాలు, ఎరువులు మరియు ఇతర ఇన్‌పుట్‌ల కొనుగోలుకు సహాయం.",
     },
-    applicationUrl: "https://rythubandhu.telangana.gov.in",
+    applicationUrl: "https://www.myscheme.gov.in/schemes/rythu-bandhu",
     status: "published",
   },
   {
@@ -58,7 +58,7 @@ export const schemes: SchemeItem[] = [
       en: "Seasonal financial support to help farmers invest in cultivation and reduce dependence on informal credit.",
       te: "సాగులో పెట్టుబడి పెట్టడానికి మరియు అనధికారిక రుణాలపై ఆధారపడటం తగ్గించడానికి సీజనల్ ఆర్థిక మద్దతు.",
     },
-    applicationUrl: "https://agri.ap.gov.in",
+    applicationUrl: "https://www.myscheme.gov.in/schemes/ysr-rythu-bharosa",
     status: "published",
   },
   {
@@ -131,28 +131,6 @@ export const schemes: SchemeItem[] = [
     status: "published",
   },
   {
-    id: "scheme-enam",
-    title: { en: "e-NAM", te: "ఇ-నామ్" },
-    description: {
-      en: "National Agriculture Market that connects mandis online so farmers can reach more buyers.",
-      te: "రైతులు ఎక్కువ మంది కొనుగోలుదారులను చేరుకోగలిగేలా మండీలను ఆన్‌లైన్‌లో అనుసంధానించే జాతీయ వ్యవసాయ మార్కెట్.",
-    },
-    department: {
-      en: "Ministry of Agriculture & Farmers Welfare",
-      te: "వ్యవసాయ మరియు రైతు సంక్షేమ మంత్రిత్వ శాఖ",
-    },
-    eligibility: {
-      en: "Farmers registered with participating mandis and APMCs.",
-      te: "పాల్గొనే మండీలు మరియు APMCలలో నమోదైన రైతులు.",
-    },
-    benefits: {
-      en: "Online price discovery, transparent transactions and access to buyers beyond the local mandi.",
-      te: "ఆన్‌లైన్ ధరల నిర్ణయం, పారదర్శక లావాదేవీలు మరియు స్థానిక మండీకి బయటి కొనుగోలుదారులకు ప్రవేశం.",
-    },
-    applicationUrl: "https://www.enam.gov.in",
-    status: "published",
-  },
-  {
     id: "scheme-smam",
     title: {
       en: "Sub-Mission on Agricultural Mechanization",
@@ -175,6 +153,78 @@ export const schemes: SchemeItem[] = [
       te: "యంత్రాలకు సబ్సిడీ మద్దతు మరియు యంత్రాన్ని కొనకుండానే ఉపయోగించే అవకాశం.",
     },
     applicationUrl: "https://agrimachinery.nic.in",
+    status: "published",
+  },
+  {
+    id: "scheme-enam",
+    title: { en: "e-NAM", te: "ఇ-నామ్" },
+    description: {
+      en: "National Agriculture Market that connects mandis online so farmers can reach more buyers.",
+      te: "రైతులు ఎక్కువ మంది కొనుగోలుదారులను చేరుకోగలిగేలా మండీలను ఆన్‌లైన్‌లో అనుసంధానించే జాతీయ వ్యవసాయ మార్కెట్.",
+    },
+    department: {
+      en: "Ministry of Agriculture & Farmers Welfare",
+      te: "వ్యవసాయ మరియు రైతు సంక్షేమ మంత్రిత్వ శాఖ",
+    },
+    eligibility: {
+      en: "Farmers registered with participating mandis and APMCs.",
+      te: "పాల్గొనే మండీలు మరియు APMCలలో నమోదైన రైతులు.",
+    },
+    benefits: {
+      en: "Online price discovery, transparent transactions and access to buyers beyond the local mandi.",
+      te: "ఆన్‌లైన్ ధరల నిర్ణయం, పారదర్శక లావాదేవీలు మరియు స్థానిక మండీకి బయటి కొనుగోలుదారులకు ప్రవేశం.",
+    },
+    applicationUrl: "https://enam.gov.in/web/",
+    status: "published",
+  },
+  {
+    id: "scheme-pmksy",
+    title: {
+      en: "Pradhan Mantri Krishi Sinchayee Yojana",
+      te: "ప్రధాన మంత్రి కృషి సించాయి యోజన",
+    },
+    description: {
+      en: "Irrigation programme working to provide water to every field and improve on-farm water use efficiency.",
+      te: "ప్రతి పొలానికి నీరు అందించడం మరియు పొలంలో నీటి వినియోగ సామర్థ్యాన్ని మెరుగుపరచడం లక్ష్యంగా పనిచేసే నీటిపారుదల కార్యక్రమం.",
+    },
+    department: {
+      en: "Ministry of Agriculture & Farmers Welfare",
+      te: "వ్యవసాయ మరియు రైతు సంక్షేమ మంత్రిత్వ శాఖ",
+    },
+    eligibility: {
+      en: "Farmers with agricultural land, with support for micro-irrigation and water-saving equipment as per state norms.",
+      te: "వ్యవసాయ భూమి ఉన్న రైతులు, రాష్ట్ర నిబంధనల ప్రకారం సూక్ష్మ నీటిపారుదల మరియు నీరు ఆదా చేసే పరికరాలకు మద్దతు.",
+    },
+    benefits: {
+      en: "Subsidy for drip and sprinkler irrigation, better water use efficiency and support for drought-prone areas.",
+      te: "బిందు మరియు తుంపర నీటిపారుదలకు సబ్సిడీ, మెరుగైన నీటి వినియోగ సామర్థ్యం మరియు ఎండ ప్రాంతాలకు మద్దతు.",
+    },
+    applicationUrl: "https://pmksy.gov.in",
+    status: "published",
+  },
+  {
+    id: "scheme-agri-infra-fund",
+    title: {
+      en: "Agriculture Infrastructure Fund",
+      te: "వ్యవసాయ మౌలిక సదుపాయాల నిధి",
+    },
+    description: {
+      en: "Financing facility for post-harvest management infrastructure and community farming assets.",
+      te: "పంట తర్వాత నిర్వహణ మౌలిక సదుపాయాలు మరియు సామూహిక వ్యవసాయ ఆస్తుల కోసం ఆర్థిక సౌకర్యం.",
+    },
+    department: {
+      en: "Ministry of Agriculture & Farmers Welfare",
+      te: "వ్యవసాయ మరియు రైతు సంక్షేమ మంత్రిత్వ శాఖ",
+    },
+    eligibility: {
+      en: "Farmers, farmer producer organisations, cooperatives, agri-entrepreneurs and startups as per scheme norms.",
+      te: "పథకం నిబంధనల ప్రకారం రైతులు, రైతు ఉత్పత్తిదారుల సంఘాలు, సహకార సంఘాలు, వ్యవసాయ వ్యవస్థాపకులు మరియు స్టార్టప్‌లు.",
+    },
+    benefits: {
+      en: "Medium to long-term debt financing with interest subvention and credit guarantee support.",
+      te: "వడ్డీ రాయితీ మరియు రుణ హామీ మద్దతుతో మధ్య నుండి దీర్ఘకాలిక రుణ ఆర్థిక సహాయం.",
+    },
+    applicationUrl: "https://agriinfra.dac.gov.in",
     status: "published",
   },
 ];

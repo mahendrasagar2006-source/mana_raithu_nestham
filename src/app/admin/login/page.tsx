@@ -43,8 +43,8 @@ export default async function AdminLoginPage({
             Mana Raithu Nestham
           </h1>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-ivory/75">
-            Keep farmers informed with trusted events, schemes, learning
-            material and reviewed daily agriculture news in Telugu and English.
+            Keep farmers informed with trusted events, schemes and reviewed
+            daily agriculture news in Telugu and English.
           </p>
         </div>
 

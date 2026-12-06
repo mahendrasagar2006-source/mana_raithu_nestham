@@ -20,7 +20,9 @@ create table if not exists public.events (
   end_date timestamptz,
   location text not null default '',
   district text not null default '',
+  state text not null default '',
   image_url text,
+  official_url text,
   registration_url text,
   status text not null default 'draft'
     check (status in ('draft', 'published', 'archived')),

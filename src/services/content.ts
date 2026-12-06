@@ -1,7 +1,6 @@
 import { apps } from "@/data/apps";
 import { events } from "@/data/events";
 import { farmers } from "@/data/farmers";
-import { learning } from "@/data/learning";
 import { news } from "@/data/news";
 import { schemes } from "@/data/schemes";
 import { websites } from "@/data/websites";
@@ -10,7 +9,6 @@ import type {
   AppItem,
   EventItem,
   FarmerStoryItem,
-  LearningItem,
   Locale,
   LocalizedText,
   NewsItem,
@@ -21,7 +19,6 @@ import type {
   AppRow,
   EventRow,
   FarmerStoryRow,
-  LearningRow,
   NewsRow,
   SchemeRow,
   WebsiteRow,
@@ -59,7 +56,9 @@ export async function getEvents(): Promise<EventItem[]> {
     endDate: row.end_date ?? undefined,
     location: row.location ?? "",
     district: row.district ?? "",
+    state: row.state ?? undefined,
     imageUrl: row.image_url ?? undefined,
+    officialUrl: row.official_url ?? undefined,
     registrationUrl: row.registration_url ?? undefined,
     status: row.status,
   }));
@@ -190,30 +189,6 @@ export async function getFarmerStories(): Promise<FarmerStoryItem[]> {
   }));
 }
 
-export async function getLearning(): Promise<LearningItem[]> {
-  const supabase = await createSupabaseServerClient();
-  if (!supabase) return learning;
-
-  const { data, error } = await supabase
-    .from("learning_resources")
-    .select("*")
-    .eq("status", "published")
-    .order("created_at", { ascending: false });
-
-  if (error || !data) return learning;
-
-  return (data as LearningRow[]).map((row) => ({
-    id: row.id,
-    title: localized(row.title),
-    description: localized(row.description),
-    contentType: row.content_type ?? "article",
-    cropCategory: localized(row.crop_category, "General"),
-    videoUrl: row.video_url ?? undefined,
-    articleContent: row.article_content ?? undefined,
-    status: row.status,
-  }));
-}
-
 export function sortEventsByDate(
   items: EventItem[],
   direction: "asc" | "desc" = "asc",
@@ -222,6 +197,38 @@ export function sortEventsByDate(
     (a, b) => new Date(a.eventDate).getTime() - new Date(b.eventDate).getTime(),
   );
   return direction === "asc" ? sorted : sorted.reverse();
+}
+
+const TELUGU_STATES = new Set([
+  "telangana",
+  "andhra pradesh",
+  "andhra",
+  "ap",
+  "ts",
+]);
+
+function isTeluguState(state: string | undefined): boolean {
+  return state ? TELUGU_STATES.has(state.trim().toLowerCase()) : false;
+}
+
+/**
+ * Upcoming events are shown Telugu-state (Telangana / Andhra Pradesh) first,
+ * then all other states, and by nearest date within each group.
+ */
+export function sortEventsByPriority(
+  items: EventItem[],
+  direction: "asc" | "desc" = "asc",
+): EventItem[] {
+  return [...items].sort((a, b) => {
+    const statePriority =
+      Number(isTeluguState(b.state)) - Number(isTeluguState(a.state));
+
+    if (statePriority !== 0) return statePriority;
+
+    const dateDiff =
+      new Date(a.eventDate).getTime() - new Date(b.eventDate).getTime();
+    return direction === "asc" ? dateDiff : -dateDiff;
+  });
 }
 
 export function sortNewsByDate(items: NewsItem[]): NewsItem[] {

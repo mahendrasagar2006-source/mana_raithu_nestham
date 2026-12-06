@@ -24,6 +24,17 @@ export const websites: WebsiteItem[] = [
     status: "published",
   },
   {
+    id: "web-kisan-suvidha",
+    title: { en: "Kisan Suvidha", te: "కిసాన్ సువిధ" },
+    description: {
+      en: "Official farmer portal for weather, market prices, plant protection, soil health and government scheme information.",
+      te: "వాతావరణం, మార్కెట్ ధరలు, మొక్కల రక్షణ, నేల ఆరోగ్యం మరియు ప్రభుత్వ పథకాల సమాచారం కోసం అధికారిక రైతు పోర్టల్.",
+    },
+    category: { en: "Information", te: "సమాచారం" },
+    officialUrl: "https://kisansuvidha.gov.in/",
+    status: "published",
+  },
+  {
     id: "web-imd",
     title: { en: "India Meteorological Department", te: "భారత వాతావరణ శాఖ" },
     description: {

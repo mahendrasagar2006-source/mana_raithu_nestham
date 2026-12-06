@@ -2,7 +2,7 @@
   "site": {
     "name": "Mana Raithu Nestham",
     "tagline": "A digital home for farmers",
-    "description": "Agricultural events, useful apps, daily news, government schemes and learning resources for the farming community of Telangana and Andhra Pradesh."
+    "description": "Agricultural events, useful apps, daily news and government schemes for the farming community of Telangana and Andhra Pradesh."
   },
   "nav": {
     "home": "Home",
@@ -11,7 +11,6 @@
     "farmers": "Farmer Corner",
     "news": "Daily News",
     "schemes": "Schemes",
-    "learning": "Learning",
     "about": "About"
   },
   "footer": {
@@ -44,12 +43,13 @@
     "free": "Free entry",
     "languageNote": "Available in Telugu and English",
     "whatsappShare": "Share on WhatsApp",
-    "officialLink": "Official link"
+    "officialLink": "Official link",
+    "officialPage": "Official page"
   },
   "home": {
     "eyebrow": "Telangana • Andhra Pradesh",
     "title": "Empowering farmers through information and technology",
-    "subtitle": "One platform for agricultural events, useful apps, daily news, government schemes and practical learning for the farming community.",
+    "subtitle": "One platform for agricultural events, useful apps, daily news and government schemes for the farming community.",
     "primaryCta": "Explore events",
     "secondaryCta": "Read latest news",
     "trustLine": "Updated by our community team, with news reviewed before publishing.",
@@ -65,8 +65,6 @@
     "schemesDesc": "Benefits, eligibility and official application links.",
     "farmersTitle": "Farmer success stories",
     "farmersDesc": "Real experiences and innovative practices from our community.",
-    "learningTitle": "Learning center",
-    "learningDesc": "Simple guides on crops, soil, pests, irrigation and more.",
     "communityTitle": "Built by the community, for the community",
     "communityDesc": "Mana Raithu Nestham connects farmers with reliable information, opportunities and each other. Our team reviews every update before it reaches you.",
     "communityCta": "Read about us"
@@ -98,11 +96,6 @@
       "title": "Government Schemes",
       "subtitle": "Central and state government schemes with eligibility, benefits and official application links.",
       "empty": "No schemes have been published yet."
-    },
-    "learning": {
-      "title": "Learning Center",
-      "subtitle": "Practical crop guides, pest management, soil health and irrigation knowledge for better yields.",
-      "empty": "No learning resources have been published yet."
     }
   },
   "regions": {
@@ -110,11 +103,6 @@
     "andhra-pradesh": "Andhra Pradesh",
     "national": "National",
     "international": "International"
-  },
-  "learningTypes": {
-    "guide": "Crop guide",
-    "article": "Article",
-    "video": "Video"
   },
   "filters": {
     "region": "Region",

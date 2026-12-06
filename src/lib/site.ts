@@ -10,5 +10,5 @@ export const siteConfig = {
   phone: "+91 90000 00000",
   regions: "Telangana & Andhra Pradesh",
   description:
-    "A digital home for farmers: agricultural events, useful apps, daily news, government schemes and learning resources.",
+    "A digital home for farmers: agricultural events, useful apps, daily news and government schemes.",
 };

@@ -8,7 +8,6 @@ const publicPaths = [
   "/apps",
   "/events",
   "/farmer-corner",
-  "/learning",
   "/news",
   "/schemes",
 ] as const;

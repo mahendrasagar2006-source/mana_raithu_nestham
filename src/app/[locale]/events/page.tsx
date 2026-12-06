@@ -9,7 +9,11 @@ import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { getNow } from "@/lib/now";
 import { isPastDate } from "@/lib/utils";
-import { getEvents, sortEventsByDate } from "@/services/content";
+import {
+  getEvents,
+  sortEventsByDate,
+  sortEventsByPriority,
+} from "@/services/content";
 
 export async function generateMetadata({
   params,
@@ -31,7 +35,7 @@ export default async function EventsPage({
   const dict = getDictionary(locale);
   const [events, now] = await Promise.all([getEvents(), getNow()]);
 
-  const upcoming = sortEventsByDate(
+  const upcoming = sortEventsByPriority(
     events.filter(
       (event) => !isPastDate(event.endDate ?? event.eventDate, now),
     ),

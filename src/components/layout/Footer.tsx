@@ -29,7 +29,6 @@ export async function Footer({ locale, dict }: FooterProps) {
   const more = [
     { key: "news", path: "news" },
     { key: "schemes", path: "schemes" },
-    { key: "learning", path: "learning" },
     { key: "about", path: "about" },
   ] as const;
 

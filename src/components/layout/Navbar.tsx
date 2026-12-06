@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import {
   CalendarDays,
-  GraduationCap,
   Info,
   Landmark,
   Menu,
@@ -36,7 +35,6 @@ const primaryItems = [
   { key: "farmers", path: "farmer-corner" },
   { key: "news", path: "news" },
   { key: "schemes", path: "schemes" },
-  { key: "learning", path: "learning" },
 ] as const;
 
 const mobileIcons = {
@@ -46,7 +44,6 @@ const mobileIcons = {
   farmers: Users,
   news: Newspaper,
   schemes: Landmark,
-  learning: GraduationCap,
   about: Info,
 } as const;
 

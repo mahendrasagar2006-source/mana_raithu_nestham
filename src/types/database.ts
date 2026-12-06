@@ -14,7 +14,9 @@ export interface EventRow {
   end_date: string | null;
   location: string | null;
   district: string | null;
+  state: string | null;
   image_url: string | null;
+  official_url: string | null;
   registration_url: string | null;
   status: ContentStatus;
 }

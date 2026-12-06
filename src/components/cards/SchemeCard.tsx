@@ -53,9 +53,9 @@ export function SchemeCard({ scheme, locale, labels }: SchemeCardProps) {
           href={scheme.applicationUrl}
           target="_blank"
           rel="noreferrer"
-          className="mt-5 inline-flex w-fit items-center gap-1.5 rounded-full bg-forest px-4 py-2 text-xs font-semibold text-ivory transition hover:bg-forest-dark"
+          className="mt-5 inline-flex w-fit items-center gap-1.5 text-xs font-semibold text-forest transition hover:text-leaf"
         >
-          {labels.apply}
+          {labels.officialPage}
           <ArrowUpRight className="size-3.5" aria-hidden />
         </a>
       ) : null}

@@ -1,0 +1,137 @@
+{
+  "name": "Agricultural News Ingestion",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Agricultural news ingestion\n\n1. Enable the `Read RSS feed` node and replace the URL with a trusted agriculture news feed.\n2. Set these environment variables on the n8n host:\n   - `SUPABASE_URL`\n   - `SUPABASE_SERVICE_ROLE_KEY`\n   - `NEWS_SOURCE_NAME` (optional)\n   - `NEWS_REGION` (optional: `telangana`, `andhra-pradesh`, `national`, `international`)\n3. Rows are inserted with `approval_status = pending` and `status = draft`.\n4. Review and approve them in the admin dashboard before they appear on the site.",
+        "height": 320,
+        "width": 460,
+        "color": 4
+      },
+      "id": "b1a1f1e0-0000-4000-8000-000000000001",
+      "name": "Setup notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-60, -340]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 6
+            }
+          ]
+        }
+      },
+      "id": "b1a1f1e0-0000-4000-8000-000000000002",
+      "name": "Every 6 hours",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "url": "https://example.com/agriculture-news.xml",
+        "options": {}
+      },
+      "id": "b1a1f1e0-0000-4000-8000-000000000003",
+      "name": "Read RSS feed",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [220, 0],
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const regions = ['telangana', 'andhra-pradesh', 'national', 'international']; return $input.all().flatMap((item) => { const article = item.json ?? {}; const title = String(article.title ?? '').trim(); const link = String(article.link ?? article.url ?? '').trim(); if (!title || !link) return []; let sourceUrl; try { const parsed = new URL(link); if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return []; sourceUrl = parsed.toString(); } catch { return []; } const rawSummary = article.contentSnippet ?? article.content ?? article.summary ?? ''; const summary = String(rawSummary).replace(/<[^>]*>/g, ' ').trim(); const rawDate = article.isoDate ?? article.pubDate ?? ''; const parsedDate = rawDate ? new Date(rawDate) : null; const publishedAt = parsedDate && !Number.isNaN(parsedDate.getTime()) ? parsedDate.toISOString() : new Date().toISOString(); const author = typeof article.creator === 'string' ? article.creator : (typeof article.author === 'string' ? article.author : ''); const region = regions.includes($env.NEWS_REGION) ? $env.NEWS_REGION : 'national'; return [{ json: { title: { en: title, te: '' }, summary: { en: summary, te: '' }, source_name: String(author || $env.NEWS_SOURCE_NAME || 'RSS').trim(), source_url: sourceUrl, canonical_url: sourceUrl, published_at: publishedAt, region: region, category: { en: 'News', te: 'వార్తలు' }, approval_status: 'pending', status: 'draft' } }]; });"
+      },
+      "id": "b1a1f1e0-0000-4000-8000-000000000004",
+      "name": "Normalize article",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [460, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SUPABASE_URL }}/rest/v1/news_articles?on_conflict=canonical_url",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "={{ $env.SUPABASE_SERVICE_ROLE_KEY }}"
+            },
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.SUPABASE_SERVICE_ROLE_KEY }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Prefer",
+              "value": "resolution=ignore-duplicates,return=minimal"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}",
+        "options": {}
+      },
+      "id": "b1a1f1e0-0000-4000-8000-000000000005",
+      "name": "Save to Supabase",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [700, 0]
+    }
+  ],
+  "connections": {
+    "Every 6 hours": {
+      "main": [
+        [
+          {
+            "node": "Read RSS feed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read RSS feed": {
+      "main": [
+        [
+          {
+            "node": "Normalize article",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize article": {
+      "main": [
+        [
+          {
+            "node": "Save to Supabase",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

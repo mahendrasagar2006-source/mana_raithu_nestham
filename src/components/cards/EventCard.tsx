@@ -1,0 +1,81 @@
+import { ArrowUpRight, MapPin } from "lucide-react";
+import type { Dictionary } from "@/i18n/get-dictionary";
+import type { EventItem, Locale } from "@/types/content";
+import {
+  cn,
+  formatDay,
+  formatMonthShort,
+  isPastDate,
+  pick,
+} from "@/lib/utils";
+import { Badge } from "@/components/ui/Badge";
+
+interface EventCardProps {
+  event: EventItem;
+  locale: Locale;
+  labels: Dictionary["common"];
+  now: number;
+}
+
+export function EventCard({ event, locale, labels, now }: EventCardProps) {
+  const past = isPastDate(event.endDate ?? event.eventDate, now);
+  const title = pick(locale, event.title);
+  const description = pick(locale, event.description);
+
+  return (
+    <article className="group flex h-full gap-4 rounded-2xl border border-line bg-white p-5 transition hover:border-leaf/40 hover:shadow-[0_16px_36px_-24px_rgba(23,77,53,0.55)]">
+      <div
+        className={cn(
+          "flex h-16 w-14 shrink-0 flex-col items-center justify-center rounded-xl text-center",
+          past ? "bg-sand text-muted" : "bg-gold-soft text-forest-dark",
+        )}
+      >
+        <span className="text-xl font-semibold leading-none">
+          {formatDay(event.eventDate)}
+        </span>
+        <span className="mt-1 text-[10px] font-semibold uppercase tracking-wider">
+          {formatMonthShort(event.eventDate, locale)}
+        </span>
+      </div>
+
+      <div className="flex min-w-0 flex-1 flex-col">
+        <div className="flex items-start justify-between gap-2">
+          <h3 className="text-base font-semibold leading-snug text-forest-dark">
+            {title}
+          </h3>
+          <Badge
+            tone={past ? "muted" : "leaf"}
+            className="shrink-0 whitespace-nowrap"
+          >
+            {past ? labels.past : labels.upcoming}
+          </Badge>
+        </div>
+
+        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">
+          {description}
+        </p>
+
+        <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 pt-4 text-xs text-muted">
+          <span className="inline-flex items-center gap-1.5">
+            <MapPin className="size-3.5 text-leaf" aria-hidden />
+            {event.location}
+          </span>
+          {event.district ? (
+            <span className="text-muted/80">{event.district}</span>
+          ) : null}
+          {event.registrationUrl ? (
+            <a
+              href={event.registrationUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="ml-auto inline-flex items-center gap-1 font-semibold text-forest transition hover:text-leaf"
+            >
+              {labels.register}
+              <ArrowUpRight className="size-3.5" aria-hidden />
+            </a>
+          ) : null}
+        </div>
+      </div>
+    </article>
+  );
+}

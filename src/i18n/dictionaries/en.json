@@ -1,0 +1,155 @@
+{
+  "site": {
+    "name": "Mana Raithu Nestham",
+    "tagline": "A digital home for farmers",
+    "description": "Agricultural events, useful apps, daily news, government schemes and learning resources for the farming community of Telangana and Andhra Pradesh."
+  },
+  "nav": {
+    "home": "Home",
+    "events": "Events",
+    "apps": "Apps & Websites",
+    "farmers": "Farmer Corner",
+    "news": "Daily News",
+    "schemes": "Schemes",
+    "learning": "Learning",
+    "about": "About"
+  },
+  "footer": {
+    "explore": "Explore",
+    "more": "More",
+    "admin": "Admin login"
+  },
+  "common": {
+    "viewAll": "View all",
+    "readMore": "Read more",
+    "learnMore": "Learn more",
+    "search": "Search",
+    "searchPlaceholder": "Search by title or keyword",
+    "all": "All",
+    "noResults": "No results found",
+    "register": "Register",
+    "details": "More details",
+    "visit": "Visit website",
+    "download": "Download",
+    "apply": "Apply now",
+    "source": "Source",
+    "location": "Location",
+    "district": "District",
+    "department": "Department",
+    "eligibility": "Eligibility",
+    "benefits": "Benefits",
+    "published": "Published",
+    "upcoming": "Upcoming",
+    "past": "Past",
+    "free": "Free entry",
+    "languageNote": "Available in Telugu and English",
+    "whatsappShare": "Share on WhatsApp",
+    "officialLink": "Official link"
+  },
+  "home": {
+    "eyebrow": "Telangana • Andhra Pradesh",
+    "title": "Empowering farmers through information and technology",
+    "subtitle": "One platform for agricultural events, useful apps, daily news, government schemes and practical learning for the farming community.",
+    "primaryCta": "Explore events",
+    "secondaryCta": "Read latest news",
+    "trustLine": "Updated by our community team, with news reviewed before publishing.",
+    "quickAccess": "Quick access",
+    "quickAccessDesc": "Everything a farmer needs, in one place.",
+    "eventsTitle": "Upcoming events",
+    "eventsDesc": "Farmer meetings, training programs and agricultural exhibitions near you.",
+    "newsTitle": "Latest agricultural news",
+    "newsDesc": "Daily updates from Telangana, Andhra Pradesh, India and beyond.",
+    "appsTitle": "Useful apps and websites",
+    "appsDesc": "Government apps and trusted portals every farmer should know.",
+    "schemesTitle": "Government schemes",
+    "schemesDesc": "Benefits, eligibility and official application links.",
+    "farmersTitle": "Farmer success stories",
+    "farmersDesc": "Real experiences and innovative practices from our community.",
+    "learningTitle": "Learning center",
+    "learningDesc": "Simple guides on crops, soil, pests, irrigation and more.",
+    "communityTitle": "Built by the community, for the community",
+    "communityDesc": "Mana Raithu Nestham connects farmers with reliable information, opportunities and each other. Our team reviews every update before it reaches you.",
+    "communityCta": "Read about us"
+  },
+  "sections": {
+    "events": {
+      "title": "Events & Programs",
+      "subtitle": "Agricultural events, farmer meetings, workshops and awareness campaigns across Telangana and Andhra Pradesh.",
+      "empty": "No events have been published yet."
+    },
+    "apps": {
+      "title": "Apps & Websites",
+      "subtitle": "A directory of government apps, agriculture portals and digital services useful for farmers.",
+      "appsHeading": "Mobile apps",
+      "websitesHeading": "Useful websites",
+      "empty": "No apps or websites have been published yet."
+    },
+    "farmers": {
+      "title": "Farmer Corner",
+      "subtitle": "Success stories, experiences and innovative practices from farmers in our community.",
+      "empty": "No farmer stories have been published yet."
+    },
+    "news": {
+      "title": "Daily Agricultural News",
+      "subtitle": "Collected automatically from trusted sources and reviewed by our team before publishing.",
+      "empty": "No news has been published yet."
+    },
+    "schemes": {
+      "title": "Government Schemes",
+      "subtitle": "Central and state government schemes with eligibility, benefits and official application links.",
+      "empty": "No schemes have been published yet."
+    },
+    "learning": {
+      "title": "Learning Center",
+      "subtitle": "Practical crop guides, pest management, soil health and irrigation knowledge for better yields.",
+      "empty": "No learning resources have been published yet."
+    }
+  },
+  "regions": {
+    "telangana": "Telangana",
+    "andhra-pradesh": "Andhra Pradesh",
+    "national": "National",
+    "international": "International"
+  },
+  "learningTypes": {
+    "guide": "Crop guide",
+    "article": "Article",
+    "video": "Video"
+  },
+  "filters": {
+    "region": "Region",
+    "category": "Category",
+    "crop": "Crop",
+    "contentType": "Content type"
+  },
+  "about": {
+    "title": "About our community",
+    "subtitle": "Mana Raithu Nestham is a community initiative for the farmers of Telangana and Andhra Pradesh.",
+    "missionTitle": "Our mission",
+    "mission": "To give every farmer easy access to reliable agricultural information, technology and opportunities — in the language they understand.",
+    "whatWeDoTitle": "What we do",
+    "whatWeDo": [
+      {
+        "title": "Share reliable information",
+        "description": "We collect agricultural news, scheme details and practical knowledge, then review them before publishing."
+      },
+      {
+        "title": "Connect farmers",
+        "description": "We highlight farmer success stories and create space for experiences, questions and local knowledge."
+      },
+      {
+        "title": "Promote useful technology",
+        "description": "We point farmers to trusted government apps, portals and digital services that save time and money."
+      }
+    ],
+    "valuesTitle": "Our values",
+    "values": [
+      "Reliable and verified information",
+      "Farmer-first, mobile-friendly design",
+      "Telugu and English for everyone",
+      "Community participation and trust"
+    ],
+    "contactTitle": "Get in touch",
+    "contactDescription": "For events, partnerships or farmer story submissions, reach out to our community team."
+  }
+}

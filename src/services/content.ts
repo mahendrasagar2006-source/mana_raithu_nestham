@@ -1,0 +1,235 @@
+import { apps } from "@/data/apps";
+import { events } from "@/data/events";
+import { farmers } from "@/data/farmers";
+import { learning } from "@/data/learning";
+import { news } from "@/data/news";
+import { schemes } from "@/data/schemes";
+import { websites } from "@/data/websites";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
+import type {
+  AppItem,
+  EventItem,
+  FarmerStoryItem,
+  LearningItem,
+  Locale,
+  LocalizedText,
+  NewsItem,
+  SchemeItem,
+  WebsiteItem,
+} from "@/types/content";
+import type {
+  AppRow,
+  EventRow,
+  FarmerStoryRow,
+  LearningRow,
+  NewsRow,
+  SchemeRow,
+  WebsiteRow,
+} from "@/types/database";
+
+const EMPTY_TEXT: LocalizedText = { en: "", te: "" };
+
+function localized(value: unknown, fallback = ""): LocalizedText {
+  if (value && typeof value === "object" && "en" in value && "te" in value) {
+    return value as LocalizedText;
+  }
+  if (typeof value === "string" && value.length > 0) {
+    return { en: value, te: value };
+  }
+  return { en: fallback, te: fallback };
+}
+
+export async function getEvents(): Promise<EventItem[]> {
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return events;
+
+  const { data, error } = await supabase
+    .from("events")
+    .select("*")
+    .eq("status", "published")
+    .order("event_date", { ascending: true });
+
+  if (error || !data) return events;
+
+  return (data as EventRow[]).map((row) => ({
+    id: row.id,
+    title: localized(row.title),
+    description: localized(row.description),
+    eventDate: row.event_date,
+    endDate: row.end_date ?? undefined,
+    location: row.location ?? "",
+    district: row.district ?? "",
+    imageUrl: row.image_url ?? undefined,
+    registrationUrl: row.registration_url ?? undefined,
+    status: row.status,
+  }));
+}
+
+export async function getApps(): Promise<AppItem[]> {
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return apps;
+
+  const { data, error } = await supabase
+    .from("apps")
+    .select("*")
+    .eq("status", "published")
+    .order("created_at", { ascending: false });
+
+  if (error || !data) return apps;
+
+  return (data as AppRow[]).map((row) => ({
+    id: row.id,
+    title: localized(row.title),
+    description: localized(row.description),
+    category: localized(row.category, "App"),
+    platform: row.platform ?? "",
+    downloadUrl: row.download_url ?? undefined,
+    officialUrl: row.official_url ?? undefined,
+    imageUrl: row.image_url ?? undefined,
+    status: row.status,
+  }));
+}
+
+export async function getWebsites(): Promise<WebsiteItem[]> {
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return websites;
+
+  const { data, error } = await supabase
+    .from("websites")
+    .select("*")
+    .eq("status", "published")
+    .order("created_at", { ascending: false });
+
+  if (error || !data) return websites;
+
+  return (data as WebsiteRow[]).map((row) => ({
+    id: row.id,
+    title: localized(row.title),
+    description: localized(row.description),
+    category: localized(row.category, "Website"),
+    officialUrl: row.official_url,
+    imageUrl: row.image_url ?? undefined,
+    status: row.status,
+  }));
+}
+
+export async function getNews(): Promise<NewsItem[]> {
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return news;
+
+  const { data, error } = await supabase
+    .from("news_articles")
+    .select("*")
+    .eq("status", "published")
+    .eq("approval_status", "approved")
+    .order("published_at", { ascending: false });
+
+  if (error || !data) return news;
+
+  return (data as NewsRow[]).map((row) => ({
+    id: row.id,
+    title: localized(row.title),
+    summary: localized(row.summary),
+    sourceName: row.source_name ?? "Source",
+    sourceUrl: row.source_url,
+    region: row.region ?? "national",
+    category: localized(row.category, "News"),
+    publishedAt: row.published_at ?? row.collected_at ?? "",
+    imageUrl: row.image_url ?? undefined,
+    approvalStatus: row.approval_status,
+    status: row.status,
+  }));
+}
+
+export async function getSchemes(): Promise<SchemeItem[]> {
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return schemes;
+
+  const { data, error } = await supabase
+    .from("schemes")
+    .select("*")
+    .eq("status", "published")
+    .order("created_at", { ascending: false });
+
+  if (error || !data) return schemes;
+
+  return (data as SchemeRow[]).map((row) => ({
+    id: row.id,
+    title: localized(row.title),
+    description: localized(row.description),
+    department: localized(row.department, "Government"),
+    eligibility: localized(row.eligibility),
+    benefits: localized(row.benefits),
+    applicationUrl: row.application_url ?? undefined,
+    imageUrl: row.image_url ?? undefined,
+    status: row.status,
+  }));
+}
+
+export async function getFarmerStories(): Promise<FarmerStoryItem[]> {
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return farmers;
+
+  const { data, error } = await supabase
+    .from("farmer_stories")
+    .select("*")
+    .eq("status", "published")
+    .order("created_at", { ascending: false });
+
+  if (error || !data) return farmers;
+
+  return (data as FarmerStoryRow[]).map((row) => ({
+    id: row.id,
+    farmerName: row.farmer_name,
+    village: row.village ?? "",
+    district: row.district ?? "",
+    crop: localized(row.crop, "Farming"),
+    story: localized(row.story),
+    imageUrl: row.image_url ?? undefined,
+    status: row.status,
+  }));
+}
+
+export async function getLearning(): Promise<LearningItem[]> {
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return learning;
+
+  const { data, error } = await supabase
+    .from("learning_resources")
+    .select("*")
+    .eq("status", "published")
+    .order("created_at", { ascending: false });
+
+  if (error || !data) return learning;
+
+  return (data as LearningRow[]).map((row) => ({
+    id: row.id,
+    title: localized(row.title),
+    description: localized(row.description),
+    contentType: row.content_type ?? "article",
+    cropCategory: localized(row.crop_category, "General"),
+    videoUrl: row.video_url ?? undefined,
+    articleContent: row.article_content ?? undefined,
+    status: row.status,
+  }));
+}
+
+export function sortEventsByDate(
+  items: EventItem[],
+  direction: "asc" | "desc" = "asc",
+): EventItem[] {
+  const sorted = [...items].sort(
+    (a, b) => new Date(a.eventDate).getTime() - new Date(b.eventDate).getTime(),
+  );
+  return direction === "asc" ? sorted : sorted.reverse();
+}
+
+export function sortNewsByDate(items: NewsItem[]): NewsItem[] {
+  return [...items].sort(
+    (a, b) =>
+      new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
+  );
+}
+
+export type { Locale };
+export { EMPTY_TEXT };

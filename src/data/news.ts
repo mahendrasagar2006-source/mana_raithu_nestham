@@ -1,0 +1,148 @@
+import type { NewsItem } from "@/types/content";
+
+export const news: NewsItem[] = [
+  {
+    id: "news-tg-rabi-support",
+    title: {
+      en: "Telangana reviews rabi crop support for farmers",
+      te: "రైతులకు రబీ పంట మద్దతుపై తెలంగాణ సమీక్ష",
+    },
+    summary: {
+      en: "The agriculture department reviewed seed supply, fertilizer availability and irrigation support ahead of the rabi season.",
+      te: "రబీ సీజన్‌కు ముందు విత్తన సరఫరా, ఎరువుల లభ్యత మరియు నీటిపారుదల మద్దతును వ్యవసాయ శాఖ సమీక్షించింది.",
+    },
+    sourceName: "Telangana Agriculture Department",
+    sourceUrl: "https://agri.telangana.gov.in",
+    region: "telangana",
+    category: { en: "Policy", te: "విధానం" },
+    publishedAt: "2026-11-07T08:00:00+05:30",
+    approvalStatus: "approved",
+    status: "published",
+  },
+  {
+    id: "news-ap-micro-irrigation",
+    title: {
+      en: "Andhra Pradesh promotes micro-irrigation in dryland districts",
+      te: "ఎండ ప్రాంత జిల్లాల్లో సూక్ష్మ నీటిపారుదలను ప్రోత్సహిస్తున్న ఆంధ్రప్రదేశ్",
+    },
+    summary: {
+      en: "Officials highlighted drip and sprinkler systems as a way to improve water efficiency and crop resilience in dryland areas.",
+      te: "ఎండ ప్రాంతాల్లో నీటి సామర్థ్యం మరియు పంట మన్నికను మెరుగుపరచడానికి బిందు మరియు స్ప్రింక్లర్ వ్యవస్థలను అధికారులు ప్రధానంగా చెప్పారు.",
+    },
+    sourceName: "Andhra Pradesh Agriculture Department",
+    sourceUrl: "https://agri.ap.gov.in",
+    region: "andhra-pradesh",
+    category: { en: "Technology", te: "సాంకేతికత" },
+    publishedAt: "2026-11-06T09:30:00+05:30",
+    approvalStatus: "approved",
+    status: "published",
+  },
+  {
+    id: "news-pm-kisan-verify",
+    title: {
+      en: "Farmers urged to verify PM-KISAN beneficiary details",
+      te: "పీఎం-కిసాన్ లబ్ధిదారుల వివరాలను ధృవీకరించుకోవాలని రైతులకు సూచన",
+    },
+    summary: {
+      en: "Farmers should confirm their bank and land details on the official portal to avoid delays in benefit transfers.",
+      te: "ప్రయోజనాల బదిలీలో ఆలస్యం తప్పించుకోవడానికి రైతులు అధికారిక పోర్టల్‌లో తమ బ్యాంక్ మరియు భూమి వివరాలను నిర్ధారించుకోవాలి.",
+    },
+    sourceName: "Press Information Bureau",
+    sourceUrl: "https://pib.gov.in",
+    region: "national",
+    category: { en: "Policy", te: "విధానం" },
+    publishedAt: "2026-11-05T11:00:00+05:30",
+    approvalStatus: "approved",
+    status: "published",
+  },
+  {
+    id: "news-paddy-prices",
+    title: {
+      en: "Paddy prices remain steady in major mandis",
+      te: "ప్రధాన మండీల్లో వరి ధరలు స్థిరంగా",
+    },
+    summary: {
+      en: "Daily market data shows stable paddy arrivals and prices across key procurement centres in the two states.",
+      te: "రెండు రాష్ట్రాల ప్రధాన కొనుగోలు కేంద్రాలలో వరి రాక మరియు ధరలు స్థిరంగా ఉన్నట్లు రోజువారీ మార్కెట్ డేటా చూపిస్తుంది.",
+    },
+    sourceName: "Agmarknet",
+    sourceUrl: "https://agmarknet.gov.in",
+    region: "national",
+    category: { en: "Market", te: "మార్కెట్" },
+    publishedAt: "2026-11-04T07:45:00+05:30",
+    approvalStatus: "approved",
+    status: "published",
+  },
+  {
+    id: "news-imd-rabi-outlook",
+    title: {
+      en: "IMD releases seasonal rainfall outlook for rabi season",
+      te: "రబీ సీజన్ కోసం IMD కాలానుగుణ వర్షపాత సూచనలు విడుదల",
+    },
+    summary: {
+      en: "The meteorological department published its seasonal outlook to help farmers plan sowing and irrigation.",
+      te: "రైతులు విత్తనాలు మరియు నీటిపారుదలను ప్రణాళిక చేసుకోవడానికి వాతావరణ శాఖ తన కాలానుగుణ సూచనలను ప్రచురించింది.",
+    },
+    sourceName: "India Meteorological Department",
+    sourceUrl: "https://mausam.imd.gov.in",
+    region: "national",
+    category: { en: "Weather", te: "వాతావరణం" },
+    publishedAt: "2026-11-03T10:00:00+05:30",
+    approvalStatus: "approved",
+    status: "published",
+  },
+  {
+    id: "news-fao-digital",
+    title: {
+      en: "FAO highlights digital tools for smallholder farmers",
+      te: "చిన్న రైతులకు డిజిటల్ సాధనాల ప్రాముఖ్యతను FAO నొక్కి చెప్పింది",
+    },
+    summary: {
+      en: "A new report points to mobile advisory services and digital markets as key ways to support small farms.",
+      te: "మొబైల్ సలహా సేవలు మరియు డిజిటల్ మార్కెట్‌లు చిన్న వ్యవసాయానికి మద్దతు ఇచ్చే ప్రధాన మార్గాలని కొత్త నివేదిక సూచిస్తుంది.",
+    },
+    sourceName: "Food and Agriculture Organization",
+    sourceUrl: "https://www.fao.org",
+    region: "international",
+    category: { en: "Technology", te: "సాంకేతికత" },
+    publishedAt: "2026-11-02T16:00:00+05:30",
+    approvalStatus: "approved",
+    status: "published",
+  },
+  {
+    id: "news-ap-chilli-advisory",
+    title: {
+      en: "Chilli growers advised to monitor pest activity",
+      te: "చీడపీడల కదలికలను గమనించాలని మిర్చి రైతులకు సలహా",
+    },
+    summary: {
+      en: "Agriculture officials recommended regular field scouting and timely use of recommended pest control methods.",
+      te: "క్రమం తప్పకుండా పొలం పరిశీలన మరియు సిఫార్సు చేసిన చీడపీడల నియంత్రణ పద్ధతులను సకాలంలో ఉపయోగించాలని వ్యవసాయ అధికారులు సూచించారు.",
+    },
+    sourceName: "Andhra Pradesh Agriculture Department",
+    sourceUrl: "https://agri.ap.gov.in",
+    region: "andhra-pradesh",
+    category: { en: "Crop advisory", te: "పంట సలహా" },
+    publishedAt: "2026-11-01T09:00:00+05:30",
+    approvalStatus: "approved",
+    status: "published",
+  },
+  {
+    id: "news-icar-rabi-seeds",
+    title: {
+      en: "ICAR releases improved seed varieties for rabi crops",
+      te: "రబీ పంటలకు మెరుగైన విత్తన రకాలను ICAR విడుదల చేసింది",
+    },
+    summary: {
+      en: "New varieties with better stress tolerance and yield potential are being made available to farmers through research stations.",
+      te: "మెరుగైన ఒత్తిడి తట్టుకునే సామర్థ్యం మరియు దిగుబడి సామర్థ్యంతో కూడిన కొత్త రకాలను పరిశోధన కేంద్రాల ద్వారా రైతులకు అందుబాటులోకి తీసుకొస్తున్నారు.",
+    },
+    sourceName: "Indian Council of Agricultural Research",
+    sourceUrl: "https://icar.org.in",
+    region: "national",
+    category: { en: "Research", te: "పరిశోధన" },
+    publishedAt: "2026-10-30T12:00:00+05:30",
+    approvalStatus: "approved",
+    status: "published",
+  },
+];

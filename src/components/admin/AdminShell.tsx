@@ -20,6 +20,7 @@ import {
 import { signOutAdmin } from "@/app/admin/actions";
 import { listAdminResources } from "@/lib/admin/resources";
 import { cn } from "@/lib/utils";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 
 const iconMap: Record<string, LucideIcon> = {
   events: CalendarDays,
@@ -102,8 +103,8 @@ export function AdminShell({
           onClick={() => setMobileOpen(false)}
           className="flex items-center gap-2.5"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gold/20 text-gold">
-            <Sprout className="h-5 w-5" aria-hidden />
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center">
+            <BrandLogo alt="Mana Raithu Nestham" />
           </span>
           <span>
             <span className="block text-sm font-semibold leading-tight">

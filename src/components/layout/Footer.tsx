@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { cacheLife } from "next/cache";
-import { Mail, MapPin, Phone, Sprout } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import type { Locale } from "@/types/content";
 import { siteConfig } from "@/lib/site";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 
 async function getCopyrightYear() {
   "use cache";
@@ -36,31 +37,31 @@ export async function Footer({ locale, dict }: FooterProps) {
     path ? `/${locale}/${path}` : `/${locale}`;
 
   return (
-    <footer className="mt-20 bg-forest-dark text-ivory">
+    <footer className="mt-20 border-t border-line bg-sand text-charcoal">
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.2fr]">
           <div>
             <div className="flex items-center gap-3">
-              <span className="grid size-10 place-items-center rounded-xl bg-gold text-forest-dark">
-                <Sprout className="size-5" aria-hidden />
+              <span className="grid size-10 shrink-0 place-items-center">
+                <BrandLogo alt={dict.site.name} />
               </span>
               <div className="leading-tight">
                 <p className="font-semibold tracking-tight">
                   {dict.site.name}
                 </p>
-                <p className="text-xs text-ivory/60">{dict.site.tagline}</p>
+                <p className="text-xs text-muted">{dict.site.tagline}</p>
               </div>
             </div>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-ivory/70">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
               {dict.site.description}
             </p>
-            <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-ivory/20 px-3 py-1 text-[11px] text-ivory/70">
+            <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-line bg-ivory px-3 py-1 text-[11px] text-muted">
               {dict.common.languageNote}
             </p>
           </div>
 
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-gold">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-forest">
               {dict.footer.explore}
             </h3>
             <ul className="mt-4 space-y-2.5">
@@ -68,7 +69,7 @@ export async function Footer({ locale, dict }: FooterProps) {
                 <li key={item.key}>
                   <Link
                     href={hrefFor(item.path)}
-                    className="text-sm text-ivory/75 transition hover:text-ivory"
+                    className="text-sm text-muted transition hover:text-forest"
                   >
                     {dict.nav[item.key]}
                   </Link>
@@ -78,7 +79,7 @@ export async function Footer({ locale, dict }: FooterProps) {
           </div>
 
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-gold">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-forest">
               {dict.footer.more}
             </h3>
             <ul className="mt-4 space-y-2.5">
@@ -86,7 +87,7 @@ export async function Footer({ locale, dict }: FooterProps) {
                 <li key={item.key}>
                   <Link
                     href={hrefFor(item.path)}
-                    className="text-sm text-ivory/75 transition hover:text-ivory"
+                    className="text-sm text-muted transition hover:text-forest"
                   >
                     {dict.nav[item.key]}
                   </Link>
@@ -96,40 +97,40 @@ export async function Footer({ locale, dict }: FooterProps) {
           </div>
 
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-gold">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-forest">
               {dict.about.contactTitle}
             </h3>
-            <ul className="mt-4 space-y-3 text-sm text-ivory/75">
+            <ul className="mt-4 space-y-3 text-sm text-muted">
               <li className="flex items-start gap-2.5">
-                <Mail className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden />
+                <Mail className="mt-0.5 size-4 shrink-0 text-leaf" aria-hidden />
                 <a
                   href={`mailto:${siteConfig.email}`}
-                  className="break-all transition hover:text-ivory"
+                  className="break-all transition hover:text-forest"
                 >
                   {siteConfig.email}
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
-                <Phone className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden />
+                <Phone className="mt-0.5 size-4 shrink-0 text-leaf" aria-hidden />
                 <span>{siteConfig.phone}</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden />
+                <MapPin className="mt-0.5 size-4 shrink-0 text-leaf" aria-hidden />
                 <span>{siteConfig.regions}</span>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-ivory/15 pt-6 text-xs text-ivory/60 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-3 border-t border-line pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} {dict.site.name}. {dict.site.tagline}.
           </p>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <Link href="/admin" className="transition hover:text-ivory">
+            <Link href="/admin" className="transition hover:text-forest">
               {dict.footer.admin}
             </Link>
-            <span aria-hidden className="text-ivory/30">
+            <span aria-hidden className="text-muted/40">
               ·
             </span>
             <p>{dict.common.languageNote}</p>

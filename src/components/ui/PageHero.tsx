@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Sprout } from "lucide-react";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { Container } from "./Container";
 
 interface PageHeroProps {
@@ -22,8 +22,8 @@ export function PageHero({ eyebrow, title, subtitle, children }: PageHeroProps) 
       />
       <Container className="relative py-12 sm:py-16">
         <div className="flex items-start gap-4">
-          <span className="mt-1 hidden size-12 shrink-0 place-items-center rounded-2xl bg-gold text-forest-dark sm:grid">
-            <Sprout className="size-6" aria-hidden />
+          <span className="mt-1 hidden size-12 shrink-0 place-items-center sm:grid">
+            <BrandLogo alt="" />
           </span>
           <div className="max-w-3xl">
             {eyebrow ? (

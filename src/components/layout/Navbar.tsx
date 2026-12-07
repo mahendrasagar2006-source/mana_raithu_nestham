@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -19,6 +18,7 @@ import {
 import type { Dictionary } from "@/i18n/get-dictionary";
 import type { Locale } from "@/types/content";
 import { cn } from "@/lib/utils";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 
 interface NavbarProps {
@@ -55,7 +55,6 @@ export function Navbar({
 }: NavbarProps) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [logoMissing, setLogoMissing] = useState(false);
 
   const hrefFor = (path: string) =>
     path ? `/${locale}/${path}` : `/${locale}`;
@@ -90,21 +89,7 @@ export function Navbar({
             className="flex min-w-0 items-center gap-3"
           >
             <span className="grid size-11 shrink-0 place-items-center lg:size-12">
-              {logoMissing ? (
-                <span className="grid size-full place-items-center rounded-xl bg-forest text-ivory">
-                  <Sprout className="size-5" aria-hidden />
-                </span>
-              ) : (
-                <Image
-                  src="/logo.png.png"
-                  alt={siteName}
-                  width={96}
-                  height={96}
-                  priority
-                  onError={() => setLogoMissing(true)}
-                  className="h-full w-full object-contain"
-                />
-              )}
+              <BrandLogo alt={siteName} priority />
             </span>
             <span className="flex min-w-0 flex-col leading-tight">
               <span className="truncate text-[15px] font-semibold tracking-tight text-forest-dark">

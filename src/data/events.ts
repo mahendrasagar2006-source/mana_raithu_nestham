@@ -1,98 +1,44 @@
 import type { EventItem } from "@/types/content";
 
 export const events: EventItem[] = [
-  // 1–5: Local events with details only (no external official page)
   {
-    id: "evt-awareness-dec",
-    title: {
-      en: "Farmer Awareness Program",
-      te: "రైతు అవగాహన కార్యక్రమం",
-    },
+    id: "evt-kisan-pune-2026",
+    title: { en: "KISAN Agri Show 2026", te: "కిసాన్ అగ్రి షో 2026" },
     description: {
-      en: "Modern farming techniques, government schemes and an open question-and-answer session with agriculture officers.",
-      te: "ఆధునిక వ్యవసాయ పద్ధతులు, ప్రభుత్వ పథకాలు మరియు వ్యవసాయ అధికారులతో బహిరంగ ప్రశ్నోత్తరాల సమావేశం.",
+      en: "India's largest agricultural exhibition bringing farmers, agri-businesses and agri-tech innovators together. Explore farm machinery, seeds, irrigation, agri inputs and live demonstrations.",
+      te: "రైతులు, వ్యవసాయ వ్యాపారాలు మరియు అగ్రి-టెక్ ఆవిష్కర్తలను ఒకచోట చేర్చే భారతదేశపు అతిపెద్ద వ్యవసాయ ప్రదర్శన. వ్యవసాయ యంత్రాలు, విత్తనాలు, నీటిపారుదల, వ్యవసాయ ఇన్‌పుట్లు మరియు ప్రత్యక్ష ప్రదర్శనలు చూడండి.",
     },
-    eventDate: "2026-12-15T10:00:00+05:30",
-    location: "Community Hall, Rajoli",
-    district: "Jogulamba Gadwal",
+    eventDate: "2026-12-09T09:00:00+05:30",
+    endDate: "2026-12-13T17:00:00+05:30",
+    location: "Pune International Exhibition & Convention Centre (PIECC), Moshi, Pune",
+    district: "Pune",
+    state: "Maharashtra",
+    officialUrl: "https://2026.kisan.in/",
+    registrationUrl: "https://id.kisan.in/vreg/eventdetails/?eventcode=KISAN26",
+    status: "published",
+  },
+  {
+    id: "evt-agri-avishkar-2026",
+    title: { en: "Agri Avishkar 2026", te: "అగ్రి ఆవిష్కార్ 2026" },
+    description: {
+      en: "Agricultural innovation and prototype expo at Osmania University. Showcase farm innovations, get farmer feedback, and connect with mentors and incubation support.",
+      te: "ఉస్మానియా విశ్వవిద్యాలయంలో వ్యవసాయ ఆవిష్కరణలు మరియు ప్రోటోటైప్ ఎక్స్‌పో. వ్యవసాయ ఆవిష్కరణలను ప్రదర్శించండి, రైతుల అభిప్రాయం పొందండి, మార్గదర్శకులు మరియు ఇంక్యుబేషన్ మద్దతుతో అనుసంధానమవండి.",
+    },
+    eventDate: "2026-12-22T09:00:00+05:30",
+    endDate: "2026-12-23T17:00:00+05:30",
+    location: "CFRD Building, Osmania University, Hyderabad",
+    district: "Hyderabad",
     state: "Telangana",
+    officialUrl: "https://agriavishkar.in/",
+    registrationUrl: "https://agriavishkar.in/register.php",
     status: "published",
   },
-  {
-    id: "evt-organic-dec",
-    title: {
-      en: "Organic Farming Training",
-      te: "సేంద్రీయ వ్యవసాయ శిక్షణ",
-    },
-    description: {
-      en: "Hands-on training on natural inputs, composting, mulching and soil health for small and marginal farmers.",
-      te: "చిన్న మరియు సన్నకారు రైతుల కోసం సహజ ఎరువులు, కంపోస్ట్ తయారీ, మల్చింగ్ మరియు నేల ఆరోగ్యంపై ప్రత్యక్ష శిక్షణ.",
-    },
-    eventDate: "2026-12-20T09:30:00+05:30",
-    location: "Krishi Vigyan Kendra, Guntur",
-    district: "Guntur",
-    state: "Andhra Pradesh",
-    status: "published",
-  },
-  {
-    id: "evt-kisan-mela",
-    title: {
-      en: "Kisan Mela & Agri Exhibition",
-      te: "కిసాన్ మేళా & వ్యవసాయ ప్రదర్శన",
-    },
-    description: {
-      en: "Seed varieties, farm machinery, live demonstrations and direct interaction with agri-input companies and experts.",
-      te: "విత్తన రకాలు, వ్యవసాయ యంత్రాలు, ప్రత్యక్ష ప్రదర్శనలు మరియు వ్యవసాయ ఇన్‌పుట్ కంపెనీలు, నిపుణులతో నేరుగా సంభాషణ.",
-    },
-    eventDate: "2027-01-08T09:00:00+05:30",
-    location: "PJTSAU Campus, Rajendranagar",
-    district: "Rangareddy",
-    state: "Telangana",
-    status: "published",
-  },
-  {
-    id: "evt-soil-camp",
-    title: {
-      en: "Soil Health Camp",
-      te: "నేల ఆరోగ్య శిబిరం",
-    },
-    description: {
-      en: "Free soil testing and crop-specific fertilizer advice. Farmers can bring soil samples from their fields.",
-      te: "ఉచిత నేల పరీక్ష మరియు పంటకు తగిన ఎరువుల సలహా. రైతులు తమ పొలాల నుండి నేల నమూనాలు తీసుకురావచ్చు.",
-    },
-    eventDate: "2027-01-18T10:00:00+05:30",
-    location: "Agricultural Research Station, Karimnagar",
-    district: "Karimnagar",
-    state: "Telangana",
-    status: "published",
-  },
-  {
-    id: "evt-drip-feb",
-    title: {
-      en: "Drip Irrigation Workshop",
-      te: "బిందు సేద్యం కార్యశాల",
-    },
-    description: {
-      en: "Practical workshop on drip system design, subsidy application and water-saving techniques for dryland crops.",
-      te: "బిందు వ్యవస్థ రూపకల్పన, సబ్సిడీ దరఖాస్తు మరియు ఎండ ప్రాంత పంటలకు నీరు ఆదా చేసే పద్ధతులపై ఆచరణాత్మక కార్యశాల.",
-    },
-    eventDate: "2027-02-02T10:00:00+05:30",
-    location: "Agri Polytechnic, Anantapur",
-    district: "Anantapur",
-    state: "Andhra Pradesh",
-    status: "published",
-  },
-
-  // 6–10: Events with an official webpage and a registration link
   {
     id: "evt-visakha-organic-mela-2026",
-    title: {
-      en: "Visakha Organic Mela 2026",
-      te: "విశాఖ ఆర్గానిక్ మేళా 2026",
-    },
+    title: { en: "Visakha Organic Mela 2026", te: "విశాఖ ఆర్గానిక్ మేళా 2026" },
     description: {
-      en: "Four-day organic and natural farming festival with 200+ farmer stalls, workshops on terrace gardening, composting and organic cooking, plus farmer and agripreneur conclaves.",
-      te: "200+ రైతు స్టాళ్లు, టెర్రేస్ గార్డెనింగ్, కంపోస్టింగ్ మరియు ఆర్గానిక్ వంటపై కార్యశాలలు, రైతు మరియు వ్యవసాయ పారిశ్రామికవేత్తల సదస్సులతో నాలుగు రోజుల ఆర్గానిక్ మరియు సహజ వ్యవసాయ ఉత్సవం.",
+      en: "Four-day organic and natural farming festival with 200+ farmer stalls, hands-on workshops on terrace gardening, composting and organic cooking, plus farmer and agripreneur conclaves.",
+      te: "200+ రైతు స్టాళ్లు, టెర్రస్ గార్డెనింగ్, కంపోస్టింగ్ మరియు ఆర్గానిక్ వంటపై ప్రయోగాత్మక కార్యశాలలు, రైతు మరియు అగ్రిప్రెన్యూర్ సమావేశాలతో నాలుగు రోజుల ఆర్గానిక్ మరియు సహజ వ్యవసాయ ఉత్సవం.",
     },
     eventDate: "2026-12-25T09:00:00+05:30",
     endDate: "2026-12-28T19:30:00+05:30",
@@ -105,32 +51,26 @@ export const events: EventItem[] = [
   },
   {
     id: "evt-rb-agrishow-2027",
-    title: {
-      en: "RB Agrishow 2027",
-      te: "ఆర్‌బీ అగ్రిషో 2027",
-    },
+    title: { en: "RB Agrishow 2027 (Rythubadi Agrishow)", te: "ఆర్‌బి అగ్రి షో 2027 (రైతుబడి అగ్రి షో)" },
     description: {
-      en: "Rythubadi Agrishow 2027 brings farmers, agricultural companies, innovators and experts together to showcase modern farming technologies, improved seeds, agricultural equipment and advanced cultivation methods.",
-      te: "రైతులు, వ్యవసాయ కంపెనీలు, ఆవిష్కర్తలు మరియు నిపుణులను ఒకే వేదికపైకి తీసుకువచ్చి ఆధునిక వ్యవసాయ సాంకేతికతలు, మెరుగైన విత్తనాలు, వ్యవసాయ యంత్రాలు మరియు ఆధునిక సాగు పద్ధతులను ప్రదర్శించే రైతుబడి అగ్రిషో 2027.",
+      en: "Five-day agricultural exhibition near Hyderabad bringing farmers, agri companies and experts together to showcase modern farming technologies, improved seeds, equipment and cultivation methods.",
+      te: "హైదరాబాద్ సమీపంలో ఐదు రోజుల వ్యవసాయ ప్రదర్శన. ఆధునిక వ్యవసాయ సాంకేతికతలు, మెరుగైన విత్తనాలు, యంత్రాలు మరియు సాగు పద్ధతులను ప్రదర్శించడానికి రైతులు, వ్యవసాయ సంస్థలు మరియు నిపుణులను ఒకచోట చేర్చుతుంది.",
     },
     eventDate: "2027-02-03T10:00:00+05:30",
     endDate: "2027-02-07T18:00:00+05:30",
-    location: "Hyderabad, Telangana",
+    location: "Near Ramoji Film City, Hyderabad",
     district: "Hyderabad",
     state: "Telangana",
-    officialUrl: "https://theexpoco.com/hyderabad/rb-agrishow-2027",
-    registrationUrl: "https://theexpoco.com/hyderabad/rb-agrishow-2027",
+    officialUrl: "https://rbagrishow.com/",
+    registrationUrl: "https://rbagrishow.com/",
     status: "published",
   },
   {
-    id: "evt-aquaex-lucknow-2027",
-    title: {
-      en: "Aquaex Lucknow 2027",
-      te: "అక్వాఎక్స్ లక్నో 2027",
-    },
+    id: "evt-aquaex-india-2027",
+    title: { en: "Aquaex India 2027", te: "ఆక్వాఎక్స్ ఇండియా 2027" },
     description: {
-      en: "Aquaculture and fisheries expo for fish farmers, with 200+ exhibitors, the Aqua Economic Forum, product launches and free trade visitor registration.",
-      te: "మత్స్య రైతుల కోసం 200+ ప్రదర్శకులు, ఆక్వా ఎకనామిక్ ఫోరం, ఉత్పత్తి ప్రారంభోత్సవాలు మరియు ఉచిత ట్రేడ్ విజిటర్ నమోదుతో జలచర సాగు మరియు మత్స్య ప్రదర్శన.",
+      en: "Aquaculture and fisheries expo for fish farmers, featuring exhibitors, the Aqua Economic Forum, product launches and free visitor registration.",
+      te: "చేపల రైతుల కోసం ఆక్వాకల్చర్ మరియు మత్స్య ప్రదర్శన. ప్రదర్శకులు, ఆక్వా ఎకనామిక్ ఫోరం, ఉత్పత్తి ఆవిష్కరణలు మరియు ఉచిత సందర్శక నమోదు ఇందులో ఉన్నాయి.",
     },
     eventDate: "2027-02-23T10:00:00+05:30",
     endDate: "2027-02-24T18:00:00+05:30",
@@ -142,14 +82,27 @@ export const events: EventItem[] = [
     status: "published",
   },
   {
-    id: "evt-agri-intex-2027",
-    title: {
-      en: "Agri Intex 2027",
-      te: "అగ్రి ఇంటెక్స్ 2027",
-    },
+    id: "evt-raithu-kisan-agritech-2027",
+    title: { en: "Raithu Kisan Agritech 2027", te: "రైతు కిసాన్ అగ్రిటెక్ 2027" },
     description: {
-      en: "India's prime agricultural trade fair showcasing farm machinery, horticulture, dairy, poultry and food processing technologies with live demonstrations.",
-      te: "ప్రత్యక్ష ప్రదర్శనలతో వ్యవసాయ యంత్రాలు, ఉద్యానవనం, డైరీ, పౌల్ట్రీ మరియు ఆహార ప్రాసెసింగ్ సాంకేతికతలను ప్రదర్శించే భారతదేశ ప్రముఖ వ్యవసాయ వాణిజ్య ప్రదర్శన.",
+      en: "Agriculture expo at HITEX showcasing farm machinery, drones, seeds, irrigation, protected cultivation and agri startups. Free entry for visitors.",
+      te: "HITEX లో వ్యవసాయ యంత్రాలు, డ్రోన్లు, విత్తనాలు, నీటిపారుదల, సంరక్షిత సాగు మరియు అగ్రి స్టార్టప్‌లను ప్రదర్శించే వ్యవసాయ ఎక్స్‌పో. సందర్శకులకు ఉచిత ప్రవేశం.",
+    },
+    eventDate: "2027-03-25T09:00:00+05:30",
+    endDate: "2027-03-27T18:00:00+05:30",
+    location: "HITEX Exhibition Centre, Hyderabad",
+    district: "Hyderabad",
+    state: "Telangana",
+    officialUrl: "https://theexpoco.com/hyderabad/raithu-kisan-agritech",
+    registrationUrl: "https://theexpoco.com/hyderabad/raithu-kisan-agritech",
+    status: "published",
+  },
+  {
+    id: "evt-agri-intex-2027",
+    title: { en: "Agri Intex 2027", te: "అగ్రి ఇంటెక్స్ 2027" },
+    description: {
+      en: "CODISSIA's prime agricultural trade fair showcasing farm machinery, horticulture, dairy, poultry and food processing technologies with live demonstrations.",
+      te: "CODISSIA నిర్వహించే ప్రముఖ వ్యవసాయ వాణిజ్య ప్రదర్శన. వ్యవసాయ యంత్రాలు, ఉద్యానవనం, డైరీ, పౌల్ట్రీ మరియు ఆహార ప్రాసెసింగ్ సాంకేతికతలను ప్రత్యక్ష ప్రదర్శనలతో చూపిస్తుంది.",
     },
     eventDate: "2027-07-09T09:00:00+05:30",
     endDate: "2027-07-13T18:00:00+05:30",
@@ -162,13 +115,10 @@ export const events: EventItem[] = [
   },
   {
     id: "evt-agritech-india-2027",
-    title: {
-      en: "AgriTech India 2027",
-      te: "అగ్రిటెక్ ఇండియా 2027",
-    },
+    title: { en: "AgriTech India 2027", te: "అగ్రిటెక్ ఇండియా 2027" },
     description: {
-      en: "International exhibition on agriculture, farm machinery, dairy, poultry, cold-chain and agri processing, with free visitor registration and live machinery demos.",
-      te: "వ్యవసాయం, వ్యవసాయ యంత్రాలు, డైరీ, పౌల్ట్రీ, కోల్డ్-చెయిన్ మరియు వ్యవసాయ ప్రాసెసింగ్‌పై అంతర్జాతీయ ప్రదర్శన, ఉచిత విజిటర్ నమోదు మరియు ప్రత్యక్ష యంత్ర ప్రదర్శనలతో.",
+      en: "International exhibition on agriculture, farm machinery, dairy, poultry, cold-chain and agri processing technologies, with free visitor registration and live machinery demos.",
+      te: "వ్యవసాయం, వ్యవసాయ యంత్రాలు, డైరీ, పౌల్ట్రీ, కోల్డ్-చైన్ మరియు వ్యవసాయ ప్రాసెసింగ్ సాంకేతికతలపై అంతర్జాతీయ ప్రదర్శన. ఉచిత సందర్శక నమోదు మరియు ప్రత్యక్ష యంత్రాల ప్రదర్శనలు ఉన్నాయి.",
     },
     eventDate: "2027-08-20T09:00:00+05:30",
     endDate: "2027-08-22T18:00:00+05:30",

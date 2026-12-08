@@ -88,7 +88,7 @@ export function Navbar({
             onClick={() => setOpen(false)}
             className="flex min-w-0 items-center gap-3"
           >
-            <span className="grid size-11 shrink-0 place-items-center lg:size-12">
+            <span className="grid size-14 shrink-0 place-items-center lg:size-16">
               <BrandLogo alt={siteName} priority />
             </span>
             <span className="flex min-w-0 flex-col leading-tight">

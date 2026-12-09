@@ -2,13 +2,18 @@
 
 @theme inline {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), var(--font-noto-telugu), ui-serif,
+    Georgia, serif;
   --font-telugu: var(--font-noto-telugu), var(--font-geist-sans), sans-serif;
 
   --color-forest: #174d35;
   --color-forest-dark: #0f3626;
   --color-leaf: #39834a;
+  --color-leaf-soft: #dcead9;
   --color-gold: #d6a943;
   --color-gold-soft: #f3e3b6;
+  --color-clay: #a95531;
+  --color-clay-soft: #f2ddd1;
   --color-ivory: #f8f7f0;
   --color-sand: #efece0;
   --color-charcoal: #252b27;
@@ -34,6 +39,11 @@ body {
 html[lang="te"] body {
   font-family: var(--font-telugu);
   line-height: 1.7;
+}
+
+html[lang="te"] .font-display {
+  font-family: var(--font-telugu);
+  line-height: 1.35;
 }
 
 ::selection {

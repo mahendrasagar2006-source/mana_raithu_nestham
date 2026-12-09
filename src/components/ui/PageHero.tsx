@@ -31,7 +31,7 @@ export function PageHero({ eyebrow, title, subtitle, children }: PageHeroProps) 
                 {eyebrow}
               </p>
             ) : null}
-            <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+            <h1 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
               {title}
             </h1>
             {subtitle ? (

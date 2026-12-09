@@ -25,10 +25,10 @@ export function EventCard({ event, locale, labels, now }: EventCardProps) {
   const place = [event.district, event.state].filter(Boolean).join(", ");
 
   return (
-    <article className="group flex h-full gap-4 rounded-2xl border border-line bg-white p-5 transition hover:border-leaf/40 hover:shadow-[0_16px_36px_-24px_rgba(23,77,53,0.55)]">
+    <article className="group flex h-full gap-4 rounded-3xl border border-line bg-white p-5 transition hover:-translate-y-0.5 hover:border-leaf/40 hover:shadow-[0_20px_40px_-28px_rgba(23,77,53,0.55)]">
       <div
         className={cn(
-          "flex h-16 w-14 shrink-0 flex-col items-center justify-center rounded-xl text-center",
+          "flex h-16 w-14 shrink-0 flex-col items-center justify-center rounded-2xl text-center",
           past ? "bg-sand text-muted" : "bg-gold-soft text-forest-dark",
         )}
       >
@@ -42,7 +42,7 @@ export function EventCard({ event, locale, labels, now }: EventCardProps) {
 
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="flex items-start justify-between gap-2">
-          <h3 className="text-base font-semibold leading-snug text-forest-dark">
+          <h3 className="font-display text-lg font-medium leading-snug text-forest-dark">
             {webpageUrl ? (
               <a
                 href={webpageUrl}

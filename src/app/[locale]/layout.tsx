@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Noto_Sans_Telugu } from "next/font/google";
+import { Fraunces, Geist, Noto_Sans_Telugu } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import { Footer } from "@/components/layout/Footer";
@@ -17,6 +17,12 @@ const geist = Geist({
 const notoTelugu = Noto_Sans_Telugu({
   subsets: ["telugu"],
   variable: "--font-noto-telugu",
+  display: "swap",
+});
+
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-fraunces",
   display: "swap",
 });
 
@@ -67,7 +73,7 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className={`${geist.variable} ${notoTelugu.variable} h-full`}
+      className={`${geist.variable} ${notoTelugu.variable} ${fraunces.variable} h-full`}
     >
       <body className="flex min-h-full flex-col">
         <Navbar

@@ -16,12 +16,12 @@ export function SchemeCard({ scheme, locale, labels }: SchemeCardProps) {
   const benefits = pick(locale, scheme.benefits);
 
   return (
-    <article className="flex h-full flex-col rounded-2xl border border-line bg-white p-6 transition hover:border-gold/60 hover:shadow-[0_16px_36px_-24px_rgba(23,77,53,0.55)]">
+    <article className="flex h-full flex-col rounded-3xl border border-line bg-white p-6 transition hover:-translate-y-0.5 hover:border-gold/60 hover:shadow-[0_20px_40px_-28px_rgba(23,77,53,0.55)]">
       <Badge tone="leaf" className="w-fit normal-case tracking-normal">
         {department}
       </Badge>
 
-      <h3 className="mt-4 text-lg font-semibold leading-snug text-forest-dark">
+      <h3 className="mt-4 font-display text-xl font-medium leading-snug text-forest-dark">
         {pick(locale, scheme.title)}
       </h3>
 

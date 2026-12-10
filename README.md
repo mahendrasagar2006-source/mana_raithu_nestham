@@ -16,7 +16,8 @@ team can manage everything from a password-protected dashboard.
 - Home page with hero, quick access, upcoming events, latest news, apps and
   websites, schemes, farmer stories and learning resources.
 - Section pages for Events, Apps & Websites, Farmer Corner, Daily News
-  (with region filters), Government Schemes and Learning Center.
+  (with region filters), Mandi Prices (daily AGMARKNET feed), Government
+  Schemes and Learning Center.
 - About page with mission, values and contact information.
 - Server-rendered content services that fall back to sample data when
   Supabase is not configured or a query fails.
@@ -66,6 +67,7 @@ No backend is needed just to explore the UI.
 | `NEXT_PUBLIC_SUPABASE_URL`      | client      | Supabase project URL                     |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | client      | Supabase anonymous key (RLS enforced)    |
 | `SUPABASE_SERVICE_ROLE_KEY`     | server only | SQL setup and n8n ingestion              |
+| `DATA_GOV_IN_API_KEY`           | server only | Daily AGMARKNET mandi prices             |
 | `NEXT_PUBLIC_SITE_URL`          | client      | Public site URL for metadata and links   |
 
 Never prefix the service role key with `NEXT_PUBLIC_` and never import it into
@@ -145,6 +147,20 @@ note inside the workflow:
 4. The community team reviews pending articles in the admin dashboard before
    they appear on the site.
 
+## Mandi prices
+
+The **Mandi Prices** page (`/en/mandi-prices`, `/te/mandi-prices`) shows the
+latest wholesale prices for Telangana and Andhra Pradesh mandis with the
+arrival date, commodity, variety, market, district and minimum, modal and
+maximum price per quintal.
+
+- Data comes from the official
+  [AGMARKNET dataset on data.gov.in](https://data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi).
+- Add a free `DATA_GOV_IN_API_KEY` to load live daily prices. The page caches
+  the feed and refreshes it every hour.
+- Without a key, or when the government feed is temporarily unavailable, the
+  page falls back to a curated sample dataset so the UI always works.
+
 ## Project structure
 
 ```text
@@ -158,6 +174,7 @@ src/
     admin/               admin shell, login and resource forms
     cards/               content cards for each module
     layout/              Navbar, Footer, LanguageSwitcher
+    mandi/               daily mandi price browser and filters
     news/                client-side region filter
     ui/                  shared primitives (Container, PageHero, Badge, ...)
   data/                  demo content (bilingual)
@@ -165,7 +182,9 @@ src/
   lib/                   utilities, site config, Supabase clients
     admin/               resource configs, admin data access and formatting
     auth.ts              admin session lookup and route guard
+    mandi.ts             mandi price helpers and Telugu commodity names
   services/content.ts    data access with demo-data fallback
+  services/mandi.ts      AGMARKNET daily mandi price feed with sample fallback
   types/                 view models and database row types
 supabase/migrations/      schema and RLS policies
 n8n/workflows/            news ingestion workflow

@@ -86,6 +86,28 @@ export interface FarmerStoryItem {
   status: ContentStatus;
 }
 
+export interface MandiPriceItem {
+  id: string;
+  commodity: LocalizedText;
+  variety: string;
+  market: string;
+  district: string;
+  state: string;
+  minPrice: number;
+  maxPrice: number;
+  modalPrice: number;
+  arrivalDate: string;
+}
+
+export type MandiPriceSource = "agmarknet" | "sample";
+
+export interface MandiPriceSnapshot {
+  prices: MandiPriceItem[];
+  priceDate: string;
+  updatedAt: string;
+  source: MandiPriceSource;
+}
+
 export type LearningType = "guide" | "article" | "video";
 
 export interface LearningItem {

@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import {
   CalendarDays,
+  IndianRupee,
   Info,
   Landmark,
   Menu,
@@ -34,6 +35,7 @@ const primaryItems = [
   { key: "apps", path: "apps" },
   { key: "farmers", path: "farmer-corner" },
   { key: "news", path: "news" },
+  { key: "mandi", path: "mandi-prices" },
   { key: "schemes", path: "schemes" },
 ] as const;
 
@@ -43,6 +45,7 @@ const mobileIcons = {
   apps: Smartphone,
   farmers: Users,
   news: Newspaper,
+  mandi: IndianRupee,
   schemes: Landmark,
   about: Info,
 } as const;
@@ -101,13 +104,13 @@ export function Navbar({
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-0.5 lg:flex">
+          <nav className="hidden items-center gap-0.5 xl:flex">
             {primaryItems.map((item) => (
               <Link
                 key={item.key}
                 href={hrefFor(item.path)}
                 className={cn(
-                  "rounded-full px-3 py-2 text-sm font-medium transition",
+                  "rounded-full px-2.5 py-2 text-sm font-medium transition",
                   isActive(item.path)
                     ? "bg-forest/10 text-forest"
                     : "text-muted hover:bg-sand hover:text-forest",
@@ -125,7 +128,7 @@ export function Navbar({
               onClick={() => setOpen((value) => !value)}
               aria-expanded={open}
               aria-label={open ? "Close menu" : "Open menu"}
-              className="grid size-10 place-items-center rounded-xl border border-line bg-white text-forest lg:hidden"
+              className="grid size-10 place-items-center rounded-xl border border-line bg-white text-forest xl:hidden"
             >
               {open ? <X className="size-5" /> : <Menu className="size-5" />}
             </button>
@@ -133,7 +136,7 @@ export function Navbar({
         </div>
 
         {open ? (
-          <div className="border-t border-line bg-ivory lg:hidden">
+          <div className="border-t border-line bg-ivory xl:hidden">
             <nav className="mx-auto grid max-w-6xl gap-1 px-4 py-4 sm:px-6">
               {[...primaryItems, { key: "about", path: "about" } as const].map(
                 (item) => {

@@ -5,6 +5,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   CalendarDays,
+  IndianRupee,
   Landmark,
   MapPin,
   Newspaper,
@@ -34,6 +35,7 @@ import {
   sortEventsByPriority,
   sortNewsByDate,
 } from "@/services/content";
+import { getMandiPrices } from "@/services/mandi";
 import type {
   FarmerStoryItem,
   Locale,
@@ -353,7 +355,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const dict = getDictionary(locale);
   const now = await getNow();
 
-  const [events, newsItems, apps, websites, schemes, farmers] =
+  const [events, newsItems, apps, websites, schemes, farmers, mandi] =
     await Promise.all([
       getEvents(),
       getNews(),
@@ -361,6 +363,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       getWebsites(),
       getSchemes(),
       getFarmerStories(),
+      getMandiPrices(),
     ]);
 
   const upcomingEvents = sortEventsByPriority(
@@ -402,6 +405,13 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       icon: Newspaper,
       count: newsItems.length,
       iconClass: "bg-gold-soft text-forest-dark",
+    },
+    {
+      key: "mandi",
+      path: "mandi-prices",
+      icon: IndianRupee,
+      count: mandi.prices.length,
+      iconClass: "bg-leaf/10 text-forest",
     },
     {
       key: "schemes",
@@ -568,7 +578,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             </p>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {quickLinks.map((link) => {
               const Icon = link.icon;
               return (

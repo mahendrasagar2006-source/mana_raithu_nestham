@@ -35,7 +35,6 @@ import {
   sortEventsByPriority,
   sortNewsByDate,
 } from "@/services/content";
-import { getMandiPrices } from "@/services/mandi";
 import type {
   FarmerStoryItem,
   Locale,
@@ -355,7 +354,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const dict = getDictionary(locale);
   const now = await getNow();
 
-  const [events, newsItems, apps, websites, schemes, farmers, mandi] =
+  const [events, newsItems, apps, websites, schemes, farmers] =
     await Promise.all([
       getEvents(),
       getNews(),
@@ -363,7 +362,6 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       getWebsites(),
       getSchemes(),
       getFarmerStories(),
-      getMandiPrices(),
     ]);
 
   const upcomingEvents = sortEventsByPriority(
@@ -389,42 +387,36 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       key: "events",
       path: "events",
       icon: CalendarDays,
-      count: upcomingEvents.length,
       iconClass: "bg-leaf-soft text-forest",
     },
     {
       key: "apps",
       path: "apps",
       icon: Smartphone,
-      count: apps.length + websites.length,
       iconClass: "bg-clay-soft text-clay",
     },
     {
       key: "news",
       path: "news",
       icon: Newspaper,
-      count: newsItems.length,
       iconClass: "bg-gold-soft text-forest-dark",
     },
     {
       key: "mandi",
       path: "mandi-prices",
       icon: IndianRupee,
-      count: mandi.prices.length,
       iconClass: "bg-leaf/10 text-forest",
     },
     {
       key: "schemes",
       path: "schemes",
       icon: Landmark,
-      count: schemes.length,
       iconClass: "bg-sand text-forest",
     },
     {
       key: "farmers",
       path: "farmer-corner",
       icon: Users,
-      count: farmers.length,
       iconClass: "bg-forest/10 text-forest",
     },
   ] as const;
@@ -585,19 +577,13 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                 <Link
                   key={link.key}
                   href={`/${locale}/${link.path}`}
-                  aria-label={`${dict.nav[link.key]} — ${link.count}`}
                   className="group relative overflow-hidden rounded-2xl border border-line bg-white p-5 transition hover:-translate-y-1 hover:border-leaf/40 hover:shadow-[0_20px_40px_-28px_rgba(23,77,53,0.55)]"
                 >
-                  <div className="flex items-start justify-between gap-2">
                     <span
                       className={`grid size-11 place-items-center rounded-xl ${link.iconClass}`}
                     >
                       <Icon className="size-5" aria-hidden />
                     </span>
-                    <span className="rounded-full bg-sand px-2 py-0.5 text-[10px] font-semibold text-muted">
-                      {String(link.count).padStart(2, "0")}
-                    </span>
-                  </div>
                   <p className="mt-5 text-sm font-semibold leading-snug text-forest-dark">
                     {dict.nav[link.key]}
                   </p>

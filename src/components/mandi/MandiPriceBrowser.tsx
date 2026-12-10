@@ -1,14 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import {
-  ArrowLeft,
-  ArrowRight,
-  CalendarDays,
-  Search,
-  Store,
-  Wheat,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, Search } from "lucide-react";
 import { EmptyState } from "@/components/ui/EmptyState";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import { formatRupees, localizeState } from "@/lib/mandi";
@@ -98,38 +91,6 @@ export function MandiPriceBrowser({
   const start = (currentPage - 1) * PAGE_SIZE;
   const visible = filtered.slice(start, start + PAGE_SIZE);
 
-  const stats = useMemo(() => {
-    const markets = new Set(
-      items.map((item) => `${item.state}|${item.district}|${item.market}`),
-    );
-    const dates = items.map((item) => item.arrivalDate).sort();
-
-    return [
-      {
-        label: labels.totalRecords,
-        value: String(items.length),
-        icon: Wheat,
-      },
-      {
-        label: labels.totalCommodities,
-        value: String(new Set(items.map((item) => item.commodity.en)).size),
-        icon: Wheat,
-      },
-      {
-        label: labels.totalMarkets,
-        value: String(markets.size),
-        icon: Store,
-      },
-      {
-        label: labels.latestDate,
-        value: dates[dates.length - 1]
-          ? formatDate(dates[dates.length - 1], locale)
-          : "—",
-        icon: CalendarDays,
-      },
-    ];
-  }, [items, labels, locale]);
-
   const clearFilters = () => {
     setSearch("");
     setState("all");
@@ -139,28 +100,6 @@ export function MandiPriceBrowser({
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {stats.map((stat) => {
-          const Icon = stat.icon;
-          return (
-            <div
-              key={stat.label}
-              className="rounded-2xl border border-line bg-white p-4 sm:p-5"
-            >
-              <span className="grid size-9 place-items-center rounded-xl bg-leaf/10 text-leaf">
-                <Icon className="size-4" aria-hidden />
-              </span>
-              <p className="mt-3 font-display text-xl font-medium leading-none text-forest-dark">
-                {stat.value}
-              </p>
-              <p className="mt-1.5 text-[11px] leading-snug text-muted">
-                {stat.label}
-              </p>
-            </div>
-          );
-        })}
-      </div>
-
       <div className="rounded-2xl border border-line bg-white p-4 sm:p-5">
         <div className="grid gap-3 md:grid-cols-[1.5fr_1fr_1fr_auto]">
           <label className="relative block">
@@ -224,9 +163,7 @@ export function MandiPriceBrowser({
           </button>
         </div>
 
-        <p className="mt-3 text-xs text-muted">
-          {filtered.length} {labels.records} · {labels.priceUnit}
-        </p>
+        <p className="mt-3 text-xs text-muted">{labels.priceUnit}</p>
       </div>
 
       {items.length === 0 ? (

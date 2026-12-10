@@ -421,16 +421,6 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
     },
   ] as const;
 
-  const stats = [
-    { value: "02", label: dict.home.stats.states },
-    {
-      value: String(quickLinks.length).padStart(2, "0"),
-      label: dict.home.stats.sections,
-    },
-    { value: "100%", label: dict.home.stats.free },
-    { value: "తె • EN", label: dict.home.stats.bilingual },
-  ];
-
   return (
     <>
       <section className="relative overflow-hidden bg-ivory">
@@ -538,18 +528,6 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             </div>
           </div>
 
-          <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:mt-12 sm:grid-cols-4">
-            {stats.map((stat) => (
-              <div key={stat.label} className="bg-white/90 px-5 py-5 backdrop-blur">
-                <dt className="font-display text-2xl font-medium leading-none text-forest">
-                  {stat.value}
-                </dt>
-                <dd className="mt-1.5 text-[11px] leading-snug text-muted">
-                  {stat.label}
-                </dd>
-              </div>
-            ))}
-          </dl>
         </Container>
       </section>
 

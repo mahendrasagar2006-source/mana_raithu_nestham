@@ -99,7 +99,7 @@ export interface MandiPriceItem {
   arrivalDate: string;
 }
 
-export type MandiPriceSource = "agmarknet" | "sample";
+export type MandiPriceSource = "agmarknet" | "unavailable";
 
 export interface MandiPriceSnapshot {
   prices: MandiPriceItem[];

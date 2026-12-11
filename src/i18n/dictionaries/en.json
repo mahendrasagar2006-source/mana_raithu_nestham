@@ -109,10 +109,10 @@
     "mandi": {
       "title": "Daily Mandi Prices",
       "subtitle": "Wholesale commodity prices from mandis across Telangana and Andhra Pradesh, updated every day with minimum, modal and maximum rates.",
-      "empty": "No mandi prices are available yet.",
+      "empty": "The live mandi price feed is temporarily unavailable. Please check back shortly.",
       "updatedOn": "Prices as on",
       "sourceLive": "Live AGMARKNET data",
-      "sourceSample": "Sample data",
+      "sourceUnavailable": "Live data temporarily unavailable",
       "searchPlaceholder": "Search commodity, mandi or district",
       "commodity": "Commodity",
       "market": "Mandi",
@@ -133,7 +133,8 @@
       "totalCommodities": "Commodities",
       "totalMarkets": "Mandi markets",
       "latestDate": "Latest arrival",
-      "disclaimer": "These are wholesale rates per quintal collected from AGMARKNET. Actual prices can vary by quality, variety and location. Always confirm with your local mandi before selling."
+      "disclaimer": "These are wholesale rates per quintal collected from AGMARKNET, the Government of India price feed that CommodityOnline also publishes. Actual prices can vary by quality, variety and location. Always confirm with your local mandi before selling.",
+      "verifyOn": "Verify these prices on CommodityOnline"
     }
   },
   "regions": {

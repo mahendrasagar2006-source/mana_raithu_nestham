@@ -156,10 +156,28 @@ maximum price per quintal.
 
 - Data comes from the official
   [AGMARKNET dataset on data.gov.in](https://data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi).
-- Add a free `DATA_GOV_IN_API_KEY` to load live daily prices. The page caches
-  the feed and refreshes it every hour.
-- Without a key, or when the government feed is temporarily unavailable, the
-  page falls back to a curated sample dataset so the UI always works.
+- This is the same government feed that
+  [CommodityOnline](https://www.commodityonline.com/mandiprices) republishes, so
+  the rates match their site. The page links to CommodityOnline so farmers can
+  cross-check a price.
+- CommodityOnline cannot be scraped directly: it is protected by Cloudflare
+  (server requests get `403`) and its free view exposes only the latest ten
+  rows, with the full list reserved for its paid Mandi Pro plan. Reading the
+  AGMARKNET feed instead keeps the page complete, stable and licence-clean.
+- The page needs no setup: it uses the public sample API key published in the
+  data.gov.in docs, which returns real rates but is limited to ten rows per
+  request. The fetcher pages through the feed to load every record.
+- For faster, higher-limit access, add a free `DATA_GOV_IN_API_KEY` from
+  <https://data.gov.in> (**My Account**) to `.env.local` and restart the
+  server. The page caches live data and refreshes it every 15 minutes.
+- Prices are never invented. If AGMARKNET is unreachable or has no records
+  yet, the page shows **Live data temporarily unavailable** and an empty
+  table instead of sample rates.
+
+To use a personal key:
+
+1. Sign in at <https://data.gov.in> and copy the API key from **My Account**.
+2. Add `DATA_GOV_IN_API_KEY=...` to `.env.local` and restart the server.
 
 ## Project structure
 
@@ -184,7 +202,7 @@ src/
     auth.ts              admin session lookup and route guard
     mandi.ts             mandi price helpers and Telugu commodity names
   services/content.ts    data access with demo-data fallback
-  services/mandi.ts      AGMARKNET daily mandi price feed with sample fallback
+  services/mandi.ts      live AGMARKNET daily mandi price feed
   types/                 view models and database row types
 supabase/migrations/      schema and RLS policies
 n8n/workflows/            news ingestion workflow

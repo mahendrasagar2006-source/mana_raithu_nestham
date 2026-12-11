@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CalendarDays, RefreshCw } from "lucide-react";
+import { ArrowUpRight, CalendarDays, RefreshCw } from "lucide-react";
 import { MandiPriceBrowser } from "@/components/mandi/MandiPriceBrowser";
 import { Container } from "@/components/ui/Container";
 import { PageHero } from "@/components/ui/PageHero";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
+import { COMMODITYONLINE_MANDI_URL } from "@/lib/mandi";
 import { cn, formatDate } from "@/lib/utils";
 import { getMandiPrices } from "@/services/mandi";
 
@@ -38,10 +39,12 @@ export default async function MandiPricesPage({
         subtitle={labels.subtitle}
       >
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-ivory">
-            <CalendarDays className="size-3.5 text-gold" aria-hidden />
-            {labels.updatedOn} {formatDate(snapshot.priceDate, locale)}
-          </span>
+          {snapshot.prices.length > 0 ? (
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-ivory">
+              <CalendarDays className="size-3.5 text-gold" aria-hidden />
+              {labels.updatedOn} {formatDate(snapshot.priceDate, locale)}
+            </span>
+          ) : null}
           <span
             className={cn(
               "inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold",
@@ -53,7 +56,7 @@ export default async function MandiPricesPage({
             <RefreshCw className="size-3.5" aria-hidden />
             {snapshot.source === "agmarknet"
               ? labels.sourceLive
-              : labels.sourceSample}
+              : labels.sourceUnavailable}
           </span>
         </div>
       </PageHero>
@@ -65,9 +68,20 @@ export default async function MandiPricesPage({
           dict={dict}
         />
 
-        <p className="mt-8 rounded-2xl border border-line bg-sand/40 px-5 py-4 text-xs leading-relaxed text-muted">
-          {labels.disclaimer}
-        </p>
+        <div className="mt-8 rounded-2xl border border-line bg-sand/40 px-5 py-4">
+          <p className="text-xs leading-relaxed text-muted">
+            {labels.disclaimer}
+          </p>
+          <a
+            href={COMMODITYONLINE_MANDI_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2.5 inline-flex items-center gap-1 text-xs font-semibold text-forest underline-offset-4 hover:underline"
+          >
+            {labels.verifyOn}
+            <ArrowUpRight className="size-3.5" aria-hidden />
+          </a>
+        </div>
       </Container>
     </>
   );

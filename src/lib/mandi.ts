@@ -1,5 +1,16 @@
 import type { Locale, LocalizedText } from "@/types/content";
 
+/** Official AGMARKNET daily price feed used by the Mandi Prices page. */
+export const AGMARKNET_HOME_URL = "https://agmarknet.gov.in/";
+
+/**
+ * CommodityOnline publishes the same AGMARKNET rates but blocks automated
+ * reads (Cloudflare 403) and only shows ten free rows, so we link users to it
+ * for cross-checking instead of scraping it.
+ */
+export const COMMODITYONLINE_MANDI_URL =
+  "https://www.commodityonline.com/mandiprices";
+
 /**
  * Telugu names for the commodities that appear most often in the
  * Telangana / Andhra Pradesh mandi feed. Unknown commodities fall back to

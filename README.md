@@ -15,7 +15,7 @@ team can manage everything from a password-protected dashboard.
   from `/` based on the `NEXT_PUBLIC` locale cookie or `Accept-Language`.
 - Home page with hero, quick access, upcoming events, latest news, apps and
   websites, schemes, farmer stories and learning resources.
-- Section pages for Events, Apps & Websites, Farmer Corner, Daily News
+- Section pages for Events, Apps & Websites, About Farmers, Daily News
   (with region filters), Mandi Prices (daily AGMARKNET feed), Government
   Schemes and Learning Center.
 - About page with mission, values and contact information.

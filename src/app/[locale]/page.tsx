@@ -436,12 +436,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         <Container className="relative pb-10 pt-10 sm:pb-14 sm:pt-14 lg:pb-16 lg:pt-16">
           <div className="grid items-center gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14">
             <div>
-              <p className="inline-flex items-center gap-2 rounded-full border border-forest/10 bg-white/80 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-forest shadow-sm backdrop-blur">
-                <Sprout className="size-3.5 text-leaf" aria-hidden />
-                {dict.home.eyebrow}
-              </p>
-
-              <h1 className="mt-6 max-w-2xl text-balance font-display text-[2.6rem] font-medium leading-[1.12] tracking-tight text-forest-dark sm:text-6xl sm:leading-[1.06] lg:text-[4.15rem]">
+              <h1 className="max-w-2xl text-balance font-display text-[2.6rem] font-medium leading-[1.12] tracking-tight text-forest-dark sm:text-6xl sm:leading-[1.06] lg:text-[4.15rem]">
                 {dict.home.title}
               </h1>
 

@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, Search } from "lucide-react";
 import { EmptyState } from "@/components/ui/EmptyState";
 import type { Dictionary } from "@/i18n/get-dictionary";
-import { formatRupees, localizeState } from "@/lib/mandi";
+import { commodityRank, formatRupees, localizeState } from "@/lib/mandi";
 import { cn, formatDate, pick } from "@/lib/utils";
 import type { Locale, MandiPriceItem } from "@/types/content";
 
@@ -53,8 +53,10 @@ export function MandiPriceBrowser({
       }
     }
 
-    return Array.from(unique.entries()).sort((a, b) =>
-      a[1].localeCompare(b[1], locale === "te" ? "te-IN" : "en-IN"),
+    return Array.from(unique.entries()).sort(
+      (a, b) =>
+        commodityRank(a[0]) - commodityRank(b[0]) ||
+        a[1].localeCompare(b[1], locale === "te" ? "te-IN" : "en-IN"),
     );
   }, [items, locale]);
 
@@ -79,10 +81,12 @@ export function MandiPriceBrowser({
       })
       .sort(
         (a, b) =>
+          commodityRank(a.commodity.en) - commodityRank(b.commodity.en) ||
           pick(locale, a.commodity).localeCompare(
             pick(locale, b.commodity),
             locale === "te" ? "te-IN" : "en-IN",
-          ) || a.market.localeCompare(b.market),
+          ) ||
+          a.market.localeCompare(b.market),
       );
   }, [items, search, state, commodity, locale]);
 

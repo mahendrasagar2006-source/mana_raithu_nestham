@@ -18,21 +18,33 @@ export const COMMODITYONLINE_MANDI_URL =
  */
 const teluguCommodities: Record<string, string> = {
   paddy: "వరి",
+  "paddy(common)": "వరి",
   "paddy(dhan)(common)": "వరి",
   "paddy(dhan)(basmati)": "వరి",
   "paddy(dhan)(grade-a)": "వరి",
+  "paddy(fine/superfine/grade a)": "వరి",
   rice: "బియ్యం",
+  "rice(fine/superfine/grade a)": "బియ్యం",
   wheat: "గోధుమ",
   maize: "మొక్కజొన్న",
   jowar: "జొన్న",
+  "jowar(sorghum)": "జొన్న",
   bajra: "సజ్జ",
+  "bajra(pearl millet/cumbu)": "సజ్జ",
   ragi: "రాగి",
+  "ragi(finger millet)": "రాగి",
   cotton: "పత్తి",
   groundnut: "వేరుశనగ",
+  "ground nut seed": "వేరుశనగ",
+  "groundnut pods(raw)": "వేరుశనగ",
   soyabean: "సోయాబీన్",
   "red gram": "కందులు",
+  "red gram/arhar/tur(whole)": "కందులు",
   "green gram": "పెసలు",
+  "green gram(moong)(whole)": "పెసలు",
   "black gram": "మినుములు",
+  "black gram(urd beans)(whole)": "మినుములు",
+  "black gram dal(urd dal)": "మినపప్పు",
   "bengal gram": "శనగలు",
   "bengal gram(gram)(whole)": "శనగలు",
   "horse gram": "ఉలవలు",
@@ -41,8 +53,11 @@ const teluguCommodities: Record<string, string> = {
   chilli: "మిరప",
   "chilli red": "ఎండు మిరప",
   "chilly red": "ఎండు మిరప",
+  "chili red": "ఎండు మిరప",
   "dry chillies": "ఎండు మిరప",
+  "green chilli": "పచ్చి మిరప",
   onion: "ఉల్లిపాయ",
+  "onion green": "ఉల్లి ఆకులు",
   tomato: "టమాటా",
   potato: "బంగాళదుంప",
   brinjal: "వంకాయ",
@@ -65,6 +80,7 @@ const teluguCommodities: Record<string, string> = {
   copra: "కొబ్బరి పిప్పి",
   sesamum: "నువ్వులు",
   "sesamum(sesame,gigilum,till)": "నువ్వులు",
+  "sesamum(sesame,gingelly,til)": "నువ్వులు",
   sunflower: "పొద్దుతిరుగుడు",
   castor: "ఆముదం",
   "castor seed": "ఆముదం",
@@ -73,6 +89,9 @@ const teluguCommodities: Record<string, string> = {
   "corriander seed": "ధనియాలు",
   cumin: "జీలకర్ర",
   tamarind: "చింతపండు",
+  "tamarind fruit": "చింతపండు",
+  "gur(jaggery)": "బెల్లం",
+  cashewnuts: "జీడిపప్పు",
   garlic: "వెల్లుల్లి",
   ginger: "అల్లం",
   "sweet lime": "బత్తాయి",
@@ -94,6 +113,56 @@ const teluguCommodities: Record<string, string> = {
 
 function commodityKey(value: string): string {
   return value.trim().toLowerCase().replace(/\s+/g, " ");
+}
+
+/**
+ * Field crops that matter most to Telangana and Andhra Pradesh farmers. The
+ * mandi feed reports fruit and vegetable arrivals first, so ranking these
+ * crops ahead of the rest keeps paddy, cotton, maize, pulses and oilseeds at
+ * the top of the page instead of on a later page.
+ */
+const majorCropKeywords: readonly string[] = [
+  "paddy",
+  "rice",
+  "cotton",
+  "maize",
+  "groundnut",
+  "ground nut",
+  "red gram",
+  "arhar",
+  "bengal gram",
+  "black gram",
+  "green gram",
+  "moong",
+  "jowar",
+  "sorghum",
+  "bajra",
+  "pearl millet",
+  "ragi",
+  "finger millet",
+  "soyabean",
+  "sesamum",
+  "sesame",
+  "sunflower",
+  "castor",
+  "turmeric",
+  "chilli",
+  "chili",
+  "chillies",
+  "onion",
+  "tamarind",
+  "jaggery",
+];
+
+/** Lower ranks are major field crops; unlisted items share the last rank. */
+export function commodityRank(value: string): number {
+  const key = commodityKey(value);
+
+  for (let index = 0; index < majorCropKeywords.length; index += 1) {
+    if (key.includes(majorCropKeywords[index])) return index;
+  }
+
+  return majorCropKeywords.length;
 }
 
 export function localizeCommodity(value: string): LocalizedText {

@@ -8,7 +8,7 @@
     "home": "Home",
     "events": "Events",
     "apps": "Apps & Websites",
-    "farmers": "Farmer Corner",
+    "farmers": "About Farmers",
     "news": "Daily News",
     "mandi": "Mandi Prices",
     "schemes": "Schemes",
@@ -92,7 +92,7 @@
       "empty": "No apps or websites have been published yet."
     },
     "farmers": {
-      "title": "Farmer Corner",
+      "title": "About Farmers",
       "subtitle": "Success stories, experiences and innovative practices from farmers in our community.",
       "empty": "No farmer stories have been published yet."
     },

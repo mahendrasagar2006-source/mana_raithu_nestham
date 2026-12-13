@@ -2,7 +2,7 @@
 
 A bilingual (Telugu / English) agricultural community website for farmers in
 Telangana and Andhra Pradesh. It brings events, useful apps and websites,
-daily news, government schemes, farmer stories and learning resources into a
+daily news,daily market prices, government schemes, farmer stories and learning resources into a
 single mobile-friendly place.
 
 The site ships with demo content so it runs immediately. When Supabase is

@@ -116,10 +116,8 @@ function commodityKey(value: string): string {
 }
 
 /**
- * Field crops that matter most to Telangana and Andhra Pradesh farmers. The
- * mandi feed reports fruit and vegetable arrivals first, so ranking these
- * crops ahead of the rest keeps paddy, cotton, maize, pulses and oilseeds at
- * the top of the page instead of on a later page.
+ * Field crops that matter most to Telangana and Andhra Pradesh farmers.
+ * These rank ahead of other commodities when reports share the same date.
  */
 const majorCropKeywords: readonly string[] = [
   "paddy",

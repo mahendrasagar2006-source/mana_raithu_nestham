@@ -139,6 +139,7 @@ async function fetchStatePrices(
     url.searchParams.set("limit", String(PAGE_SIZE));
     url.searchParams.set("offset", String(offset));
     url.searchParams.set("filters[state.keyword]", state);
+    url.searchParams.set("sort[arrival_date]", "desc");
 
     const response = await fetch(url, {
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),

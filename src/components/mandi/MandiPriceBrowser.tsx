@@ -81,6 +81,7 @@ export function MandiPriceBrowser({
       })
       .sort(
         (a, b) =>
+          b.arrivalDate.localeCompare(a.arrivalDate) ||
           commodityRank(a.commodity.en) - commodityRank(b.commodity.en) ||
           pick(locale, a.commodity).localeCompare(
             pick(locale, b.commodity),

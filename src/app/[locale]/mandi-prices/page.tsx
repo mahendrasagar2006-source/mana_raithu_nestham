@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
+import { Suspense } from "react";
 import { ArrowUpRight, CalendarDays, RefreshCw } from "lucide-react";
 import { MandiPriceBrowser } from "@/components/mandi/MandiPriceBrowser";
 import { Container } from "@/components/ui/Container";
@@ -26,6 +28,41 @@ export default async function MandiPricesPage({
 }: PageProps<"/[locale]/mandi-prices">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
+
+  return (
+    <Suspense fallback={<MandiPricesFallback locale={locale} />}>
+      <MandiPricesContent locale={locale} />
+    </Suspense>
+  );
+}
+
+function MandiPricesFallback({ locale }: { locale: "en" | "te" }) {
+  const dict = getDictionary(locale);
+  const labels = dict.sections.mandi;
+
+  return (
+    <>
+      <PageHero
+        eyebrow={dict.nav.mandi}
+        title={labels.title}
+        subtitle={labels.subtitle}
+      />
+      <Container className="py-12 sm:py-16">
+        <div
+          aria-busy="true"
+          aria-label={labels.title}
+          className="space-y-6"
+        >
+          <div className="h-20 animate-pulse rounded-2xl bg-sand/60" />
+          <div className="h-[32rem] animate-pulse rounded-2xl bg-sand/60" />
+        </div>
+      </Container>
+    </>
+  );
+}
+
+async function MandiPricesContent({ locale }: { locale: "en" | "te" }) {
+  await connection();
 
   const dict = getDictionary(locale);
   const labels = dict.sections.mandi;

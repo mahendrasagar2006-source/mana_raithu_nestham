@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { ArrowUpRight, CalendarDays, RefreshCw } from "lucide-react";
 import { MandiPriceBrowser } from "@/components/mandi/MandiPriceBrowser";
+import { MandiPriceRefreshButton } from "@/components/mandi/MandiPriceRefreshButton";
 import { Container } from "@/components/ui/Container";
 import { PageHero } from "@/components/ui/PageHero";
 import { isLocale } from "@/i18n/config";
@@ -82,6 +83,13 @@ async function MandiPricesContent({ locale }: { locale: "en" | "te" }) {
               {labels.updatedOn} {formatDate(snapshot.priceDate, locale)}
             </span>
           ) : null}
+          <MandiPriceRefreshButton
+            labels={{
+              refresh: labels.refresh,
+              refreshing: labels.refreshing,
+              refreshFailed: labels.refreshFailed,
+            }}
+          />
           <span
             className={cn(
               "inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold",

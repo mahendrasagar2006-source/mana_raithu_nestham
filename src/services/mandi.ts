@@ -1,4 +1,4 @@
-import { cacheLife } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 import {
   latestDate,
   localizeCommodity,
@@ -10,6 +10,7 @@ const MANDI_API_URL =
   "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070";
 
 const MANDI_STATES = ["Telangana", "Andhra Pradesh"] as const;
+export const MANDI_PRICES_CACHE_TAG = "mandi-prices";
 
 /**
  * data.gov.in publishes this sample key in its own API documentation. It lets
@@ -171,6 +172,7 @@ async function fetchStatePrices(
  */
 async function loadMandiPrices(): Promise<MandiPriceSnapshot> {
   "use cache";
+  cacheTag(MANDI_PRICES_CACHE_TAG);
   // AGMARKNET publishes once a day; refresh every 15 minutes so the page picks
   // up the new snapshot quickly without hammering the public API key.
   cacheLife({ stale: 300, revalidate: 900, expire: 86400 });

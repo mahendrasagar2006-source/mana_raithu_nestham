@@ -26,21 +26,16 @@ const MAX_PAGES_PER_STATE = 20;
 const REQUEST_TIMEOUT_MS = 15000;
 
 interface ApiRecord {
-  state?: string;
-  district?: string;
-  market?: string;
-  commodity?: string;
-  variety?: string;
-  grade?: string;
-  arrival_date?: string;
-  min_price?: number | string;
-  max_price?: number | string;
-  modal_price?: number | string;
+  [key: string]: string | number | undefined;
 }
 
 interface ApiResponse {
   records?: ApiRecord[];
   total?: number | string;
+  count?: number | string;
+  status?: string;
+  message?: string;
+  error?: string | { message?: string };
 }
 
 function toNumber(value: number | string | undefined): number {
@@ -76,6 +71,15 @@ function stableId(key: string): string {
   return `agmarknet-${(hash >>> 0).toString(36)}`;
 }
 
+function readField(record: ApiRecord, keys: string[]): string {
+  for (const key of keys) {
+    const value = record[key];
+    if (typeof value === "string" && value.trim()) return value.trim();
+    if (typeof value === "number" && Number.isFinite(value)) return String(value);
+  }
+  return "";
+}
+
 function parseRecords(
   records: ApiRecord[],
   fallbackState: string,
@@ -83,30 +87,32 @@ function parseRecords(
   const prices: MandiPriceItem[] = [];
 
   for (const record of records) {
-    const commodity = record.commodity?.trim();
-    const market = record.market?.trim();
-    const state = record.state?.trim() || fallbackState;
+    const commodity = readField(record, ["commodity", "Commodity"]);
+    const market = readField(record, ["market", "Market"]);
+    const state = readField(record, ["state", "State"]) || fallbackState;
 
     if (!commodity || !market) continue;
     if (!MANDI_STATES.includes(state as (typeof MANDI_STATES)[number])) {
       continue;
     }
 
-    const minPrice = toNumber(record.min_price);
-    const maxPrice = toNumber(record.max_price);
-    const modalPrice = toNumber(record.modal_price);
+    const minPrice = toNumber(record.min_price ?? record.Min_Price);
+    const maxPrice = toNumber(record.max_price ?? record.Max_Price);
+    const modalPrice = toNumber(record.modal_price ?? record.Modal_Price);
 
     if (minPrice <= 0 && maxPrice <= 0 && modalPrice <= 0) continue;
 
-    const arrivalDate = normalizeArrivalDate(record.arrival_date);
+    const arrivalDate = normalizeArrivalDate(
+      readField(record, ["arrival_date", "Arrival_Date", "arrivalDate"]),
+    );
     if (!arrivalDate) continue;
 
     const item: MandiPriceItem = {
       id: "",
       commodity: localizeCommodity(commodity),
-      variety: record.variety?.trim() ?? "",
+      variety: readField(record, ["variety", "Variety"]),
       market,
-      district: record.district?.trim() ?? "",
+      district: readField(record, ["district", "District"]),
       state,
       minPrice,
       maxPrice,
@@ -125,6 +131,28 @@ async function fetchStatePrices(
   apiKey: string,
   state: string,
 ): Promise<MandiPriceItem[]> {
+  const filterKeys = ["filters[State]", "filters[state.keyword]", "filters[state]"] as const;
+  let lastError: Error | null = null;
+
+  for (const filterKey of filterKeys) {
+    try {
+      const prices = await fetchStatePricesWithFilter(apiKey, state, filterKey);
+      if (prices.length > 0) return prices;
+      // Empty result may mean the filter key wasn't accepted; try the next one.
+      lastError = new Error(`${state} mandi feed returned no records using ${filterKey}`);
+    } catch (error) {
+      lastError = error instanceof Error ? error : new Error(String(error));
+    }
+  }
+
+  throw lastError ?? new Error(`${state} mandi feed returned no records`);
+}
+
+async function fetchStatePricesWithFilter(
+  apiKey: string,
+  state: string,
+  filterKey: string,
+): Promise<MandiPriceItem[]> {
   const prices: MandiPriceItem[] = [];
   let offset = 0;
   let total = Number.POSITIVE_INFINITY;
@@ -139,19 +167,35 @@ async function fetchStatePrices(
     url.searchParams.set("format", "json");
     url.searchParams.set("limit", String(PAGE_SIZE));
     url.searchParams.set("offset", String(offset));
-    url.searchParams.set("filters[state.keyword]", state);
+    if (filterKey && state) {
+      url.searchParams.set(filterKey, state);
+    }
     url.searchParams.set("sort[arrival_date]", "desc");
 
     const response = await fetch(url, {
+      headers: {
+        Accept: "application/json",
+        "User-Agent": "ManaRaithuNestham/1.0 (+mandi-prices)",
+      },
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
 
     if (!response.ok) {
+      if (prices.length > 0) break;
       throw new Error(`${state} mandi feed returned ${response.status}`);
     }
 
     const payload = (await response.json()) as ApiResponse;
     const records = payload.records ?? [];
+    const payloadError =
+      typeof payload.error === "string"
+        ? payload.error
+        : payload.error?.message ?? payload.message;
+
+    if (payloadError && records.length === 0) {
+      if (prices.length > 0) break;
+      throw new Error(`${state} mandi feed error: ${payloadError}`);
+    }
 
     if (records.length === 0) break;
 
@@ -160,7 +204,58 @@ async function fetchStatePrices(
     // data.gov.in caps `count` (often at 10 with the public sample key), so
     // advance by the rows actually returned instead of by the requested limit.
     offset += records.length;
-    total = Number(payload.total ?? offset);
+    const reportedTotal = Number(payload.total ?? payload.count ?? offset);
+    total = Number.isFinite(reportedTotal) && reportedTotal > 0 ? reportedTotal : offset;
+  }
+
+  return prices;
+}
+
+async function fetchAllStatePrices(apiKey: string): Promise<MandiPriceItem[]> {
+  const responses = await Promise.allSettled(
+    MANDI_STATES.map((state) => fetchStatePrices(apiKey, state)),
+  );
+
+  const seen = new Set<string>();
+  const prices: MandiPriceItem[] = [];
+  const errors: string[] = [];
+
+  for (const response of responses) {
+    if (response.status === "rejected") {
+      errors.push(
+        response.reason instanceof Error
+          ? response.reason.message
+          : String(response.reason),
+      );
+      continue;
+    }
+
+    for (const item of response.value) {
+      const key = recordKey(item);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      prices.push(item);
+    }
+  }
+
+  if (prices.length === 0) {
+    // Some API deployments ignore state filters; fall back to paging the feed
+    // and keeping only Telangana/Andhra Pradesh rows.
+    try {
+      const fallback = await fetchStatePricesWithFilter(apiKey, "", "");
+      for (const item of fallback) {
+        const key = recordKey(item);
+        if (seen.has(key)) continue;
+        seen.add(key);
+        prices.push(item);
+      }
+    } catch (error) {
+      errors.push(error instanceof Error ? error.message : String(error));
+    }
+  }
+
+  if (prices.length === 0 && errors.length > 0) {
+    throw new Error(errors.join("; "));
   }
 
   return prices;
@@ -177,38 +272,30 @@ async function loadMandiPrices(): Promise<MandiPriceSnapshot> {
   // up the new snapshot quickly without hammering the public API key.
   cacheLife({ stale: 300, revalidate: 900, expire: 86400 });
 
-  const apiKey =
-    process.env.DATA_GOV_IN_API_KEY?.trim() || PUBLIC_DATA_GOV_IN_API_KEY;
+  const configuredKey = process.env.DATA_GOV_IN_API_KEY?.trim();
+  const apiKeys = configuredKey
+    ? [configuredKey, PUBLIC_DATA_GOV_IN_API_KEY].filter(
+        (key, index, keys) => keys.indexOf(key) === index,
+      )
+    : [PUBLIC_DATA_GOV_IN_API_KEY];
 
-  const responses = await Promise.allSettled(
-    MANDI_STATES.map((state) => fetchStatePrices(apiKey, state)),
-  );
+  let prices: MandiPriceItem[] = [];
+  const errors: string[] = [];
 
-  const seen = new Set<string>();
-  const prices: MandiPriceItem[] = [];
-
-  for (const response of responses) {
-    if (response.status === "rejected") {
-      console.warn(
-        "Mandi price feed unavailable:",
-        response.reason instanceof Error
-          ? response.reason.message
-          : response.reason,
-      );
-      continue;
-    }
-
-    for (const item of response.value) {
-      const key = recordKey(item);
-      if (seen.has(key)) continue;
-      seen.add(key);
-      prices.push(item);
+  for (const apiKey of apiKeys) {
+    try {
+      prices = await fetchAllStatePrices(apiKey);
+      if (prices.length > 0) break;
+    } catch (error) {
+      errors.push(error instanceof Error ? error.message : String(error));
     }
   }
 
   if (prices.length === 0) {
     throw new Error(
-      "AGMARKNET returned no mandi price records for Telangana or Andhra Pradesh",
+      errors.length > 0
+        ? `AGMARKNET mandi price feed unavailable: ${errors.join(" | ")}`
+        : "AGMARKNET returned no mandi price records for Telangana or Andhra Pradesh",
     );
   }
 

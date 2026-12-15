@@ -22,7 +22,6 @@ const PUBLIC_DATA_GOV_IN_API_KEY =
   "579b464db66ec23bdd000001cdd3946e44ce4aad7209ff7b23ac571b";
 
 const PAGE_SIZE = 1000;
-const MAX_PAGES_PER_STATE = 20;
 const REQUEST_TIMEOUT_MS = 15000;
 
 interface ApiRecord {
@@ -157,11 +156,7 @@ async function fetchStatePricesWithFilter(
   let offset = 0;
   let total = Number.POSITIVE_INFINITY;
 
-  for (
-    let page = 0;
-    page < MAX_PAGES_PER_STATE && offset < total;
-    page += 1
-  ) {
+  while (offset < total) {
     const url = new URL(MANDI_API_URL);
     url.searchParams.set("api-key", apiKey);
     url.searchParams.set("format", "json");

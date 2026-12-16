@@ -21,7 +21,10 @@ export const MANDI_PRICES_CACHE_TAG = "mandi-prices";
 const PUBLIC_DATA_GOV_IN_API_KEY =
   "579b464db66ec23bdd000001cdd3946e44ce4aad7209ff7b23ac571b";
 
+// Request a large page; the public sample key may cap this to 10 rows.
 const PAGE_SIZE = 1000;
+// Safety cap to avoid crawling the whole national feed on the rate-limited key.
+const MAX_PAGES_PER_REQUEST = 60;
 const REQUEST_TIMEOUT_MS = 15000;
 
 interface ApiRecord {
@@ -155,8 +158,9 @@ async function fetchStatePricesWithFilter(
   const prices: MandiPriceItem[] = [];
   let offset = 0;
   let total = Number.POSITIVE_INFINITY;
+  let pages = 0;
 
-  while (offset < total) {
+  while (offset < total && pages < MAX_PAGES_PER_REQUEST) {
     const url = new URL(MANDI_API_URL);
     url.searchParams.set("api-key", apiKey);
     url.searchParams.set("format", "json");
@@ -173,11 +177,12 @@ async function fetchStatePricesWithFilter(
         "User-Agent": "ManaRaithuNestham/1.0 (+mandi-prices)",
       },
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+      cache: "no-store",
     });
 
     if (!response.ok) {
       if (prices.length > 0) break;
-      throw new Error(`${state} mandi feed returned ${response.status}`);
+      throw new Error(`${state || "All states"} mandi feed returned ${response.status}`);
     }
 
     const payload = (await response.json()) as ApiResponse;
@@ -189,18 +194,24 @@ async function fetchStatePricesWithFilter(
 
     if (payloadError && records.length === 0) {
       if (prices.length > 0) break;
-      throw new Error(`${state} mandi feed error: ${payloadError}`);
+      throw new Error(`${state || "All states"} mandi feed error: ${payloadError}`);
     }
 
     if (records.length === 0) break;
 
-    prices.push(...parseRecords(records, state));
+    const parsed = parseRecords(records, state);
+    prices.push(...parsed);
+    pages += 1;
 
     // data.gov.in caps `count` (often at 10 with the public sample key), so
     // advance by the rows actually returned instead of by the requested limit.
     offset += records.length;
     const reportedTotal = Number(payload.total ?? payload.count ?? offset);
     total = Number.isFinite(reportedTotal) && reportedTotal > 0 ? reportedTotal : offset;
+
+    // When scanning the national feed (no state filter) with a rate-limited
+    // key, stop early once we've collected a reasonable number of local rows.
+    if (!state && prices.length >= 200) break;
   }
 
   return prices;
@@ -257,16 +268,10 @@ async function fetchAllStatePrices(apiKey: string): Promise<MandiPriceItem[]> {
 }
 
 /**
- * Loads live AGMARKNET rates. Throws rather than returning invented prices so
- * the cache never stores an empty or fake snapshot.
+ * Fetches live AGMARKNET rates directly from data.gov.in. Throws rather than
+ * returning invented prices so callers never store an empty or fake snapshot.
  */
-async function loadMandiPrices(): Promise<MandiPriceSnapshot> {
-  "use cache";
-  cacheTag(MANDI_PRICES_CACHE_TAG);
-  // AGMARKNET publishes once a day; refresh every 15 minutes so the page picks
-  // up the new snapshot quickly without hammering the public API key.
-  cacheLife({ stale: 300, revalidate: 900, expire: 86400 });
-
+export async function fetchMandiPricesFresh(): Promise<MandiPriceSnapshot> {
   const configuredKey = process.env.DATA_GOV_IN_API_KEY?.trim();
   const apiKeys = configuredKey
     ? [configuredKey, PUBLIC_DATA_GOV_IN_API_KEY].filter(
@@ -308,6 +313,20 @@ async function loadMandiPrices(): Promise<MandiPriceSnapshot> {
     updatedAt: new Date().toISOString(),
     source: "agmarknet",
   };
+}
+
+/**
+ * Cached mandi price snapshot for the public page. Revalidated by tag (refresh
+ * button) and on the cache schedule below.
+ */
+async function loadMandiPrices(): Promise<MandiPriceSnapshot> {
+  "use cache";
+  cacheTag(MANDI_PRICES_CACHE_TAG);
+  // AGMARKNET publishes once a day; refresh every 15 minutes so the page picks
+  // up the new snapshot quickly without hammering the public API key.
+  cacheLife({ stale: 300, revalidate: 900, expire: 86400 });
+
+  return fetchMandiPricesFresh();
 }
 
 export async function getMandiPrices(): Promise<MandiPriceSnapshot> {

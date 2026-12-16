@@ -1,12 +1,12 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, Search } from "lucide-react";
 import { EmptyState } from "@/components/ui/EmptyState";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import { commodityRank, formatRupees, localizeState } from "@/lib/mandi";
 import { cn, formatDate, pick } from "@/lib/utils";
-import type { Locale, MandiPriceItem } from "@/types/content";
+import type { Locale, MandiPriceItem, MandiPriceSnapshot } from "@/types/content";
 
 const PAGE_SIZE = 25;
 
@@ -27,10 +27,39 @@ export function MandiPriceBrowser({
   const [state, setState] = useState("all");
   const [commodity, setCommodity] = useState("all");
   const [page, setPage] = useState(1);
+  const [loadingLive, setLoadingLive] = useState(items.length === 0);
+  const [liveItems, setLiveItems] = useState<MandiPriceItem[] | null>(null);
+
+  // If the server-side fetch was unavailable, try the live API from the client.
+  useEffect(() => {
+    if (items.length > 0) {
+      return;
+    }
+    let cancelled = false;
+    async function loadLive() {
+      try {
+        const res = await fetch("/api/mandi-prices", { cache: "no-store" });
+        const data = (await res.json()) as MandiPriceSnapshot & { error?: string };
+        if (!cancelled && res.ok && data.source === "agmarknet" && data.prices?.length) {
+          setLiveItems(data.prices);
+        }
+      } catch (err) {
+        console.error("Live mandi price fetch failed:", err);
+      } finally {
+        if (!cancelled) setLoadingLive(false);
+      }
+    }
+    void loadLive();
+    return () => {
+      cancelled = true;
+    };
+  }, [items.length]);
+
+  const sourceItems = items.length > 0 ? items : (liveItems ?? items);
 
   const states = useMemo(() => {
     const unique = Array.from(
-      new Set(items.map((item) => item.state).filter(Boolean)),
+      new Set(sourceItems.map((item) => item.state).filter(Boolean)),
     );
 
     return unique.sort((a, b) => {
@@ -42,12 +71,12 @@ export function MandiPriceBrowser({
       };
       return rank(a) - rank(b) || a.localeCompare(b);
     });
-  }, [items]);
+  }, [sourceItems]);
 
   const commodities = useMemo(() => {
     const unique = new Map<string, string>();
 
-    for (const item of items) {
+    for (const item of sourceItems) {
       if (!unique.has(item.commodity.en)) {
         unique.set(item.commodity.en, pick(locale, item.commodity));
       }
@@ -58,12 +87,12 @@ export function MandiPriceBrowser({
         commodityRank(a[0]) - commodityRank(b[0]) ||
         a[1].localeCompare(b[1], locale === "te" ? "te-IN" : "en-IN"),
     );
-  }, [items, locale]);
+  }, [sourceItems, locale]);
 
   const filtered = useMemo(() => {
     const query = search.trim().toLowerCase();
 
-    return items
+    return sourceItems
       .filter((item) => {
         if (state !== "all" && item.state !== state) return false;
         if (commodity !== "all" && item.commodity.en !== commodity) return false;
@@ -89,7 +118,7 @@ export function MandiPriceBrowser({
           ) ||
           a.market.localeCompare(b.market),
       );
-  }, [items, search, state, commodity, locale]);
+  }, [sourceItems, search, state, commodity, locale]);
 
   const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const currentPage = Math.min(page, pageCount);
@@ -171,8 +200,8 @@ export function MandiPriceBrowser({
         <p className="mt-3 text-xs text-muted">{labels.priceUnit}</p>
       </div>
 
-      {items.length === 0 ? (
-        <EmptyState message={labels.empty} />
+      {sourceItems.length === 0 ? (
+        <EmptyState message={loadingLive ? labels.refreshing : labels.empty} />
       ) : filtered.length === 0 ? (
         <EmptyState message={labels.noResults} />
       ) : (

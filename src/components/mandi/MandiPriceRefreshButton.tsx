@@ -25,6 +25,17 @@ export function MandiPriceRefreshButton({
     setRefreshFailed(false);
     startTransition(async () => {
       try {
+        // Hit the live API first to confirm fresh data is available.
+        const res = await fetch("/api/mandi-prices", { cache: "no-store" });
+        if (!res.ok) {
+          throw new Error(`Mandi price API returned ${res.status}`);
+        }
+        const data = (await res.json()) as { source?: string; prices?: unknown[] };
+        if (data.source !== "agmarknet" || !Array.isArray(data.prices) || data.prices.length === 0) {
+          throw new Error("Mandi price API returned no prices");
+        }
+
+        // Invalidate the server cache tag, then refresh the server component.
         await refreshMandiPrices();
         router.refresh();
       } catch (error) {

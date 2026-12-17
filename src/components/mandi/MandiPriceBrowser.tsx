@@ -27,21 +27,25 @@ export function MandiPriceBrowser({
   const [state, setState] = useState("all");
   const [commodity, setCommodity] = useState("all");
   const [page, setPage] = useState(1);
-  const [loadingLive, setLoadingLive] = useState(items.length === 0);
+  const [loadingLive, setLoadingLive] = useState(true);
   const [liveItems, setLiveItems] = useState<MandiPriceItem[] | null>(null);
 
-  // If the server-side fetch was unavailable, try the live API from the client.
+  // Always fetch the live API on mount so the page shows the latest daily prices
+  // even when the server-side cache is serving a previous snapshot (or nothing).
   useEffect(() => {
-    if (items.length > 0) {
-      return;
-    }
     let cancelled = false;
     async function loadLive() {
       try {
         const res = await fetch("/api/mandi-prices", { cache: "no-store" });
         const data = (await res.json()) as MandiPriceSnapshot & { error?: string };
         if (!cancelled && res.ok && data.source === "agmarknet" && data.prices?.length) {
-          setLiveItems(data.prices);
+          const latest = data.priceDate || data.prices[0]?.arrivalDate || "";
+          const serverLatest = items[0]?.arrivalDate || "";
+          // Prefer live data when it's newer than the server snapshot, or when
+          // the server had nothing to show.
+          if (items.length === 0 || latest >= serverLatest) {
+            setLiveItems(data.prices);
+          }
         }
       } catch (err) {
         console.error("Live mandi price fetch failed:", err);
@@ -53,13 +57,49 @@ export function MandiPriceBrowser({
     return () => {
       cancelled = true;
     };
-  }, [items.length]);
+  }, [items]);
 
-  const sourceItems = items.length > 0 ? items : (liveItems ?? items);
+  const serverLatest = items.reduce(
+    (max, item) => (item.arrivalDate > max ? item.arrivalDate : max),
+    "",
+  );
+  const liveLatest = (liveItems ?? []).reduce(
+    (max, item) => (item.arrivalDate > max ? item.arrivalDate : max),
+    "",
+  );
+  const sourceItems =
+    liveItems && (items.length === 0 || liveLatest >= serverLatest)
+      ? liveItems
+      : items;
+
+  // Keep the list focused on the latest available market day (daily prices),
+  // with a small lookback so the table isn't empty on mornings before publish.
+  const dailyItems = useMemo(() => {
+    if (sourceItems.length === 0) return sourceItems;
+    const latest = sourceItems.reduce(
+      (max, item) => (item.arrivalDate > max ? item.arrivalDate : max),
+      "",
+    );
+    if (!latest) return sourceItems;
+    // Include records from the latest 2 market days to avoid an empty table
+    // when some commodities report a day earlier.
+    const cutoff = new Date(`${latest}T00:00:00Z`);
+    if (Number.isNaN(cutoff.getTime())) return sourceItems;
+    cutoff.setUTCDate(cutoff.getUTCDate() - 1);
+    const cutoffIso = cutoff.toISOString().slice(0, 10);
+    const recent = sourceItems.filter((item) => item.arrivalDate >= cutoffIso);
+    return recent.length > 0 ? recent : sourceItems;
+  }, [sourceItems]);
+
+  const displayDate =
+    dailyItems.reduce(
+      (max, item) => (item.arrivalDate > max ? item.arrivalDate : max),
+      "",
+    ) || "";
 
   const states = useMemo(() => {
     const unique = Array.from(
-      new Set(sourceItems.map((item) => item.state).filter(Boolean)),
+      new Set(dailyItems.map((item) => item.state).filter(Boolean)),
     );
 
     return unique.sort((a, b) => {
@@ -71,12 +111,12 @@ export function MandiPriceBrowser({
       };
       return rank(a) - rank(b) || a.localeCompare(b);
     });
-  }, [sourceItems]);
+  }, [dailyItems]);
 
   const commodities = useMemo(() => {
     const unique = new Map<string, string>();
 
-    for (const item of sourceItems) {
+    for (const item of dailyItems) {
       if (!unique.has(item.commodity.en)) {
         unique.set(item.commodity.en, pick(locale, item.commodity));
       }
@@ -87,12 +127,12 @@ export function MandiPriceBrowser({
         commodityRank(a[0]) - commodityRank(b[0]) ||
         a[1].localeCompare(b[1], locale === "te" ? "te-IN" : "en-IN"),
     );
-  }, [sourceItems, locale]);
+  }, [dailyItems, locale]);
 
   const filtered = useMemo(() => {
     const query = search.trim().toLowerCase();
 
-    return sourceItems
+    return dailyItems
       .filter((item) => {
         if (state !== "all" && item.state !== state) return false;
         if (commodity !== "all" && item.commodity.en !== commodity) return false;
@@ -118,7 +158,7 @@ export function MandiPriceBrowser({
           ) ||
           a.market.localeCompare(b.market),
       );
-  }, [sourceItems, search, state, commodity, locale]);
+  }, [dailyItems, search, state, commodity, locale]);
 
   const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const currentPage = Math.min(page, pageCount);
@@ -135,6 +175,18 @@ export function MandiPriceBrowser({
   return (
     <div className="space-y-6">
       <div className="rounded-2xl border border-line bg-white p-4 sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3">
+          <p className="text-xs font-medium text-muted">
+            {displayDate
+              ? `${labels.updatedOn} ${formatDate(displayDate, locale)}`
+              : labels.sourceUnavailable}
+          </p>
+          {loadingLive ? (
+            <p className="text-xs text-muted" aria-live="polite">
+              {labels.refreshing}
+            </p>
+          ) : null}
+        </div>
         <div className="grid gap-3 md:grid-cols-[1.5fr_1fr_1fr_auto]">
           <label className="relative block">
             <span className="sr-only">{labels.searchPlaceholder}</span>

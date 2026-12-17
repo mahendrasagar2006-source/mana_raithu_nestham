@@ -22,10 +22,10 @@ const PUBLIC_DATA_GOV_IN_API_KEY =
   "579b464db66ec23bdd000001cdd3946e44ce4aad7209ff7b23ac571b";
 
 // Request a large page; the public sample key may cap this to 10 rows.
-const PAGE_SIZE = 1000;
-// Safety cap to avoid crawling the whole national feed on the rate-limited key.
-const MAX_PAGES_PER_REQUEST = 60;
-const REQUEST_TIMEOUT_MS = 15000;
+const PAGE_SIZE = 500;
+// Cap pages to keep requests fast (public key returns ~10 rows per request).
+const MAX_PAGES_PER_REQUEST = 10;
+const REQUEST_TIMEOUT_MS = 12000;
 
 interface ApiRecord {
   [key: string]: string | number | undefined;
@@ -133,7 +133,7 @@ async function fetchStatePrices(
   apiKey: string,
   state: string,
 ): Promise<MandiPriceItem[]> {
-  const filterKeys = ["filters[State]", "filters[state.keyword]", "filters[state]"] as const;
+  const filterKeys = ["filters[State]", "filters[state]", "filters[state.keyword]"] as const;
   let lastError: Error | null = null;
 
   for (const filterKey of filterKeys) {
@@ -169,7 +169,8 @@ async function fetchStatePricesWithFilter(
     if (filterKey && state) {
       url.searchParams.set(filterKey, state);
     }
-    url.searchParams.set("sort[arrival_date]", "desc");
+    // data.gov.in is case-sensitive for this field; wrong case yields empty results.
+    url.searchParams.set("sort[Arrival_Date]", "desc");
 
     const response = await fetch(url, {
       headers: {
@@ -211,7 +212,7 @@ async function fetchStatePricesWithFilter(
 
     // When scanning the national feed (no state filter) with a rate-limited
     // key, stop early once we've collected a reasonable number of local rows.
-    if (!state && prices.length >= 200) break;
+    if (!state && prices.length >= 120) break;
   }
 
   return prices;
@@ -322,9 +323,10 @@ export async function fetchMandiPricesFresh(): Promise<MandiPriceSnapshot> {
 async function loadMandiPrices(): Promise<MandiPriceSnapshot> {
   "use cache";
   cacheTag(MANDI_PRICES_CACHE_TAG);
-  // AGMARKNET publishes once a day; refresh every 15 minutes so the page picks
-  // up the new snapshot quickly without hammering the public API key.
-  cacheLife({ stale: 300, revalidate: 900, expire: 86400 });
+  // AGMARKNET publishes daily; revalidate hourly so the page picks up the new
+  // day's snapshot automatically, and allow serving a day-old snapshot if the
+  // upstream feed is briefly unavailable.
+  cacheLife({ stale: 900, revalidate: 3600, expire: 172800 });
 
   return fetchMandiPricesFresh();
 }

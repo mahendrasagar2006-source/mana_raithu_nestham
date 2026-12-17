@@ -11,4 +11,6 @@ export const siteConfig = {
   regions: "Telangana & Andhra Pradesh",
   description:
     "A digital home for farmers: agricultural events, useful apps, daily news and government schemes.",
+  linkedin: "https://www.linkedin.com/company/manaraithunestham/",
+  instagram: "https://www.instagram.com/manaraithunestham/",
 };

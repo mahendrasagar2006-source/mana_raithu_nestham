@@ -23,9 +23,10 @@ const PUBLIC_DATA_GOV_IN_API_KEY =
 
 // Request a large page; the public sample key may cap this to 10 rows.
 const PAGE_SIZE = 500;
-// Cap pages to keep requests fast (public key returns ~10 rows per request).
-const MAX_PAGES_PER_REQUEST = 10;
-const REQUEST_TIMEOUT_MS = 12000;
+// Enough pages to cover all records for both states on the public key
+// (10 rows/page => Telangana ~16 pages, Andhra Pradesh ~74 pages).
+const MAX_PAGES_PER_REQUEST = 100;
+const REQUEST_TIMEOUT_MS = 15000;
 
 interface ApiRecord {
   [key: string]: string | number | undefined;
@@ -133,7 +134,9 @@ async function fetchStatePrices(
   apiKey: string,
   state: string,
 ): Promise<MandiPriceItem[]> {
-  const filterKeys = ["filters[State]", "filters[state]", "filters[state.keyword]"] as const;
+  // data.gov.in's AGMARKNET resource expects lowercase filter keys
+  // (`filters[state]`); the capitalized `filters[State]` variant returns 0.
+  const filterKeys = ["filters[state]", "filters[state.keyword]", "filters[State]"] as const;
   let lastError: Error | null = null;
 
   for (const filterKey of filterKeys) {
@@ -155,64 +158,111 @@ async function fetchStatePricesWithFilter(
   state: string,
   filterKey: string,
 ): Promise<MandiPriceItem[]> {
-  const prices: MandiPriceItem[] = [];
-  let offset = 0;
-  let total = Number.POSITIVE_INFINITY;
-  let pages = 0;
+  // The data.gov.in resource does NOT support server-side sort on arrival_date
+  // and its arrival_date filter is unreliable, so we page through the
+  // state-filtered feed (returned newest-first by the resource).
+  return fetchStatePricesUnsorted(apiKey, state, filterKey);
+}
 
-  while (offset < total && pages < MAX_PAGES_PER_REQUEST) {
-    const url = new URL(MANDI_API_URL);
-    url.searchParams.set("api-key", apiKey);
-    url.searchParams.set("format", "json");
-    url.searchParams.set("limit", String(PAGE_SIZE));
-    url.searchParams.set("offset", String(offset));
-    if (filterKey && state) {
-      url.searchParams.set(filterKey, state);
+async function fetchPage(
+  apiKey: string,
+  state: string,
+  filterKey: string,
+  offset: number,
+): Promise<{ records: ApiRecord[]; total: number }> {
+  const url = new URL(MANDI_API_URL);
+  url.searchParams.set("api-key", apiKey);
+  url.searchParams.set("format", "json");
+  url.searchParams.set("limit", String(PAGE_SIZE));
+  url.searchParams.set("offset", String(offset));
+  if (filterKey && state) {
+    url.searchParams.set(filterKey, state);
+  }
+
+  const response = await fetch(url, {
+    headers: {
+      Accept: "application/json",
+      "User-Agent": "ManaRaithuNestham/1.0 (+mandi-prices)",
+    },
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+    cache: "no-store",
+  });
+
+  if (!response.ok) {
+    throw new Error(`${state || "All states"} mandi feed returned ${response.status}`);
+  }
+
+  const payload = (await response.json()) as ApiResponse;
+  const records = payload.records ?? [];
+  const payloadError =
+    typeof payload.error === "string"
+      ? payload.error
+      : payload.error?.message ?? payload.message;
+
+  if (payloadError && records.length === 0) {
+    throw new Error(`${state || "All states"} mandi feed error: ${payloadError}`);
+  }
+
+  const reportedTotal = Number(payload.total ?? payload.count ?? 0);
+  return {
+    records,
+    total: Number.isFinite(reportedTotal) && reportedTotal > 0 ? reportedTotal : 0,
+  };
+}
+
+async function fetchStatePricesUnsorted(
+  apiKey: string,
+  state: string,
+  filterKey: string,
+): Promise<MandiPriceItem[]> {
+  // Fetch the first page to learn total and the real page size (public key caps at 10).
+  let first: { records: ApiRecord[]; total: number };
+  try {
+    first = await fetchPage(apiKey, state, filterKey, 0);
+  } catch {
+    // One retry for transient/rate-limit failures.
+    await new Promise((r) => setTimeout(r, 400));
+    first = await fetchPage(apiKey, state, filterKey, 0);
+  }
+  if (first.records.length === 0) return [];
+
+  const prices: MandiPriceItem[] = [...parseRecords(first.records, state)];
+  const pageSize = first.records.length; // respect actual page size (e.g. 10 on public key)
+  const total = first.total > 0 ? first.total : first.records.length;
+  const maxRecords = state ? total : Math.min(total, 200);
+  const offsets: number[] = [];
+  for (let offset = pageSize; offset < maxRecords; offset += pageSize) {
+    offsets.push(offset);
+    if (offsets.length >= MAX_PAGES_PER_REQUEST - 1) break;
+  }
+
+  // Fetch remaining pages in small batches to stay within rate limits but fast.
+  const BATCH = 4;
+  for (let i = 0; i < offsets.length; i += BATCH) {
+    const batch = offsets.slice(i, i + BATCH);
+    const results = await Promise.allSettled(
+      batch.map((offset) => fetchPage(apiKey, state, filterKey, offset)),
+    );
+    let gotAny = false;
+    let rateLimited = false;
+    for (const result of results) {
+      if (result.status === "fulfilled") {
+        const parsed = parseRecords(result.value.records, state);
+        if (parsed.length > 0) {
+          prices.push(...parsed);
+          gotAny = true;
+        }
+      } else {
+        const msg = result.reason instanceof Error ? result.reason.message : String(result.reason);
+        if (msg.includes("429") || msg.toLowerCase().includes("rate")) rateLimited = true;
+      }
     }
-    // data.gov.in is case-sensitive for this field; wrong case yields empty results.
-    url.searchParams.set("sort[Arrival_Date]", "desc");
-
-    const response = await fetch(url, {
-      headers: {
-        Accept: "application/json",
-        "User-Agent": "ManaRaithuNestham/1.0 (+mandi-prices)",
-      },
-      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-      cache: "no-store",
-    });
-
-    if (!response.ok) {
-      if (prices.length > 0) break;
-      throw new Error(`${state || "All states"} mandi feed returned ${response.status}`);
+    // If rate-limited, pause briefly then continue with what we have.
+    if (rateLimited) {
+      await new Promise((r) => setTimeout(r, 600));
     }
-
-    const payload = (await response.json()) as ApiResponse;
-    const records = payload.records ?? [];
-    const payloadError =
-      typeof payload.error === "string"
-        ? payload.error
-        : payload.error?.message ?? payload.message;
-
-    if (payloadError && records.length === 0) {
-      if (prices.length > 0) break;
-      throw new Error(`${state || "All states"} mandi feed error: ${payloadError}`);
-    }
-
-    if (records.length === 0) break;
-
-    const parsed = parseRecords(records, state);
-    prices.push(...parsed);
-    pages += 1;
-
-    // data.gov.in caps `count` (often at 10 with the public sample key), so
-    // advance by the rows actually returned instead of by the requested limit.
-    offset += records.length;
-    const reportedTotal = Number(payload.total ?? payload.count ?? offset);
-    total = Number.isFinite(reportedTotal) && reportedTotal > 0 ? reportedTotal : offset;
-
-    // When scanning the national feed (no state filter) with a rate-limited
-    // key, stop early once we've collected a reasonable number of local rows.
-    if (!state && prices.length >= 120) break;
+    // If a whole batch failed/empty, stop to avoid hammering a broken feed.
+    if (!gotAny) break;
   }
 
   return prices;

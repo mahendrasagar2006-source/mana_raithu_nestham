@@ -1,6 +1,12 @@
 import Link from "next/link";
 import { cacheLife } from "next/cache";
-import { Mail, MapPin, Phone } from "lucide-react";
+import {
+  BriefcaseBusiness,
+  Camera,
+  Mail,
+  MapPin,
+  Phone,
+} from "lucide-react";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import type { Locale } from "@/types/content";
 import { siteConfig } from "@/lib/site";
@@ -59,6 +65,28 @@ export async function Footer({ locale, dict }: FooterProps) {
             <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-line bg-ivory px-3 py-1 text-[11px] text-muted">
               {dict.common.languageNote}
             </p>
+            <div className="mt-4 flex flex-wrap gap-4 text-sm">
+              <a
+                href={siteConfig.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn (opens in a new tab)"
+                className="inline-flex items-center gap-2 text-muted transition hover:text-forest"
+              >
+                <BriefcaseBusiness className="size-4" aria-hidden />
+                LinkedIn
+              </a>
+              <a
+                href={siteConfig.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram (opens in a new tab)"
+                className="inline-flex items-center gap-2 text-muted transition hover:text-forest"
+              >
+                <Camera className="size-4" aria-hidden />
+                Instagram
+              </a>
+            </div>
           </div>
 
           <div>

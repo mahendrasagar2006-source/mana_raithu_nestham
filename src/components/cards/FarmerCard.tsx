@@ -26,7 +26,7 @@ export function FarmerCard({ farmer, locale }: FarmerCardProps) {
             {farmer.farmerName}
           </h3>
           <p className="truncate text-xs text-muted">
-            {farmer.village}, {farmer.district}
+            {[farmer.village, farmer.district].filter(Boolean).join(", ")}
           </p>
         </div>
       </div>

@@ -69,7 +69,7 @@ export function WelcomeCurtain() {
     window.setTimeout(() => {
       setVisible(false);
       setStage("done");
-    }, 1500);
+    }, 2300);
   };
 
   if (!visible || !isHome) return null;
@@ -83,10 +83,9 @@ export function WelcomeCurtain() {
       aria-modal="true"
       aria-label="Welcome to Mana Raithu Nestham"
     >
-      {/* Two curtain panels that slide apart to reveal the homepage. */}
+      {/* The curtain lifts from the bottom to reveal the homepage. */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-        <CurtainPanel side="left" opening={opening} />
-        <CurtainPanel side="right" opening={opening} />
+        <CurtainPanel opening={opening} />
       </div>
 
       {/* Welcome content (fades as curtains open) */}
@@ -160,30 +159,18 @@ export function WelcomeCurtain() {
   );
 }
 
-function CurtainPanel({
-  side,
-  opening,
-}: {
-  side: "left" | "right";
-  opening: boolean;
-}) {
-  const isLeft = side === "left";
+function CurtainPanel({ opening }: { opening: boolean }) {
   return (
     <div
-      className="absolute inset-y-0 w-1/2 overflow-hidden bg-ivory"
+      className="absolute inset-0 bg-ivory"
       style={{
-        left: isLeft ? 0 : "50%",
-        transform: opening
-          ? `translateX(${isLeft ? "-102%" : "102%"})`
-          : "translateX(0)",
+        transform: opening ? "translateY(-100%)" : "translateY(0)",
         transition: opening
-          ? "transform 1300ms cubic-bezier(0.22, 1, 0.36, 1)"
+          ? "transform 2200ms cubic-bezier(0.65, 0, 0.35, 1)"
           : "none",
         boxShadow: opening
           ? "none"
-          : isLeft
-            ? "8px 0 32px rgba(23,77,53,0.06)"
-            : "-8px 0 32px rgba(23,77,53,0.06)",
+          : "0 8px 32px rgba(23,77,53,0.06)",
       }}
     />
   );

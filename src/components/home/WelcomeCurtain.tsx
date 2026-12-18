@@ -83,27 +83,10 @@ export function WelcomeCurtain() {
       aria-modal="true"
       aria-label="Welcome to Mana Raithu Nestham"
     >
-      {/* Two curtain panels. Each shows half of the agricultural scene and
-          slides away to reveal the real homepage behind. */}
+      {/* Two curtain panels that slide apart to reveal the homepage. */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
         <CurtainPanel side="left" opening={opening} />
         <CurtainPanel side="right" opening={opening} />
-
-        {/* Center seam / clasp */}
-        <div
-          className="absolute left-1/2 top-0 bottom-0 z-20 flex -translate-x-1/2 flex-col items-center"
-          style={{
-            opacity: opening ? 0 : 1,
-            transition: "opacity 350ms ease",
-          }}
-        >
-          <div className="h-full w-px bg-gradient-to-b from-gold/10 via-gold/70 to-gold/10" />
-          <div className="absolute top-1/2 -translate-y-1/2">
-            <div className="grid size-14 place-items-center rounded-full border-2 border-gold/60 bg-forest-dark/85 shadow-[0_8px_30px_rgba(0,0,0,0.35)] backdrop-blur-sm sm:size-16">
-              <Sprout className="size-7 text-gold sm:size-8" />
-            </div>
-          </div>
-        </div>
       </div>
 
       {/* Welcome content (fades as curtains open) */}
@@ -187,7 +170,7 @@ function CurtainPanel({
   const isLeft = side === "left";
   return (
     <div
-      className="absolute inset-y-0 w-1/2 overflow-hidden"
+      className="absolute inset-y-0 w-1/2 overflow-hidden bg-ivory"
       style={{
         left: isLeft ? 0 : "50%",
         transform: opening
@@ -199,125 +182,9 @@ function CurtainPanel({
         boxShadow: opening
           ? "none"
           : isLeft
-            ? "10px 0 40px rgba(23,77,53,0.12)"
-            : "-10px 0 40px rgba(23,77,53,0.12)",
+            ? "8px 0 32px rgba(23,77,53,0.06)"
+            : "-8px 0 32px rgba(23,77,53,0.06)",
       }}
-    >
-      {/* Light agricultural background image */}
-      <div
-        className="absolute inset-y-0"
-        style={{
-          width: "200%",
-          left: isLeft ? 0 : "-100%",
-        }}
-      >
-        <Image
-          src="/images/hero-fields.jpg"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
-        />
-      </div>
-
-      {/* Light overlay to keep the welcome text readable and airy */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(to bottom, rgba(248,247,240,0.78) 0%, rgba(248,247,240,0.58) 35%, rgba(248,247,240,0.62) 65%, rgba(239,236,224,0.82) 100%)",
-        }}
-      />
-
-      {/* Warm golden light (sunrise feel) */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 70% 50% at 50% 18%, rgba(243,227,182,0.75), transparent 72%)",
-        }}
-      />
-
-      {/* Curtain fabric folds */}
-      <CurtainFolds side={side} />
-
-      {/* Inner edge gold trim */}
-      <div
-        className="absolute top-0 bottom-0 w-[3px]"
-        style={{
-          [isLeft ? "right" : "left"]: 0,
-          background:
-            "linear-gradient(to bottom, transparent, rgba(214,169,67,0.7) 15%, rgba(214,169,67,0.95) 50%, rgba(214,169,67,0.7) 85%, transparent)",
-        }}
-      />
-
-      {/* Soft outer edge */}
-      <div
-        className="absolute top-0 bottom-0 w-10"
-        style={{
-          [isLeft ? "left" : "right"]: 0,
-          background: isLeft
-            ? "linear-gradient(to right, rgba(23,77,53,0.06), transparent)"
-            : "linear-gradient(to left, rgba(23,77,53,0.06), transparent)",
-        }}
-      />
-    </div>
-  );
-}
-
-function CurtainFolds({ side }: { side: "left" | "right" }) {
-  const isLeft = side === "left";
-  // Fold positions measured from the inner (center) edge outward
-  const folds = ["6%", "18%", "30%", "42%", "54%", "66%", "78%", "90%"];
-
-  return (
-    <div className="absolute inset-0" aria-hidden="true">
-      {folds.map((pos, i) => (
-        <span
-          key={pos}
-          className="absolute top-0 bottom-0"
-          style={{
-            [isLeft ? "right" : "left"]: pos,
-            width: "2px",
-            background:
-              i % 2 === 0
-                ? "linear-gradient(to bottom, transparent, rgba(23,77,53,0.10) 20%, rgba(23,77,53,0.07) 50%, rgba(23,77,53,0.10) 80%, transparent)"
-                : "linear-gradient(to bottom, transparent, rgba(255,255,255,0.75) 20%, rgba(255,255,255,0.45) 50%, rgba(255,255,255,0.75) 80%, transparent)",
-            filter: "blur(0.5px)",
-          }}
-        />
-      ))}
-
-      {/* Gentle fabric wave shading (light) */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background: isLeft
-            ? "repeating-linear-gradient(90deg, rgba(23,77,53,0.035) 0px, rgba(255,255,255,0.0) 28px, rgba(255,255,255,0.35) 56px, rgba(23,77,53,0.025) 84px)"
-            : "repeating-linear-gradient(90deg, rgba(23,77,53,0.025) 0px, rgba(255,255,255,0.35) 28px, rgba(255,255,255,0.0) 56px, rgba(23,77,53,0.035) 84px)",
-          opacity: 0.9,
-        }}
-      />
-
-      {/* Top valance drape */}
-      <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-forest/10 to-transparent" />
-      {/* Bottom soft fade */}
-      <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-forest/10 to-transparent" />
-
-      {/* Small traditional diamond motifs along inner edge */}
-      <div
-        className="absolute top-6 bottom-6 flex w-5 flex-col items-center justify-between py-6 sm:top-10 sm:bottom-10"
-        style={{ [isLeft ? "right" : "left"]: "10px" }}
-      >
-        {Array.from({ length: 9 }).map((_, i) => (
-          <span
-            key={i}
-            className="size-1.5 rotate-45 border border-gold/50 bg-gold/10"
-          />
-        ))}
-      </div>
-    </div>
+    />
   );
 }

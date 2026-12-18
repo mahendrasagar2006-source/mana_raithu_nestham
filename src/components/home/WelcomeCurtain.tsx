@@ -119,13 +119,13 @@ export function WelcomeCurtain() {
         }}
       >
         <div className="mx-auto flex w-full max-w-2xl flex-col items-center">
-          <p className="mb-5 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.28em] text-gold/90 sm:text-xs">
-            <span aria-hidden="true" className="h-px w-6 bg-gold/50 sm:w-10" />
+          <p className="mb-5 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.28em] text-forest/80 sm:text-xs">
+            <span aria-hidden="true" className="h-px w-6 bg-gold/70 sm:w-10" />
             Mana Raithu Nestham
-            <span aria-hidden="true" className="h-px w-6 bg-gold/50 sm:w-10" />
+            <span aria-hidden="true" className="h-px w-6 bg-gold/70 sm:w-10" />
           </p>
 
-          <div className="mb-5 grid size-20 place-items-center rounded-full border-2 border-gold/50 bg-ivory/95 p-2 shadow-[0_14px_44px_-10px_rgba(0,0,0,0.55)] sm:mb-6 sm:size-24">
+          <div className="mb-5 grid size-20 place-items-center rounded-full border-2 border-gold/50 bg-white p-2 shadow-[0_14px_40px_-12px_rgba(23,77,53,0.25)] sm:mb-6 sm:size-24">
             <Image
               src="/logo.png.png"
               alt="Mana Raithu Nestham logo"
@@ -136,45 +136,39 @@ export function WelcomeCurtain() {
             />
           </div>
 
-          <p className="font-telugu text-[1.7rem] font-semibold leading-snug text-ivory drop-shadow-[0_2px_10px_rgba(0,0,0,0.35)] sm:text-4xl md:text-5xl">
-            <span aria-hidden="true" className="mr-2 inline-block">
-              🌾
-            </span>
+          <p className="font-telugu text-[1.7rem] font-semibold leading-snug text-forest-dark sm:text-4xl md:text-5xl">
             రైతు సోదరులకు నమస్కారం
-            <span aria-hidden="true" className="ml-2 inline-block">
-              🙏
-            </span>
           </p>
 
-          <h1 className="mt-4 font-display text-3xl font-semibold tracking-tight text-gold drop-shadow-[0_2px_12px_rgba(0,0,0,0.35)] sm:text-5xl md:text-6xl">
+          <h1 className="mt-4 font-display text-3xl font-semibold tracking-tight text-forest sm:text-5xl md:text-6xl">
             Mana Raithu Nestham
           </h1>
 
-          <p className="mt-4 font-telugu text-base font-medium text-ivory/90 drop-shadow-[0_1px_6px_rgba(0,0,0,0.35)] sm:text-xl">
+          <p className="mt-4 font-telugu text-base font-medium text-muted sm:text-xl">
             రైతుల కోసం మన డిజిటల్ వేదిక
           </p>
 
           <div
             aria-hidden="true"
-            className="mt-7 flex items-center gap-3 text-gold/70 sm:mt-8"
+            className="mt-7 flex items-center gap-3 text-gold/80 sm:mt-8"
           >
-            <span className="h-px w-10 bg-gold/40 sm:w-14" />
-            <Sprout className="size-4 sm:size-5" />
-            <span className="h-px w-10 bg-gold/40 sm:w-14" />
+            <span className="h-px w-10 bg-gold/50 sm:w-14" />
+            <Sprout className="size-4 text-leaf sm:size-5" />
+            <span className="h-px w-10 bg-gold/50 sm:w-14" />
           </div>
 
           <button
             type="button"
             onClick={handleEnter}
-            className="group mt-7 inline-flex items-center gap-3 rounded-full border border-gold/40 bg-gold px-8 py-3.5 font-telugu text-base font-semibold text-forest-dark shadow-[0_18px_44px_-14px_rgba(214,169,67,0.85)] transition duration-200 hover:-translate-y-0.5 hover:bg-gold-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold sm:mt-8 sm:px-10 sm:py-4 sm:text-lg"
+            className="group mt-7 inline-flex items-center gap-3 rounded-full border border-forest/15 bg-forest px-8 py-3.5 font-telugu text-base font-semibold text-ivory shadow-[0_18px_40px_-14px_rgba(23,77,53,0.45)] transition duration-200 hover:-translate-y-0.5 hover:bg-forest-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest sm:mt-8 sm:px-10 sm:py-4 sm:text-lg"
           >
             <span>ప్రవేశించండి</span>
-            <span className="font-sans text-sm font-medium tracking-wide text-forest-dark/70 transition-transform duration-200 group-hover:translate-x-0.5">
+            <span className="font-sans text-sm font-medium tracking-wide text-ivory/75 transition-transform duration-200 group-hover:translate-x-0.5">
               (Enter)
             </span>
           </button>
 
-          <p className="mt-6 text-[11px] tracking-[0.18em] text-ivory/60 uppercase">
+          <p className="mt-6 text-[11px] uppercase tracking-[0.18em] text-muted/80">
             A digital home for the farming community
           </p>
         </div>
@@ -205,11 +199,11 @@ function CurtainPanel({
         boxShadow: opening
           ? "none"
           : isLeft
-            ? "10px 0 40px rgba(0,0,0,0.35)"
-            : "-10px 0 40px rgba(0,0,0,0.35)",
+            ? "10px 0 40px rgba(23,77,53,0.12)"
+            : "-10px 0 40px rgba(23,77,53,0.12)",
       }}
     >
-      {/* Agricultural background image - positioned to form one continuous scene */}
+      {/* Light agricultural background image */}
       <div
         className="absolute inset-y-0"
         style={{
@@ -223,26 +217,26 @@ function CurtainPanel({
           fill
           priority
           sizes="100vw"
-          className="object-cover"
+          className="object-cover object-center"
         />
       </div>
 
-      {/* Dark green overlay for readability and a rich, natural tone */}
+      {/* Light overlay to keep the welcome text readable and airy */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(to bottom, rgba(15,54,38,0.55) 0%, rgba(15,54,38,0.35) 35%, rgba(15,54,38,0.45) 65%, rgba(15,54,38,0.72) 100%)",
+            "linear-gradient(to bottom, rgba(248,247,240,0.78) 0%, rgba(248,247,240,0.58) 35%, rgba(248,247,240,0.62) 65%, rgba(239,236,224,0.82) 100%)",
         }}
       />
 
-      {/* Warm golden light from above (sunrise over fields feel) */}
+      {/* Warm golden light (sunrise feel) */}
       <div
         aria-hidden="true"
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 70% 50% at 50% 15%, rgba(214,169,67,0.28), transparent 70%)",
+            "radial-gradient(ellipse 70% 50% at 50% 18%, rgba(243,227,182,0.75), transparent 72%)",
         }}
       />
 
@@ -255,18 +249,18 @@ function CurtainPanel({
         style={{
           [isLeft ? "right" : "left"]: 0,
           background:
-            "linear-gradient(to bottom, transparent, rgba(214,169,67,0.75) 15%, rgba(243,227,182,0.9) 50%, rgba(214,169,67,0.75) 85%, transparent)",
+            "linear-gradient(to bottom, transparent, rgba(214,169,67,0.7) 15%, rgba(214,169,67,0.95) 50%, rgba(214,169,67,0.7) 85%, transparent)",
         }}
       />
 
-      {/* Outer edge soft shadow */}
+      {/* Soft outer edge */}
       <div
         className="absolute top-0 bottom-0 w-10"
         style={{
           [isLeft ? "left" : "right"]: 0,
           background: isLeft
-            ? "linear-gradient(to right, rgba(0,0,0,0.25), transparent)"
-            : "linear-gradient(to left, rgba(0,0,0,0.25), transparent)",
+            ? "linear-gradient(to right, rgba(23,77,53,0.06), transparent)"
+            : "linear-gradient(to left, rgba(23,77,53,0.06), transparent)",
         }}
       />
     </div>
@@ -289,28 +283,28 @@ function CurtainFolds({ side }: { side: "left" | "right" }) {
             width: "2px",
             background:
               i % 2 === 0
-                ? "linear-gradient(to bottom, transparent, rgba(0,0,0,0.18) 20%, rgba(0,0,0,0.12) 50%, rgba(0,0,0,0.18) 80%, transparent)"
-                : "linear-gradient(to bottom, transparent, rgba(255,255,255,0.10) 20%, rgba(255,255,255,0.06) 50%, rgba(255,255,255,0.10) 80%, transparent)",
+                ? "linear-gradient(to bottom, transparent, rgba(23,77,53,0.10) 20%, rgba(23,77,53,0.07) 50%, rgba(23,77,53,0.10) 80%, transparent)"
+                : "linear-gradient(to bottom, transparent, rgba(255,255,255,0.75) 20%, rgba(255,255,255,0.45) 50%, rgba(255,255,255,0.75) 80%, transparent)",
             filter: "blur(0.5px)",
           }}
         />
       ))}
 
-      {/* Gentle fabric wave shading */}
+      {/* Gentle fabric wave shading (light) */}
       <div
         className="absolute inset-0"
         style={{
           background: isLeft
-            ? "repeating-linear-gradient(90deg, rgba(0,0,0,0.06) 0px, rgba(0,0,0,0.0) 28px, rgba(255,255,255,0.03) 56px, rgba(0,0,0,0.04) 84px)"
-            : "repeating-linear-gradient(90deg, rgba(0,0,0,0.04) 0px, rgba(255,255,255,0.03) 28px, rgba(0,0,0,0.0) 56px, rgba(0,0,0,0.06) 84px)",
+            ? "repeating-linear-gradient(90deg, rgba(23,77,53,0.035) 0px, rgba(255,255,255,0.0) 28px, rgba(255,255,255,0.35) 56px, rgba(23,77,53,0.025) 84px)"
+            : "repeating-linear-gradient(90deg, rgba(23,77,53,0.025) 0px, rgba(255,255,255,0.35) 28px, rgba(255,255,255,0.0) 56px, rgba(23,77,53,0.035) 84px)",
           opacity: 0.9,
         }}
       />
 
       {/* Top valance drape */}
-      <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/35 to-transparent" />
-      {/* Bottom ground shadow */}
-      <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/35 to-transparent" />
+      <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-forest/10 to-transparent" />
+      {/* Bottom soft fade */}
+      <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-forest/10 to-transparent" />
 
       {/* Small traditional diamond motifs along inner edge */}
       <div
@@ -320,7 +314,7 @@ function CurtainFolds({ side }: { side: "left" | "right" }) {
         {Array.from({ length: 9 }).map((_, i) => (
           <span
             key={i}
-            className="size-1.5 rotate-45 border border-gold/40 bg-gold/10"
+            className="size-1.5 rotate-45 border border-gold/50 bg-gold/10"
           />
         ))}
       </div>

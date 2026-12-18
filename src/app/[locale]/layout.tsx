@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fraunces, Geist, Noto_Sans_Telugu } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
+import { WelcomeCurtain } from "@/components/home/WelcomeCurtain";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { defaultLocale, isLocale, locales } from "@/i18n/config";
@@ -74,8 +75,22 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       className={`${geist.variable} ${notoTelugu.variable} ${fraunces.variable} h-full`}
+      suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col">
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var p=location.pathname;var home=p==='/en'||p==='/te'||p==='/en/'||p==='/te/';if(!home||sessionStorage.getItem('mrn-welcome-seen')==='1'){document.documentElement.dataset.mrnWelcome='hide'}}catch(e){}})();`,
+          }}
+        />
+        <noscript>
+          <style
+            dangerouslySetInnerHTML={{
+              __html: ".mrn-welcome-curtain{display:none!important}",
+            }}
+          />
+        </noscript>
+        <WelcomeCurtain />
         <Navbar
           locale={locale}
           labels={dict.nav}

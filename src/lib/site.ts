@@ -11,6 +11,6 @@ export const siteConfig = {
   regions: "Telangana, Jogulamba Gadwal, Rajoli",
   description:
     "A digital home for farmers: agricultural events, useful apps, daily news and government schemes.",
-  linkedin: "https://www.linkedin.com/company/manaraithunestham/",
-  instagram: "https://www.instagram.com/manaraithunestham/",
+  linkedin: "https://www.linkedin.com/company/145395370/admin/dashboard/",
+  instagram: "https://www.instagram.com/mana_raithu_nestham2025/",
 };

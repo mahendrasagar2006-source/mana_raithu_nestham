@@ -6,9 +6,9 @@ export const siteConfig = {
   name: "Mana Raithu Nestham",
   teluguName: "మన రైతు నెస్తం",
   shortName: "MRN",
-  email: "contact@manaraithunestham.org",
-  phone: "+91 90000 00000",
-  regions: "Telangana & Andhra Pradesh",
+  email: "raithunestham536@gmail.com",
+  phone: "+91 7569857887",
+  regions: "Telangana, Jogulamba Gadwal, Rajoli",
   description:
     "A digital home for farmers: agricultural events, useful apps, daily news and government schemes.",
   linkedin: "https://www.linkedin.com/company/manaraithunestham/",

@@ -125,28 +125,26 @@ export async function Footer({ locale, dict }: FooterProps) {
                 <MapPin className="mt-0.5 size-4 shrink-0 text-leaf" aria-hidden />
                 <span className="block">{siteConfig.regions}</span>
               </li>
-              <li className="flex items-start gap-2.5">
-                <Camera className="mt-0.5 size-4 shrink-0 text-leaf" aria-hidden />
-                <a
-                  href={siteConfig.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Instagram (opens in a new tab)"
-                  className="transition hover:text-forest"
-                >
-                  Instagram
-                </a>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <BriefcaseBusiness className="mt-0.5 size-4 shrink-0 text-leaf" aria-hidden />
+              <li className="flex flex-wrap items-center gap-x-5 gap-y-2">
                 <a
                   href={siteConfig.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn (opens in a new tab)"
-                  className="transition hover:text-forest"
+                  className="inline-flex items-center gap-2.5 transition hover:text-forest"
                 >
-                  LinkedIn
+                  <BriefcaseBusiness className="size-4 shrink-0 text-leaf" aria-hidden />
+                  <span>LinkedIn</span>
+                </a>
+                <a
+                  href={siteConfig.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram (opens in a new tab)"
+                  className="inline-flex items-center gap-2.5 transition hover:text-forest"
+                >
+                  <Camera className="size-4 shrink-0 text-leaf" aria-hidden />
+                  <span>Instagram</span>
                 </a>
               </li>
             </ul>

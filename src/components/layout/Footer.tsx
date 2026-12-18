@@ -65,28 +65,6 @@ export async function Footer({ locale, dict }: FooterProps) {
             <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-line bg-ivory px-3 py-1 text-[11px] text-muted">
               {dict.common.languageNote}
             </p>
-            <div className="mt-4 flex flex-wrap gap-4 text-sm">
-              <a
-                href={siteConfig.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn (opens in a new tab)"
-                className="inline-flex items-center gap-2 text-muted transition hover:text-forest"
-              >
-                <BriefcaseBusiness className="size-4" aria-hidden />
-                LinkedIn
-              </a>
-              <a
-                href={siteConfig.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram (opens in a new tab)"
-                className="inline-flex items-center gap-2 text-muted transition hover:text-forest"
-              >
-                <Camera className="size-4" aria-hidden />
-                Instagram
-              </a>
-            </div>
           </div>
 
           <div>
@@ -145,7 +123,31 @@ export async function Footer({ locale, dict }: FooterProps) {
               </li>
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 size-4 shrink-0 text-leaf" aria-hidden />
-                <span>{siteConfig.regions}</span>
+                <span className="block">{siteConfig.regions}</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Camera className="mt-0.5 size-4 shrink-0 text-leaf" aria-hidden />
+                <a
+                  href={siteConfig.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram (opens in a new tab)"
+                  className="transition hover:text-forest"
+                >
+                  Instagram
+                </a>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <BriefcaseBusiness className="mt-0.5 size-4 shrink-0 text-leaf" aria-hidden />
+                <a
+                  href={siteConfig.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn (opens in a new tab)"
+                  className="transition hover:text-forest"
+                >
+                  LinkedIn
+                </a>
               </li>
             </ul>
           </div>

@@ -108,12 +108,12 @@ export function WelcomeCurtain() {
             <span aria-hidden="true" className="h-px w-6 bg-gold/70 sm:w-10" />
           </p>
 
-          <div className="mb-5 grid size-20 place-items-center rounded-full border-2 border-gold/50 bg-white p-2 shadow-[0_14px_40px_-12px_rgba(23,77,53,0.25)] sm:mb-6 sm:size-24">
+          <div className="mb-5 grid size-28 place-items-center rounded-full border-2 border-gold/50 bg-white p-3 shadow-[0_14px_40px_-12px_rgba(23,77,53,0.25)] sm:mb-6 sm:size-36">
             <Image
               src="/logo.png.png"
               alt="Mana Raithu Nestham logo"
-              width={96}
-              height={96}
+              width={160}
+              height={160}
               priority
               className="h-full w-full object-contain"
             />

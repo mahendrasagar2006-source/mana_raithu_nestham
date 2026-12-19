@@ -25,6 +25,36 @@ import type {
 } from "@/types/database";
 
 const EMPTY_TEXT: LocalizedText = { en: "", te: "" };
+const VISIBLE_APP_IDS = new Set([
+  "app-rythuvaaradhi",
+  "app-plantix",
+  "app-damini",
+  "app-kisan-suvidha",
+  "app-dehaat",
+]);
+const VISIBLE_APP_TITLES = new Set([
+  "rythuvaaradhi",
+  "రైతు వారధి",
+  "plantix",
+  "ప్లాంటిక్స్",
+  "damini: lightning alert",
+  "damini lightning alert",
+  "దామిని: పిడుగుల హెచ్చరిక",
+  "kisan suvidha",
+  "కిసాన్ సువిధ",
+  "dehaat",
+  "దేహాత్",
+]);
+
+export function filterVisibleApps(items: AppItem[]): AppItem[] {
+  return items.filter(
+    (app) =>
+      VISIBLE_APP_IDS.has(app.id) ||
+      [app.title.en, app.title.te].some((title) =>
+        VISIBLE_APP_TITLES.has(title.trim().toLowerCase()),
+      ),
+  );
+}
 
 function localized(value: unknown, fallback = ""): LocalizedText {
   if (value && typeof value === "object" && "en" in value && "te" in value) {
@@ -66,7 +96,7 @@ export async function getEvents(): Promise<EventItem[]> {
 
 export async function getApps(): Promise<AppItem[]> {
   const supabase = await createSupabaseServerClient();
-  if (!supabase) return apps;
+  if (!supabase) return filterVisibleApps(apps);
 
   const { data, error } = await supabase
     .from("apps")
@@ -74,9 +104,9 @@ export async function getApps(): Promise<AppItem[]> {
     .eq("status", "published")
     .order("created_at", { ascending: false });
 
-  if (error || !data) return apps;
+  if (error || !data) return filterVisibleApps(apps);
 
-  return (data as AppRow[]).map((row) => ({
+  const publishedApps = (data as AppRow[]).map((row) => ({
     id: row.id,
     title: localized(row.title),
     description: localized(row.description),
@@ -87,6 +117,8 @@ export async function getApps(): Promise<AppItem[]> {
     imageUrl: row.image_url ?? undefined,
     status: row.status,
   }));
+
+  return filterVisibleApps(publishedApps);
 }
 
 export async function getWebsites(): Promise<WebsiteItem[]> {

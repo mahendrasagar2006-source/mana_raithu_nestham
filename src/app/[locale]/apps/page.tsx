@@ -8,7 +8,11 @@ import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { getApps, getWebsites } from "@/services/content";
+import {
+  filterVisibleApps,
+  getApps,
+  getWebsites,
+} from "@/services/content";
 
 export async function generateMetadata({
   params,
@@ -28,7 +32,8 @@ export default async function AppsPage({
   if (!isLocale(locale)) notFound();
 
   const dict = getDictionary(locale);
-  const [apps, websites] = await Promise.all([getApps(), getWebsites()]);
+  const [allApps, websites] = await Promise.all([getApps(), getWebsites()]);
+  const apps = filterVisibleApps(allApps);
   const labels = dict.common;
 
   return (

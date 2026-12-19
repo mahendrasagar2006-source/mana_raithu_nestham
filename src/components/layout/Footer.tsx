@@ -1,12 +1,10 @@
 import Link from "next/link";
+import Image from "next/image";
 import { cacheLife } from "next/cache";
 import {
-  BriefcaseBusiness,
-  Camera,
   Mail,
   MapPin,
   Phone,
-  Play,
 } from "lucide-react";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import type { Locale } from "@/types/content";
@@ -134,7 +132,14 @@ export async function Footer({ locale, dict }: FooterProps) {
                   aria-label="LinkedIn (opens in a new tab)"
                   className="inline-flex items-center gap-2.5 transition hover:text-forest"
                 >
-                  <BriefcaseBusiness className="size-4 shrink-0 text-leaf" aria-hidden />
+                  <Image
+                    src="/images/linkedin.png"
+                    alt=""
+                    aria-hidden="true"
+                    width={24}
+                    height={24}
+                    className="size-6 shrink-0 object-contain"
+                  />
                   <span>LinkedIn</span>
                 </a>
                 <a
@@ -144,7 +149,14 @@ export async function Footer({ locale, dict }: FooterProps) {
                   aria-label="Instagram (opens in a new tab)"
                   className="inline-flex items-center gap-2.5 transition hover:text-forest"
                 >
-                  <Camera className="size-4 shrink-0 text-leaf" aria-hidden />
+                  <Image
+                    src="/images/instagram.png"
+                    alt=""
+                    aria-hidden="true"
+                    width={24}
+                    height={24}
+                    className="size-6 shrink-0 object-contain"
+                  />
                   <span>Instagram</span>
                 </a>
                 <a
@@ -154,7 +166,14 @@ export async function Footer({ locale, dict }: FooterProps) {
                   aria-label="YouTube (opens in a new tab)"
                   className="inline-flex items-center gap-2.5 transition hover:text-forest"
                 >
-                  <Play className="size-4 shrink-0 text-leaf" aria-hidden />
+                  <Image
+                    src="/images/youtube.png"
+                    alt=""
+                    aria-hidden="true"
+                    width={30}
+                    height={24}
+                    className="h-6 w-[30px] shrink-0 object-contain"
+                  />
                   <span>YouTube</span>
                 </a>
               </li>

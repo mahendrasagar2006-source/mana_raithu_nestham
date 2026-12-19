@@ -13,4 +13,5 @@ export const siteConfig = {
     "A digital home for farmers: agricultural events, useful apps, daily news and government schemes.",
   linkedin: "https://www.linkedin.com/company/145395370/admin/dashboard/",
   instagram: "https://www.instagram.com/mana_raithu_nestham2025/",
+  youtube: "https://www.youtube.com/@manaraithunestham-25",
 };

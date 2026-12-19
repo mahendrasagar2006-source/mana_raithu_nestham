@@ -6,6 +6,7 @@ import {
   Mail,
   MapPin,
   Phone,
+  Play,
 } from "lucide-react";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import type { Locale } from "@/types/content";
@@ -145,6 +146,16 @@ export async function Footer({ locale, dict }: FooterProps) {
                 >
                   <Camera className="size-4 shrink-0 text-leaf" aria-hidden />
                   <span>Instagram</span>
+                </a>
+                <a
+                  href={siteConfig.youtube}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="YouTube (opens in a new tab)"
+                  className="inline-flex items-center gap-2.5 transition hover:text-forest"
+                >
+                  <Play className="size-4 shrink-0 text-leaf" aria-hidden />
+                  <span>YouTube</span>
                 </a>
               </li>
             </ul>

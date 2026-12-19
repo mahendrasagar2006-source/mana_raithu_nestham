@@ -83,7 +83,7 @@ export function WelcomeCurtain() {
       aria-modal="true"
       aria-label="Welcome to Mana Raithu Nestham"
     >
-      {/* The curtain lifts from the bottom to reveal the homepage. */}
+      {/* The curtain parts from the center to reveal the homepage. */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
         <CurtainPanel opening={opening} />
       </div>
@@ -161,17 +161,33 @@ export function WelcomeCurtain() {
 
 function CurtainPanel({ opening }: { opening: boolean }) {
   return (
-    <div
-      className="absolute inset-0 bg-ivory"
-      style={{
-        transform: opening ? "translateY(-100%)" : "translateY(0)",
-        transition: opening
-          ? "transform 2200ms cubic-bezier(0.65, 0, 0.35, 1)"
-          : "none",
-        boxShadow: opening
-          ? "none"
-          : "0 8px 32px rgba(23,77,53,0.06)",
-      }}
-    />
+    <>
+      <div
+        className="absolute inset-x-0 top-0 h-1/2 bg-ivory"
+        style={{
+          transform: opening ? "scaleY(0)" : "scaleY(1)",
+          transformOrigin: "bottom",
+          transition: opening
+            ? "transform 2200ms cubic-bezier(0.65, 0, 0.35, 1)"
+            : "none",
+          boxShadow: opening
+            ? "none"
+            : "0 8px 32px rgba(23,77,53,0.06)",
+        }}
+      />
+      <div
+        className="absolute inset-x-0 bottom-0 h-1/2 bg-ivory"
+        style={{
+          transform: opening ? "scaleY(0)" : "scaleY(1)",
+          transformOrigin: "top",
+          transition: opening
+            ? "transform 2200ms cubic-bezier(0.65, 0, 0.35, 1)"
+            : "none",
+          boxShadow: opening
+            ? "none"
+            : "0 8px 32px rgba(23,77,53,0.06)",
+        }}
+      />
+    </>
   );
 }

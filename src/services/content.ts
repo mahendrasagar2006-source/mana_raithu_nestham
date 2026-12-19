@@ -56,6 +56,38 @@ export function filterVisibleApps(items: AppItem[]): AppItem[] {
   );
 }
 
+const VISIBLE_WEBSITE_IDS = new Set([
+  "web-agmarknet",
+  "web-ai-crop-prediction",
+  "web-ap-agri",
+  "web-telangana-agri",
+  "web-telangana-farmer-registry",
+]);
+const VISIBLE_WEBSITE_TITLES = new Set([
+  "agmarknet",
+  "అగ్మార్క్‌నెట్",
+  "ai crop prediction",
+  "ai పంట సూచన",
+  "andhra pradesh agriculture department",
+  "ఆంధ్రప్రదేశ్ వ్యవసాయ శాఖ",
+  "telangana agriculture department",
+  "తెలంగాణ వ్యవసాయ శాఖ",
+  "telangana farmer registry",
+  "తెలంగాణ రైతు రిజిస్ట్రీ",
+]);
+
+export function filterVisibleWebsites(
+  items: WebsiteItem[],
+): WebsiteItem[] {
+  return items.filter(
+    (website) =>
+      VISIBLE_WEBSITE_IDS.has(website.id) ||
+      [website.title.en, website.title.te].some((title) =>
+        VISIBLE_WEBSITE_TITLES.has(title.trim().toLowerCase()),
+      ),
+  );
+}
+
 function localized(value: unknown, fallback = ""): LocalizedText {
   if (value && typeof value === "object" && "en" in value && "te" in value) {
     return value as LocalizedText;
@@ -123,7 +155,7 @@ export async function getApps(): Promise<AppItem[]> {
 
 export async function getWebsites(): Promise<WebsiteItem[]> {
   const supabase = await createSupabaseServerClient();
-  if (!supabase) return websites;
+  if (!supabase) return filterVisibleWebsites(websites);
 
   const { data, error } = await supabase
     .from("websites")
@@ -131,9 +163,9 @@ export async function getWebsites(): Promise<WebsiteItem[]> {
     .eq("status", "published")
     .order("created_at", { ascending: false });
 
-  if (error || !data) return websites;
+  if (error || !data) return filterVisibleWebsites(websites);
 
-  return (data as WebsiteRow[]).map((row) => ({
+  const publishedWebsites = (data as WebsiteRow[]).map((row) => ({
     id: row.id,
     title: localized(row.title),
     description: localized(row.description),
@@ -142,6 +174,8 @@ export async function getWebsites(): Promise<WebsiteItem[]> {
     imageUrl: row.image_url ?? undefined,
     status: row.status,
   }));
+
+  return filterVisibleWebsites(publishedWebsites);
 }
 
 export async function getNews(): Promise<NewsItem[]> {

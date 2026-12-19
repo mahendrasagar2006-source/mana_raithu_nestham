@@ -10,6 +10,7 @@ import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import {
   filterVisibleApps,
+  filterVisibleWebsites,
   getApps,
   getWebsites,
 } from "@/services/content";
@@ -32,8 +33,9 @@ export default async function AppsPage({
   if (!isLocale(locale)) notFound();
 
   const dict = getDictionary(locale);
-  const [allApps, websites] = await Promise.all([getApps(), getWebsites()]);
+  const [allApps, allWebsites] = await Promise.all([getApps(), getWebsites()]);
   const apps = filterVisibleApps(allApps);
+  const websites = filterVisibleWebsites(allWebsites);
   const labels = dict.common;
 
   return (

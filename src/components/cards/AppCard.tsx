@@ -1,8 +1,16 @@
+import Image from "next/image";
 import { ArrowUpRight, Download, Smartphone } from "lucide-react";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import type { AppItem, Locale } from "@/types/content";
 import { pick } from "@/lib/utils";
 import { Badge } from "@/components/ui/Badge";
+
+const appLogos: Record<string, string> = {
+  rythuvaaradhi: "/images/rythu%20varadhi.png",
+  plantix: "/images/plantix.png",
+  "damini: lightning alert": "/images/Damini.jpg",
+  "kisan suvidha": "/images/kisan%20suvidha.png",
+};
 
 interface AppCardProps {
   app: AppItem;
@@ -11,12 +19,26 @@ interface AppCardProps {
 }
 
 export function AppCard({ app, locale, labels }: AppCardProps) {
+  const logo = appLogos[app.title.en.trim().toLowerCase()];
+
   return (
     <article className="flex h-full flex-col rounded-2xl border border-line bg-white p-6 transition hover:border-leaf/40 hover:shadow-[0_16px_36px_-24px_rgba(23,77,53,0.55)]">
       <div className="flex items-start justify-between gap-3">
-        <span className="grid size-12 place-items-center rounded-2xl bg-forest text-ivory">
-          <Smartphone className="size-5" aria-hidden />
-        </span>
+        {logo ? (
+          <span className="grid size-12 place-items-center overflow-hidden rounded-2xl border border-line bg-white p-1">
+            <Image
+              src={logo}
+              alt={`${pick(locale, app.title)} logo`}
+              width={48}
+              height={48}
+              className="size-full object-contain"
+            />
+          </span>
+        ) : (
+          <span className="grid size-12 place-items-center rounded-2xl bg-forest text-ivory">
+            <Smartphone className="size-5" aria-hidden />
+          </span>
+        )}
         {app.platform ? (
           <Badge tone="muted">{app.platform}</Badge>
         ) : null}

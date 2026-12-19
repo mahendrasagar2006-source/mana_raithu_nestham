@@ -166,7 +166,7 @@ function CurtainPanel({ opening }: { opening: boolean }) {
         className="absolute inset-y-0 left-0 w-1/2 bg-ivory"
         style={{
           transform: opening ? "scaleX(0)" : "scaleX(1)",
-          transformOrigin: "right",
+          transformOrigin: "left",
           transition: opening
             ? "transform 2200ms cubic-bezier(0.65, 0, 0.35, 1)"
             : "none",
@@ -179,7 +179,7 @@ function CurtainPanel({ opening }: { opening: boolean }) {
         className="absolute inset-y-0 right-0 w-1/2 bg-ivory"
         style={{
           transform: opening ? "scaleX(0)" : "scaleX(1)",
-          transformOrigin: "left",
+          transformOrigin: "right",
           transition: opening
             ? "transform 2200ms cubic-bezier(0.65, 0, 0.35, 1)"
             : "none",

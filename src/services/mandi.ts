@@ -27,6 +27,7 @@ const PAGE_SIZE = 500;
 // (10 rows/page => Telangana ~16 pages, Andhra Pradesh ~74 pages).
 const MAX_PAGES_PER_REQUEST = 100;
 const REQUEST_TIMEOUT_MS = 15000;
+const MAX_FETCH_ATTEMPTS = 3;
 
 interface ApiRecord {
   [key: string]: string | number | undefined;
@@ -147,6 +148,7 @@ async function fetchStatePrices(
       lastError = new Error(`${state} mandi feed returned no records using ${filterKey}`);
     } catch (error) {
       lastError = error instanceof Error ? error : new Error(String(error));
+      if (!lastError.message.includes("returned 400")) throw lastError;
     }
   }
 
@@ -179,35 +181,64 @@ async function fetchPage(
     url.searchParams.set(filterKey, state);
   }
 
-  const response = await fetch(url, {
-    headers: {
-      Accept: "application/json",
-      "User-Agent": "ManaRaithuNestham/1.0 (+mandi-prices)",
-    },
-    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-    cache: "no-store",
-  });
+  for (let attempt = 0; attempt < MAX_FETCH_ATTEMPTS; attempt += 1) {
+    let response: Response;
+    try {
+      response = await fetch(url, {
+        headers: {
+          Accept: "application/json",
+          "User-Agent": "ManaRaithuNestham/1.0 (+mandi-prices)",
+        },
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+        cache: "no-store",
+      });
+    } catch (error) {
+      if (attempt === MAX_FETCH_ATTEMPTS - 1) throw error;
+      await new Promise((resolve) => setTimeout(resolve, 500 * 2 ** attempt));
+      continue;
+    }
 
-  if (!response.ok) {
-    throw new Error(`${state || "All states"} mandi feed returned ${response.status}`);
+    if (!response.ok) {
+      const retryable = response.status === 429 || response.status >= 500;
+      if (retryable && attempt < MAX_FETCH_ATTEMPTS - 1) {
+        const retryAfterHeader = response.headers.get("Retry-After");
+        const retryAfterSeconds = Number(retryAfterHeader);
+        const retryAfterDate = retryAfterHeader
+          ? Date.parse(retryAfterHeader)
+          : Number.NaN;
+        const delay =
+          Number.isFinite(retryAfterSeconds) && retryAfterSeconds > 0
+            ? Math.min(retryAfterSeconds * 1000, 10000)
+            : Number.isFinite(retryAfterDate) && retryAfterDate > Date.now()
+              ? Math.min(retryAfterDate - Date.now(), 10000)
+            : 500 * 2 ** attempt;
+        await new Promise((resolve) => setTimeout(resolve, delay));
+        continue;
+      }
+      throw new Error(
+        `${state || "All states"} mandi feed returned ${response.status}`,
+      );
+    }
+
+    const payload = (await response.json()) as ApiResponse;
+    const records = payload.records ?? [];
+    const payloadError =
+      typeof payload.error === "string"
+        ? payload.error
+        : payload.error?.message ?? payload.message;
+
+    if (payloadError && records.length === 0) {
+      throw new Error(`${state || "All states"} mandi feed error: ${payloadError}`);
+    }
+
+    const reportedTotal = Number(payload.total ?? payload.count ?? 0);
+    return {
+      records,
+      total: Number.isFinite(reportedTotal) && reportedTotal > 0 ? reportedTotal : 0,
+    };
   }
 
-  const payload = (await response.json()) as ApiResponse;
-  const records = payload.records ?? [];
-  const payloadError =
-    typeof payload.error === "string"
-      ? payload.error
-      : payload.error?.message ?? payload.message;
-
-  if (payloadError && records.length === 0) {
-    throw new Error(`${state || "All states"} mandi feed error: ${payloadError}`);
-  }
-
-  const reportedTotal = Number(payload.total ?? payload.count ?? 0);
-  return {
-    records,
-    total: Number.isFinite(reportedTotal) && reportedTotal > 0 ? reportedTotal : 0,
-  };
+  throw new Error(`${state || "All states"} mandi feed request failed`);
 }
 
 async function fetchStatePricesUnsorted(
@@ -215,84 +246,71 @@ async function fetchStatePricesUnsorted(
   state: string,
   filterKey: string,
 ): Promise<MandiPriceItem[]> {
-  // Fetch the first page to learn total and the real page size (public key caps at 10).
-  let first: { records: ApiRecord[]; total: number };
-  try {
-    first = await fetchPage(apiKey, state, filterKey, 0);
-  } catch {
-    // One retry for transient/rate-limit failures.
-    await new Promise((r) => setTimeout(r, 400));
-    first = await fetchPage(apiKey, state, filterKey, 0);
-  }
+  // The public key caps the page size at 10. Use the actual response size and
+  // fetch pages one at a time to avoid triggering upstream rate limits.
+  const first = await fetchPage(apiKey, state, filterKey, 0);
   if (first.records.length === 0) return [];
 
   const prices: MandiPriceItem[] = [...parseRecords(first.records, state)];
-  const pageSize = first.records.length; // respect actual page size (e.g. 10 on public key)
-  const total = first.total > 0 ? first.total : first.records.length;
-  const maxRecords = state ? total : Math.min(total, 200);
-  const offsets: number[] = [];
-  for (let offset = pageSize; offset < maxRecords; offset += pageSize) {
-    offsets.push(offset);
-    if (offsets.length >= MAX_PAGES_PER_REQUEST - 1) break;
+  const pageSize = first.records.length;
+  let offset = pageSize;
+  let total = first.total;
+  let pagesFetched = 1;
+  let lastPageWasFull = first.records.length === pageSize;
+
+  for (
+    let page = 1;
+    page < MAX_PAGES_PER_REQUEST &&
+    (total === 0 || offset < total);
+    page += 1
+  ) {
+    const next = await fetchPage(apiKey, state, filterKey, offset);
+    if (next.records.length === 0) break;
+
+    prices.push(...parseRecords(next.records, state));
+    offset += pageSize;
+    pagesFetched += 1;
+    if (total === 0) total = next.total;
+    lastPageWasFull = next.records.length === pageSize;
+
+    if (!lastPageWasFull) break;
   }
 
-  // Fetch remaining pages in small batches to stay within rate limits but fast.
-  const BATCH = 4;
-  for (let i = 0; i < offsets.length; i += BATCH) {
-    const batch = offsets.slice(i, i + BATCH);
-    const results = await Promise.allSettled(
-      batch.map((offset) => fetchPage(apiKey, state, filterKey, offset)),
+  if (
+    (total > 0 && offset < total) ||
+    (total === 0 && pagesFetched === MAX_PAGES_PER_REQUEST && lastPageWasFull)
+  ) {
+    throw new Error(
+      `${state || "All states"} mandi feed exceeded the ${MAX_PAGES_PER_REQUEST}-page limit`,
     );
-    let gotAny = false;
-    let rateLimited = false;
-    for (const result of results) {
-      if (result.status === "fulfilled") {
-        const parsed = parseRecords(result.value.records, state);
-        if (parsed.length > 0) {
-          prices.push(...parsed);
-          gotAny = true;
-        }
-      } else {
-        const msg = result.reason instanceof Error ? result.reason.message : String(result.reason);
-        if (msg.includes("429") || msg.toLowerCase().includes("rate")) rateLimited = true;
-      }
-    }
-    // If rate-limited, pause briefly then continue with what we have.
-    if (rateLimited) {
-      await new Promise((r) => setTimeout(r, 600));
-    }
-    // If a whole batch failed/empty, stop to avoid hammering a broken feed.
-    if (!gotAny) break;
   }
 
   return prices;
 }
 
 async function fetchAllStatePrices(apiKey: string): Promise<MandiPriceItem[]> {
-  const responses = await Promise.allSettled(
-    MANDI_STATES.map((state) => fetchStatePrices(apiKey, state)),
-  );
-
   const seen = new Set<string>();
   const prices: MandiPriceItem[] = [];
   const errors: string[] = [];
 
-  for (const response of responses) {
-    if (response.status === "rejected") {
-      errors.push(
-        response.reason instanceof Error
-          ? response.reason.message
-          : String(response.reason),
-      );
-      continue;
+  for (const state of MANDI_STATES) {
+    try {
+      const statePrices = await fetchStatePrices(apiKey, state);
+      for (const item of statePrices) {
+        const key = recordKey(item);
+        if (seen.has(key)) continue;
+        seen.add(key);
+        prices.push(item);
+      }
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      if (message.includes("returned 429")) throw error;
+      if (!message.includes("returned no records")) errors.push(message);
     }
+  }
 
-    for (const item of response.value) {
-      const key = recordKey(item);
-      if (seen.has(key)) continue;
-      seen.add(key);
-      prices.push(item);
-    }
+  if (errors.length > 0) {
+    throw new Error(errors.join("; "));
   }
 
   if (prices.length === 0) {
@@ -307,12 +325,8 @@ async function fetchAllStatePrices(apiKey: string): Promise<MandiPriceItem[]> {
         prices.push(item);
       }
     } catch (error) {
-      errors.push(error instanceof Error ? error.message : String(error));
+      throw new Error(error instanceof Error ? error.message : String(error));
     }
-  }
-
-  if (prices.length === 0 && errors.length > 0) {
-    throw new Error(errors.join("; "));
   }
 
   return prices;
@@ -339,6 +353,9 @@ export async function fetchMandiPricesFresh(): Promise<MandiPriceSnapshot> {
       if (prices.length > 0) break;
     } catch (error) {
       errors.push(error instanceof Error ? error.message : String(error));
+      if (error instanceof Error && error.message.includes("returned 429")) {
+        break;
+      }
     }
   }
 

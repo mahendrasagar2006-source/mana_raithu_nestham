@@ -25,7 +25,8 @@ export function MandiPriceRefreshButton({
     setRefreshFailed(false);
     startTransition(async () => {
       try {
-        // Hit the live API first to confirm fresh data is available.
+        // Expire the cached snapshot before loading it through the API route.
+        await refreshMandiPrices();
         const res = await fetch("/api/mandi-prices", { cache: "no-store" });
         if (!res.ok) {
           throw new Error(`Mandi price API returned ${res.status}`);
@@ -35,8 +36,7 @@ export function MandiPriceRefreshButton({
           throw new Error("Mandi price API returned no prices");
         }
 
-        // Invalidate the server cache tag, then refresh the server component.
-        await refreshMandiPrices();
+        // The API route now populated the shared cache, so this reuses that data.
         router.refresh();
       } catch (error) {
         console.error("Could not refresh mandi prices:", error);

@@ -1,14 +1,29 @@
-import { NextResponse } from "next/server";
-import { fetchMandiPricesFresh } from "@/services/mandi";
+import { connection, NextResponse } from "next/server";
+import { getMandiPrices } from "@/services/mandi";
 
 /**
- * On-demand endpoint that fetches live mandi prices directly from AGMARKNET.
- * This bypasses the "use cache" snapshot so it can be used to verify the feed
- * and to power client-side refreshes. It is not cached by Next.js.
+ * Serve the shared cached AGMARKNET snapshot so page loads and refreshes do
+ * not trigger duplicate upstream requests.
  */
 export async function GET() {
   try {
-    const snapshot = await fetchMandiPricesFresh();
+    await connection();
+    const snapshot = await getMandiPrices();
+    if (snapshot.source !== "agmarknet" || snapshot.prices.length === 0) {
+      return NextResponse.json(
+        {
+          ...snapshot,
+          error: "Could not fetch live mandi prices.",
+        },
+        {
+          status: 502,
+          headers: {
+            "Cache-Control": "no-store, max-age=0",
+          },
+        },
+      );
+    }
+
     return NextResponse.json(snapshot, {
       headers: {
         "Cache-Control": "no-store, max-age=0",

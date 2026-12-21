@@ -166,12 +166,13 @@ maximum price per quintal.
   AGMARKNET feed instead keeps the page complete, stable and licence-clean.
 - The page needs no setup: it uses the public sample API key published in the
   data.gov.in docs, which returns real rates but is limited to ten rows per
-  request. The fetcher pages through the feed to load every record.
+  request. The server fetches pages sequentially, retries temporary throttling,
+  and caches the result so page views do not duplicate upstream requests.
 - For faster, higher-limit access, add a free `DATA_GOV_IN_API_KEY` from
   <https://data.gov.in> (**My Account**) to `.env.local` and restart the
-  server. The page requests the feed at runtime, sorts the newest arrival
-  dates first, and caches live data for 15 minutes. Use **Refresh prices** on
-  the page to bypass the cached snapshot and request the feed immediately.
+  server. The page sorts all returned records by arrival date, newest first,
+  and refreshes the cached feed hourly. Use **Refresh prices** on the page to
+  invalidate the cached snapshot and request the feed immediately.
 - Prices are never invented. If AGMARKNET is unreachable or has no records
   yet, the page shows **Live data temporarily unavailable** and an empty
   table instead of sample rates.

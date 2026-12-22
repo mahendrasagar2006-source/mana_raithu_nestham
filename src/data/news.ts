@@ -2,6 +2,78 @@ import type { NewsItem } from "@/types/content";
 
 export const news: NewsItem[] = [
   {
+    id: "news-rabi-sowing-dec-2026",
+    title: {
+      en: "Rabi sowing improves as farmers expand mustard and lentil acreage",
+      te: "ఆవాలు మరియు కందిపప్పు సాగును విస్తరిస్తున్న రైతులతో రబీ విత్తనాలు పురోగమిస్తున్నాయి",
+    },
+    summary: {
+      en: "The latest sowing data shows the rabi acreage shortfall narrowing, while mustard, lentils and maize recorded gains.",
+      te: "తాజా విత్తనాల గణాంకాలు రబీ సాగు లోటు తగ్గుతోందని చెబుతున్నాయి. ఆవాలు, కందిపప్పు మరియు మొక్కజొన్న సాగులో పెరుగుదల నమోదైంది.",
+    },
+    sourceName: "AgriInsite",
+    sourceUrl: "https://agriinsite.com/wheat-gram-drive-decline-in-rabi-sowing-as-mustard-acreage-expands/",
+    region: "national",
+    category: { en: "Market", te: "మార్కెట్" },
+    publishedAt: "2026-12-22T08:00:00+05:30",
+    approvalStatus: "approved",
+    status: "published",
+  },
+  {
+    id: "news-tg-el-nino-plan",
+    title: {
+      en: "Telangana announces drought-mitigation plan for farmers",
+      te: "రైతుల కోసం కరువు నివారణ ప్రణాళికను ప్రకటించిన తెలంగాణ",
+    },
+    summary: {
+      en: "Telangana is promoting less water-intensive crops and an alternative-crop plan across 10 lakh acres to reduce drought and water shortages.",
+      te: "కరువు మరియు నీటి కొరత తగ్గించడానికి తెలంగాణ 10 లక్షల ఎకరాల్లో నీరు తక్కువగా అవసరమయ్యే పంటలను మరియు ప్రత్యామ్నాయ పంట ప్రణాళికను ప్రోత్సహిస్తోంది.",
+    },
+    sourceName: "The New Indian Express",
+    sourceUrl: "https://www.newindianexpress.com/states/telangana/2026/Dec/20/telangana-plans-rs-1346-crore-plan-to-tackle-el-nino",
+    region: "telangana",
+    category: { en: "Policy", te: "విధానం" },
+    publishedAt: "2026-12-20T09:30:00+05:30",
+    approvalStatus: "approved",
+    status: "published",
+  },
+  {
+    id: "news-tg-farmer-registry",
+    title: {
+      en: "Tenant farmers in Telangana urged to complete Farmer Registry enrolment",
+      te: "తెలంగాణ కౌలు రైతులకు ఫార్మర్ రిజిస్ట్రీ నమోదు పూర్తి చేయాలని సూచన",
+    },
+    summary: {
+      en: "The agriculture department is extending field-level awareness for tenant farmers to obtain a Farmer ID and access government support.",
+      te: "కౌలు రైతులకు ఫార్మర్ ఐడి పొందేందుకు గ్రామస్థాయి అవగాహన కార్యక్రమాన్ని వ్యవసాయ శాఖ విస్తరిస్తోంది.",
+    },
+    sourceName: "The Hindu BusinessLine",
+    sourceUrl: "https://www.thehindubusinessline.com/economy/agri-business/telangana-govt-asks-tenant-farmers-to-enrol-in-farmer-registry/article71818766.ece",
+    region: "telangana",
+    category: { en: "Policy", te: "విధానం" },
+    publishedAt: "2026-12-15T10:00:00+05:30",
+    approvalStatus: "approved",
+    status: "published",
+  },
+  {
+    id: "news-ap-rabi-drought",
+    title: {
+      en: "Rayalaseema rainfall deficit raises rabi crop and water concerns",
+      te: "రాయలసీమ వర్షపాత లోటు రబీ పంటలు మరియు నీటి వ్యవహారాలను ఆందోళనకు గురిచేస్తోంది",
+    },
+    summary: {
+      en: "Farmers face a severe northeast monsoon deficit in several Rayalaseema districts, with rain-fed rabi crops and irrigation releases at risk.",
+      te: "రాయలసీమలోని కొన్ని జిల్లాల్లో వర్షపాతం తీవ్రంగా తగ్గడంతో వర్షాధార రబీ పంటలు మరియు నీటిపారుదల విడుదలలపై ప్రభావం పడుతోంది.",
+    },
+    sourceName: "The Hans India",
+    sourceUrl: "https://www.thehansindia.com/news/cities/amaravati/farm-crisis-deepens-as-kharif-losses-give-way-to-rabi-drought-1150004",
+    region: "andhra-pradesh",
+    category: { en: "Weather", te: "వాతావరణం" },
+    publishedAt: "2026-12-10T09:15:00+05:30",
+    approvalStatus: "approved",
+    status: "published",
+  },
+  {
     id: "news-tg-rabi-support",
     title: {
       en: "Telangana reviews rabi crop support for farmers",

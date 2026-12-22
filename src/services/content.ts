@@ -191,7 +191,7 @@ export async function getNews(): Promise<NewsItem[]> {
 
   if (error || !data) return news;
 
-  return (data as NewsRow[]).map((row) => ({
+  const databaseNews = (data as NewsRow[]).map((row) => ({
     id: row.id,
     title: localized(row.title),
     summary: localized(row.summary),
@@ -204,6 +204,10 @@ export async function getNews(): Promise<NewsItem[]> {
     approvalStatus: row.approval_status,
     status: row.status,
   }));
+
+  const databaseIds = new Set(databaseNews.map((item) => item.id));
+  const fallbackNews = news.filter((item) => !databaseIds.has(item.id));
+  return [...databaseNews, ...fallbackNews];
 }
 
 export async function getSchemes(): Promise<SchemeItem[]> {

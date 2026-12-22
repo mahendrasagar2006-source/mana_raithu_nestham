@@ -33,7 +33,7 @@
     },
     {
       "parameters": {
-        "url": "https://example.com/agriculture-news.xml",
+        "url": "https://news.google.com/rss/search?q=agriculture+farmers+Telangana+Andhra+Pradesh&hl=en-IN&gl=IN&ceid=IN:en",
         "options": {}
       },
       "id": "b1a1f1e0-0000-4000-8000-000000000003",
@@ -41,7 +41,7 @@
       "type": "n8n-nodes-base.rssFeedRead",
       "typeVersion": 1.2,
       "position": [220, 0],
-      "disabled": true
+      "disabled": false
     },
     {
       "parameters": {

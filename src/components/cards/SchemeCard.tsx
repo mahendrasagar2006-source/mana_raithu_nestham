@@ -25,7 +25,7 @@ export function SchemeCard({ scheme, locale, labels }: SchemeCardProps) {
         {pick(locale, scheme.title)}
       </h3>
 
-      <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">
+      <p className="mt-2 text-sm leading-relaxed text-muted">
         {pick(locale, scheme.description)}
       </p>
 
@@ -34,7 +34,7 @@ export function SchemeCard({ scheme, locale, labels }: SchemeCardProps) {
           <dt className="text-[11px] font-semibold uppercase tracking-wider text-leaf">
             {labels.eligibility}
           </dt>
-          <dd className="mt-1 line-clamp-2 text-sm leading-relaxed text-muted">
+          <dd className="mt-1 text-sm leading-relaxed text-muted">
             {eligibility}
           </dd>
         </div>
@@ -42,7 +42,7 @@ export function SchemeCard({ scheme, locale, labels }: SchemeCardProps) {
           <dt className="text-[11px] font-semibold uppercase tracking-wider text-leaf">
             {labels.benefits}
           </dt>
-          <dd className="mt-1 line-clamp-2 text-sm leading-relaxed text-muted">
+          <dd className="mt-1 text-sm leading-relaxed text-muted">
             {benefits}
           </dd>
         </div>

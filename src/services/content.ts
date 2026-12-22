@@ -222,7 +222,7 @@ export async function getSchemes(): Promise<SchemeItem[]> {
 
   if (error || !data) return schemes;
 
-  return (data as SchemeRow[]).map((row) => ({
+  const databaseSchemes = (data as SchemeRow[]).map((row) => ({
     id: row.id,
     title: localized(row.title),
     description: localized(row.description),
@@ -233,6 +233,37 @@ export async function getSchemes(): Promise<SchemeItem[]> {
     imageUrl: row.image_url ?? undefined,
     status: row.status,
   }));
+
+  const canonicalTitles = new Set(
+    schemes.map((scheme) => scheme.title.en.trim().toLowerCase()),
+  );
+  const canonicalAliases = [
+    "pm-kisan",
+    "pmfby",
+    "fasal bima",
+    "kisan credit card",
+    "soil health",
+    "agricultural mechanization",
+    "sub-mission",
+    "e-nam",
+    "national agriculture market",
+    "krishi sinch",
+    "agriculture infrastructure fund",
+  ];
+  const databaseExtras = databaseSchemes.filter(
+    (scheme) => {
+      const title = scheme.title.en.trim().toLowerCase();
+      return (
+        !canonicalTitles.has(title) &&
+        !title.includes("pradhan mantri kisan samman nidhi") &&
+        !title.includes("rythu") &&
+        !title.includes("sukhibhava") &&
+        !canonicalAliases.some((alias) => title.includes(alias))
+      );
+    },
+  );
+
+  return [...schemes, ...databaseExtras];
 }
 
 export async function getFarmerStories(): Promise<FarmerStoryItem[]> {

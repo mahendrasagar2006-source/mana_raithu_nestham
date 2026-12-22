@@ -3,69 +3,78 @@ import type { SchemeItem } from "@/types/content";
 export const schemes: SchemeItem[] = [
   {
     id: "scheme-pm-kisan",
-    title: { en: "PM-KISAN", te: "పీఎం-కిసాన్" },
+    title: {
+      en: "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+      te: "ప్రధాన మంత్రి కిసాన్ సమ్మాన్ నిధి (పీఎం-కిసాన్)",
+    },
     description: {
-      en: "Income support for eligible farmer families across India, paid in three instalments every year.",
-      te: "భారతదేశం అంతటా అర్హులైన రైతు కుటుంబాలకు సంవత్సరానికి మూడు విడతలుగా చెల్లించే ఆదాయ మద్దతు.",
+      en: "Central income support for eligible landholding farmer families across India.",
+      te: "భారతదేశం అంతటా అర్హులైన భూ యజమాని రైతు కుటుంబాలకు కేంద్ర ఆదాయ మద్దతు.",
     },
     department: {
       en: "Ministry of Agriculture & Farmers Welfare",
       te: "వ్యవసాయ మరియు రైతు సంక్షేమ మంత్రిత్వ శాఖ",
     },
     eligibility: {
-      en: "Small and marginal farmer families with cultivable land, subject to the scheme's exclusion criteria.",
-      te: "పంట భూమి ఉన్న చిన్న మరియు సన్నకారు రైతు కుటుంబాలు, పథకం మినహాయింపు నిబంధనలకు లోబడి.",
+      en: "Landholding farmer families with cultivable land in their name in State/UT land records. Government employees, income-tax payers, professionals and other excluded categories are not eligible.",
+      te: "రాష్ట్ర/కేంద్ర పాలిత భూమి రికార్డుల్లో పంట భూమి తమ పేరున ఉన్న రైతు కుటుంబాలు అర్హులు. ప్రభుత్వ ఉద్యోగులు, ఆదాయపన్ను చెల్లింపుదారులు, నిపుణులు మరియు మినహాయించిన ఇతర వర్గాలు అర్హులు కాదు.",
     },
     benefits: {
-      en: "Direct income support transferred to the bank account, with beneficiary status available online.",
-      te: "బ్యాంక్ ఖాతాకు నేరుగా ఆదాయ మద్దతు బదిలీ, లబ్ధిదారు స్థితి ఆన్‌లైన్‌లో అందుబాటులో.",
+      en: "₹6,000 per eligible family per year, paid in three equal instalments of ₹2,000 directly into the Aadhaar-linked bank account.",
+      te: "అర్హులైన ప్రతి కుటుంబానికి సంవత్సరానికి ₹6,000, ప్రతి ₹2,000 చొప్పున మూడు విడతలుగా ఆధార్-లింక్ బ్యాంక్ ఖాతాలో నేరుగా పొందుతారు.",
     },
     applicationUrl: "https://pmkisan.gov.in",
     status: "published",
   },
   {
     id: "scheme-rythu-bandhu",
-    title: { en: "Rythu Bandhu", te: "రైతు బంధు" },
+    title: {
+      en: "Rythu Bharosa (formerly Rythu Bandhu)",
+      te: "రైతు భరోసా (గతంలో రైతు బంధు)",
+    },
     description: {
-      en: "Telangana's investment support scheme that helps farmers meet input costs for each cropping season.",
-      te: "ప్రతి పంట సీజన్‌కు ఇన్‌పుట్ ఖర్చులను భరించడంలో రైతులకు సహాయపడే తెలంగాణ పెట్టుబడి మద్దతు పథకం.",
+      en: "Telangana's investment support scheme for registered agricultural landholders and eligible cultivators.",
+      te: "నమోదైన వ్యవసాయ భూ యజమానులకు మరియు అర్హులైన సాగుదారులకు తెలంగాణ పెట్టుబడి మద్దతు పథకం.",
     },
     department: { en: "Government of Telangana", te: "తెలంగాణ ప్రభుత్వం" },
     eligibility: {
-      en: "Farmers with agricultural land in Telangana, as per the state's land records.",
-      te: "రాష్ట్ర భూమి రికార్డుల ప్రకారం తెలంగాణలో వ్యవసాయ భూమి ఉన్న రైతులు.",
+      en: "Telangana pattadars and eligible cultivators whose cultivable land is recorded through Bhu Bharati, including eligible ROFR holders and registered tenants under the scheme rules.",
+      te: "భూ భారతిలో వ్యవసాయ భూమి నమోదు ఉన్న తెలంగాణ పత్తాదార్లు మరియు అర్హులైన సాగుదారులు, అలాగే పథక నిబంధనల ప్రకారం అర్హులైన ROFR హోల్డర్లు మరియు నమోదైన కౌలు రైతులు.",
     },
     benefits: {
-      en: "Per-acre investment support credited before the season to help purchase seeds, fertilizer and other inputs.",
-      te: "సీజన్‌కు ముందు ఎకరాకు పెట్టుబడి మద్దతు, విత్తనాలు, ఎరువులు మరియు ఇతర ఇన్‌పుట్‌ల కొనుగోలుకు సహాయం.",
+      en: "Investment support of ₹12,000 per acre per year, generally paid in two seasonal instalments of ₹6,000 per acre.",
+      te: "సంవత్సరానికి ఎకరాకు ₹12,000 పెట్టుబడి మద్దతు, సాధారణంగా ఎకరాకు ₹6,000 చొప్పున రెండు సీజనల్ విడతలుగా.",
     },
-    applicationUrl: "https://www.myscheme.gov.in/schemes/rythu-bandhu",
+    applicationUrl: "https://rythubharosa.telangana.gov.in/",
     status: "published",
   },
   {
     id: "scheme-ysr-rythu-bharosa",
-    title: { en: "YSR Rythu Bharosa", te: "వైఎస్ఆర్ రైతు భరోసా" },
+    title: {
+      en: "Annadatha Sukhibhava (formerly YSR Rythu Bharosa)",
+      te: "అన్నదాత సుఖీభవ (గతంలో వైఎస్ఆర్ రైతు భరోసా)",
+    },
     description: {
-      en: "Andhra Pradesh's farmer support programme providing seasonal investment assistance to eligible families.",
-      te: "అర్హులైన కుటుంబాలకు సీజనల్ పెట్టుబడి సహాయం అందించే ఆంధ్రప్రదేశ్ రైతు మద్దతు కార్యక్రమం.",
+      en: "Andhra Pradesh farmer investment support programme, now implemented as Annadatha Sukhibhava.",
+      te: "ఆంధ్రప్రదేశ్ రైతు పెట్టుబడి మద్దతు కార్యక్రమం; ఇప్పుడు అన్నదాత సుఖీభవగా అమలు.",
     },
     department: { en: "Government of Andhra Pradesh", te: "ఆంధ్రప్రదేశ్ ప్రభుత్వం" },
     eligibility: {
-      en: "Eligible farmer families in Andhra Pradesh as per state guidelines and land records.",
-      te: "రాష్ట్ర మార్గదర్శకాలు మరియు భూమి రికార్డుల ప్రకారం ఆంధ్రప్రదేశ్‌లోని అర్హులైన రైతు కుటుంబాలు.",
+      en: "Registered landholding farmer families and eligible cultivators in Andhra Pradesh, subject to State verification and the programme's exclusion rules.",
+      te: "ఆంధ్రప్రదేశ్‌లో నమోదు అయిన భూ యజమాని రైతు కుటుంబాలు మరియు అర్హులైన సాగుదారులు; రాష్ట్ర ధృవీకరణ మరియు కార్యక్రమ మినహాయింపు నిబంధనలతో.",
     },
     benefits: {
-      en: "Seasonal financial support to help farmers invest in cultivation and reduce dependence on informal credit.",
-      te: "సాగులో పెట్టుబడి పెట్టడానికి మరియు అనధికారిక రుణాలపై ఆధారపడటం తగ్గించడానికి సీజనల్ ఆర్థిక మద్దతు.",
+      en: "Direct State support of ₹13,500 per eligible family per year, with PM-KISAN assistance making the combined support ₹20,000 per year where applicable.",
+      te: "అర్హులైన ప్రతి కుటుంబానికి సంవత్సరానికి ₹13,500 రాష్ట్ర నేరుగా సహాయం; వర్తించే సందర్భంలో పీఎం-కిసాన్ సహాయం కలిపి సంవత్సరానికి ₹20,000.",
     },
-    applicationUrl: "https://www.myscheme.gov.in/schemes/ysr-rythu-bharosa",
+    applicationUrl: "https://annadathasukhibhava.ap.gov.in/ADSBAPP/kisan/index",
     status: "published",
   },
   {
     id: "scheme-pmfby",
     title: {
-      en: "Pradhan Mantri Fasal Bima Yojana",
-      te: "ప్రధాన మంత్రి ఫసల్ బీమా యోజన",
+      en: "Pradhan Mantri Fasal Bima Yojana (PMFBY)",
+      te: "ప్రధాన మంత్రి ఫసల్ బీమా యోజన (PMFBY)",
     },
     description: {
       en: "Crop insurance scheme that protects farmers against yield losses from natural risks and pests.",
@@ -88,7 +97,10 @@ export const schemes: SchemeItem[] = [
   },
   {
     id: "scheme-kcc",
-    title: { en: "Kisan Credit Card", te: "కిసాన్ క్రెడిట్ కార్డ్" },
+    title: {
+      en: "Kisan Credit Card (KCC)",
+      te: "కిసాన్ క్రెడిట్ కార్డ్ (KCC)",
+    },
     description: {
       en: "Short-term credit facility for farmers to meet cultivation, post-harvest and household needs.",
       te: "సాగు, పంట తర్వాత మరియు కుటుంబ అవసరాల కోసం రైతులకు స్వల్పకాలిక రుణ సౌకర్యం.",
@@ -110,7 +122,10 @@ export const schemes: SchemeItem[] = [
   },
   {
     id: "scheme-soil-health-card",
-    title: { en: "Soil Health Card Scheme", te: "నేల ఆరోగ్య కార్డు పథకం" },
+    title: {
+      en: "Soil Health & Fertility Card Scheme",
+      te: "నేల ఆరోగ్య మరియు సారవంత కార్డు పథకం",
+    },
     description: {
       en: "Provides farmers with soil nutrient status and crop-specific fertilizer recommendations.",
       te: "రైతులకు నేల పోషక స్థితి మరియు పంటకు తగిన ఎరువుల సిఫార్సులను అందిస్తుంది.",
@@ -133,8 +148,8 @@ export const schemes: SchemeItem[] = [
   {
     id: "scheme-smam",
     title: {
-      en: "Sub-Mission on Agricultural Mechanization",
-      te: "వ్యవసాయ యాంత్రీకరణ ఉప మిషన్",
+      en: "Sub-Mission on Agricultural Mechanization (SMAM)",
+      te: "వ్యవసాయ యాంత్రీకరణ ఉప-మిషన్ (SMAM)",
     },
     description: {
       en: "Support for farm machinery, custom hiring centres and equipment access for small farmers.",
@@ -157,7 +172,10 @@ export const schemes: SchemeItem[] = [
   },
   {
     id: "scheme-enam",
-    title: { en: "e-NAM", te: "ఇ-నామ్" },
+    title: {
+      en: "National Agriculture Market (e-NAM)",
+      te: "జాతీయ వ్యవసాయ మార్కెట్ (e-NAM)",
+    },
     description: {
       en: "National Agriculture Market that connects mandis online so farmers can reach more buyers.",
       te: "రైతులు ఎక్కువ మంది కొనుగోలుదారులను చేరుకోగలిగేలా మండీలను ఆన్‌లైన్‌లో అనుసంధానించే జాతీయ వ్యవసాయ మార్కెట్.",
@@ -180,8 +198,8 @@ export const schemes: SchemeItem[] = [
   {
     id: "scheme-pmksy",
     title: {
-      en: "Pradhan Mantri Krishi Sinchayee Yojana",
-      te: "ప్రధాన మంత్రి కృషి సించాయి యోజన",
+      en: "Pradhan Mantri Krishi Sinchai Yojana (PMKSY)",
+      te: "ప్రధానమంత్రి కృషి సంచాయీ యోజన (PMKSY)",
     },
     description: {
       en: "Irrigation programme working to provide water to every field and improve on-farm water use efficiency.",
@@ -205,8 +223,8 @@ export const schemes: SchemeItem[] = [
   {
     id: "scheme-agri-infra-fund",
     title: {
-      en: "Agriculture Infrastructure Fund",
-      te: "వ్యవసాయ మౌలిక సదుపాయాల నిధి",
+      en: "Agriculture Infrastructure Fund (AIF)",
+      te: "వ్యవసాయ మౌలిక సదుపాయాల నిధి (AIF)",
     },
     description: {
       en: "Financing facility for post-harvest management infrastructure and community farming assets.",

@@ -304,8 +304,8 @@ function FarmerSpotlight({ farmer, locale, dict }: FarmerSpotlightProps) {
     <article className="group grid overflow-hidden rounded-[2rem] border border-line bg-white sm:grid-cols-[0.85fr_1.15fr]">
       <div className="relative min-h-[280px] sm:min-h-full">
         <Image
-          src="/images/woman-farmer.jpg"
-          alt={dict.home.farmerImageAlt}
+          src={farmer.imageUrl ?? "/images/woman-farmer.jpg"}
+          alt={farmer.farmerName}
           fill
           sizes="(min-width: 1024px) 34vw, 100vw"
           className="object-cover transition duration-700 group-hover:scale-105"

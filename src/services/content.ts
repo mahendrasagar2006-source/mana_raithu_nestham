@@ -250,7 +250,11 @@ export async function getFarmerStories(): Promise<FarmerStoryItem[]> {
     district: row.district ?? "",
     crop: localized(row.crop, "Farming"),
     story: localized(row.story),
-    imageUrl: row.image_url ?? undefined,
+    imageUrl:
+      row.image_url ??
+      (row.farmer_name.trim().toLowerCase() === "thimmappa"
+        ? "/images/thimmappa.jpg"
+        : undefined),
     status: row.status,
   }));
 }

@@ -4,6 +4,7 @@ export const farmers: FarmerStoryItem[] = [
   {
     id: "farmer-thimmappa-mixed-crops",
     farmerName: "Thimmappa",
+    imageUrl: "/images/thimmappa.jpg",
     village: "",
     district: "",
     crop: {

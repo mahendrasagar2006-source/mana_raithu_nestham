@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { FarmerStoryItem, Locale } from "@/types/content";
 import { initials, pick } from "@/lib/utils";
 import { Badge } from "@/components/ui/Badge";
@@ -18,8 +19,18 @@ export function FarmerCard({ farmer, locale }: FarmerCardProps) {
       </span>
 
       <div className="flex items-center gap-3">
-        <span className="grid size-12 shrink-0 place-items-center rounded-full bg-forest text-sm font-semibold text-ivory">
-          {initials(farmer.farmerName)}
+        <span className="relative grid size-12 shrink-0 place-items-center overflow-hidden rounded-full bg-forest text-sm font-semibold text-ivory">
+          {farmer.imageUrl ? (
+            <Image
+              src={farmer.imageUrl}
+              alt={farmer.farmerName}
+              fill
+              sizes="48px"
+              className="object-cover"
+            />
+          ) : (
+            initials(farmer.farmerName)
+          )}
         </span>
         <div className="min-w-0">
           <h3 className="truncate font-display text-lg font-medium text-forest-dark">

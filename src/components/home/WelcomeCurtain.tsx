@@ -25,13 +25,15 @@ export function WelcomeCurtain() {
 
   useEffect(() => {
     if (!isHome) {
-      setVisible(false);
       return;
     }
     try {
       if (sessionStorage.getItem(SEEN_KEY) === "1") {
-        setVisible(false);
-        setStage("done");
+        const frame = window.requestAnimationFrame(() => {
+          setVisible(false);
+          setStage("done");
+        });
+        return () => window.cancelAnimationFrame(frame);
       }
     } catch {
       // sessionStorage unavailable; keep showing on home.
@@ -66,9 +68,11 @@ export function WelcomeCurtain() {
     }
 
     setStage("opening");
+    document.documentElement.dataset.mrnOpening = "true";
     window.setTimeout(() => {
       setVisible(false);
       setStage("done");
+      delete document.documentElement.dataset.mrnOpening;
     }, 2300);
   };
 
@@ -83,6 +87,12 @@ export function WelcomeCurtain() {
       aria-modal="true"
       aria-label="Welcome to Mana Raithu Nestham"
     >
+      <div className="mrn-welcome-glow pointer-events-none absolute inset-0" aria-hidden="true">
+        <span className="mrn-welcome-orb mrn-welcome-orb-one" />
+        <span className="mrn-welcome-orb mrn-welcome-orb-two" />
+        <span className="mrn-welcome-orb mrn-welcome-orb-three" />
+      </div>
+
       {/* The curtain parts vertically from the center to reveal the homepage. */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
         <CurtainPanel opening={opening} />
@@ -101,13 +111,13 @@ export function WelcomeCurtain() {
         }}
       >
         <div className="mx-auto flex w-full max-w-2xl flex-col items-center">
-          <p className="mb-5 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.28em] text-forest/80 sm:text-xs">
+          <p className="mrn-welcome-brand mb-5 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.28em] text-forest/80 sm:text-xs">
             <span aria-hidden="true" className="h-px w-6 bg-gold/70 sm:w-10" />
             Mana Raithu Nestham
             <span aria-hidden="true" className="h-px w-6 bg-gold/70 sm:w-10" />
           </p>
 
-          <div className="mb-5 grid size-28 place-items-center rounded-full border-2 border-gold/50 bg-white p-3 shadow-[0_14px_40px_-12px_rgba(23,77,53,0.25)] sm:mb-6 sm:size-36">
+          <div className="mrn-welcome-logo mb-5 grid size-28 place-items-center rounded-full border-2 border-gold/50 bg-white p-3 shadow-[0_14px_40px_-12px_rgba(23,77,53,0.25)] sm:mb-6 sm:size-36">
             <Image
               src="/logo.png.png"
               alt="Mana Raithu Nestham logo"
@@ -118,21 +128,21 @@ export function WelcomeCurtain() {
             />
           </div>
 
-          <p className="font-telugu text-[1.7rem] font-semibold leading-snug text-forest-dark sm:text-4xl md:text-5xl">
+          <p className="mrn-welcome-greeting font-telugu text-[1.7rem] font-semibold leading-snug text-forest-dark sm:text-4xl md:text-5xl">
             రైతు సోదరులకు నమస్కారం
           </p>
 
-          <h1 className="mt-4 font-display text-3xl font-semibold tracking-tight text-forest sm:text-5xl md:text-6xl">
+          <h1 className="mrn-welcome-title mt-4 font-display text-3xl font-semibold tracking-tight text-forest sm:text-5xl md:text-6xl">
             Mana Raithu Nestham
           </h1>
 
-          <p className="mt-4 font-telugu text-base font-medium text-muted sm:text-xl">
+          <p className="mrn-welcome-subtitle mt-4 font-telugu text-base font-medium text-muted sm:text-xl">
             రైతుల కోసం మన డిజిటల్ వేదిక
           </p>
 
           <div
             aria-hidden="true"
-            className="mt-7 flex items-center gap-3 text-gold/80 sm:mt-8"
+            className="mrn-welcome-divider mt-7 flex items-center gap-3 text-gold/80 sm:mt-8"
           >
             <span className="h-px w-10 bg-gold/50 sm:w-14" />
             <Sprout className="size-4 text-leaf sm:size-5" />
@@ -142,7 +152,7 @@ export function WelcomeCurtain() {
           <button
             type="button"
             onClick={handleEnter}
-            className="group mt-7 inline-flex items-center gap-3 rounded-full border border-forest/15 bg-forest px-8 py-3.5 font-telugu text-base font-semibold text-ivory shadow-[0_18px_40px_-14px_rgba(23,77,53,0.45)] transition duration-200 hover:-translate-y-0.5 hover:bg-forest-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest sm:mt-8 sm:px-10 sm:py-4 sm:text-lg"
+            className="mrn-welcome-enter group relative mt-7 inline-flex items-center gap-3 rounded-full border border-forest/15 bg-forest px-8 py-3.5 font-telugu text-base font-semibold text-ivory shadow-[0_18px_40px_-14px_rgba(23,77,53,0.45)] transition duration-200 hover:-translate-y-0.5 hover:bg-forest-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest sm:mt-8 sm:px-10 sm:py-4 sm:text-lg"
           >
             <span>ప్రవేశించండి</span>
             <span className="font-sans text-sm font-medium tracking-wide text-ivory/75 transition-transform duration-200 group-hover:translate-x-0.5">

@@ -68,3 +68,200 @@ html[lang="te"] .font-display {
 html[data-mrn-welcome="hide"] .mrn-welcome-curtain {
   display: none !important;
 }
+
+.mrn-welcome-curtain {
+  background:
+    radial-gradient(circle at 50% 38%, rgba(214, 169, 67, 0.12), transparent 24rem),
+    var(--color-ivory);
+}
+
+.mrn-welcome-glow {
+  overflow: hidden;
+}
+
+.mrn-welcome-orb {
+  position: absolute;
+  border-radius: 9999px;
+  border: 1px solid rgba(214, 169, 67, 0.16);
+  opacity: 0;
+  animation: mrn-orb-in 1200ms 300ms ease-out forwards,
+    mrn-orb-float 7s 1.5s ease-in-out infinite;
+}
+
+.mrn-welcome-orb-one {
+  width: 13rem;
+  height: 13rem;
+  left: -5rem;
+  top: 8%;
+}
+
+.mrn-welcome-orb-two {
+  width: 9rem;
+  height: 9rem;
+  right: 8%;
+  bottom: 12%;
+  border-color: rgba(57, 131, 74, 0.18);
+}
+
+.mrn-welcome-orb-three {
+  width: 4.5rem;
+  height: 4.5rem;
+  right: 18%;
+  top: 8%;
+  background: rgba(214, 169, 67, 0.08);
+}
+
+.mrn-welcome-brand,
+.mrn-welcome-logo,
+.mrn-welcome-greeting,
+.mrn-welcome-title,
+.mrn-welcome-subtitle,
+.mrn-welcome-divider,
+.mrn-welcome-enter {
+  opacity: 0;
+  animation: mrn-welcome-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.mrn-welcome-brand {
+  animation-delay: 80ms;
+}
+
+.mrn-welcome-logo {
+  animation-name: mrn-logo-in;
+  animation-duration: 900ms;
+  animation-delay: 180ms;
+}
+
+.mrn-welcome-greeting {
+  animation-delay: 330ms;
+}
+
+.mrn-welcome-title {
+  animation-delay: 430ms;
+}
+
+.mrn-welcome-subtitle {
+  animation-delay: 530ms;
+}
+
+.mrn-welcome-divider {
+  animation-delay: 630ms;
+}
+
+.mrn-welcome-enter {
+  animation-delay: 760ms;
+}
+
+.mrn-welcome-enter::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1px solid rgba(214, 169, 67, 0.7);
+  animation: mrn-enter-pulse 2.4s 1.8s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes mrn-welcome-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mrn-logo-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.72) rotate(-8deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.05) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes mrn-enter-pulse {
+  0% {
+    opacity: 0.65;
+    transform: scale(1);
+  }
+  75%,
+  100% {
+    opacity: 0;
+    transform: scale(1.12, 1.35);
+  }
+}
+
+@keyframes mrn-orb-in {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes mrn-orb-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -12px;
+  }
+}
+
+html[data-mrn-opening="true"] .mrn-home-copy {
+  animation: mrn-home-copy-in 900ms 120ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html[data-mrn-opening="true"] .mrn-home-visual {
+  animation: mrn-home-visual-in 1100ms 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes mrn-home-copy-in {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes mrn-home-visual-in {
+  from {
+    opacity: 0;
+    transform: translateX(32px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mrn-welcome-brand,
+  .mrn-welcome-logo,
+  .mrn-welcome-greeting,
+  .mrn-welcome-title,
+  .mrn-welcome-subtitle,
+  .mrn-welcome-divider,
+  .mrn-welcome-enter,
+  .mrn-welcome-orb,
+  html[data-mrn-opening="true"] .mrn-home-copy,
+  html[data-mrn-opening="true"] .mrn-home-visual {
+    animation: none !important;
+  }
+}

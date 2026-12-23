@@ -17,6 +17,8 @@
   "footer": {
     "explore": "Explore",
     "more": "More",
+    "visitors": "Site visits",
+    "visitorsUnavailable": "Unavailable",
     "admin": "Admin login"
   },
   "common": {

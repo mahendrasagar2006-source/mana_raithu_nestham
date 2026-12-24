@@ -43,9 +43,7 @@ export function VisitorCount({
     async function loadCount() {
       try {
         await registerVisit();
-      } catch (error) {
-        console.error("Could not register this site visit:", error);
-      }
+      } catch {}
 
       try {
         const response = await fetch("/api/visits", { cache: "no-store" });
@@ -66,9 +64,7 @@ export function VisitorCount({
         }
 
         if (active) setCount(result.count);
-      } catch (error) {
-        console.error("Could not load the site visit count:", error);
-      }
+      } catch {}
     }
 
     void loadCount();

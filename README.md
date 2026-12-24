@@ -82,6 +82,7 @@ client components.
    ```bash
    supabase/migrations/20261108090000_initial_schema.sql
    supabase/migrations/20261108090100_security_policies.sql
+   supabase/migrations/20261223000000_site_visit_counter.sql
    ```
 
 3. Create an auth user for each admin team member. A confirmed email and

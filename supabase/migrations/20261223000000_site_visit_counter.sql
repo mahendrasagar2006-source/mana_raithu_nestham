@@ -3,6 +3,10 @@ create table if not exists public.site_statistics (
   visit_count bigint not null default 0 check (visit_count >= 0)
 );
 
+insert into public.site_statistics (id, visit_count)
+values (true, 0)
+on conflict (id) do nothing;
+
 alter table public.site_statistics enable row level security;
 revoke all on public.site_statistics from anon, authenticated;
 

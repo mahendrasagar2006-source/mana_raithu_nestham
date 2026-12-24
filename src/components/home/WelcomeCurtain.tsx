@@ -87,10 +87,22 @@ export function WelcomeCurtain() {
       aria-modal="true"
       aria-label="Welcome to Mana Raithu Nestham"
     >
+      <div className="mrn-welcome-frame pointer-events-none absolute inset-3 z-20 sm:inset-5" aria-hidden="true">
+        <span />
+        <span />
+        <span />
+        <span />
+      </div>
+
       <div className="mrn-welcome-glow pointer-events-none absolute inset-0" aria-hidden="true">
         <span className="mrn-welcome-orb mrn-welcome-orb-one" />
         <span className="mrn-welcome-orb mrn-welcome-orb-two" />
         <span className="mrn-welcome-orb mrn-welcome-orb-three" />
+        <span className="mrn-welcome-seed mrn-welcome-seed-one" />
+        <span className="mrn-welcome-seed mrn-welcome-seed-two" />
+        <span className="mrn-welcome-seed mrn-welcome-seed-three" />
+        <span className="mrn-welcome-seed mrn-welcome-seed-four" />
+        <span className="mrn-welcome-seed mrn-welcome-seed-five" />
       </div>
 
       {/* The curtain parts vertically from the center to reveal the homepage. */}

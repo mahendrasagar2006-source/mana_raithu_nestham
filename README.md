@@ -68,10 +68,15 @@ No backend is needed just to explore the UI.
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | client      | Supabase anonymous key (RLS enforced)    |
 | `SUPABASE_SERVICE_ROLE_KEY`     | server only | SQL setup and n8n ingestion              |
 | `DATA_GOV_IN_API_KEY`           | server only | Daily AGMARKNET mandi prices             |
+| `NEWSDATA_API_KEY`              | server only | Live agricultural news feed              |
 | `NEXT_PUBLIC_SITE_URL`          | client      | Public site URL for metadata and links   |
 
 Never prefix the service role key with `NEXT_PUBLIC_` and never import it into
 client components.
+
+Add a NewsData.io API key to `NEWSDATA_API_KEY` in `.env.local` and in the
+production deployment environment to enable the live news feed. Without it, the
+news page uses the existing configured articles. The feed refreshes hourly.
 
 ## Supabase setup
 
@@ -133,20 +138,24 @@ English-only and is excluded from search engines.
 If Supabase is not configured, `/admin/login` explains the setup steps instead
 of showing the form.
 
-## News automation with n8n
+## Daily news updates with n8n
 
-Import `n8n/workflows/agricultural_news.json` into n8n and follow the sticky
-note inside the workflow:
+Import `n8n/workflows/agricultural_news.json` into n8n. The workflow reads its
+RSS feed once a day and sends new articles to Supabase through its REST API.
+Configure these variables on the n8n host, then activate the workflow:
 
-1. Enable the RSS node and set a trusted agriculture news feed.
-2. Configure `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, and optionally
-   `NEWS_SOURCE_NAME` / `NEWS_REGION` on the n8n host.
-3. The workflow inserts every article as `approval_status = 'pending'` and
-   `status = 'draft'`. Items without a title or a valid `http(s)` link are
-   skipped, duplicates are ignored by canonical URL, and HTML is stripped from
-   summaries.
-4. The community team reviews pending articles in the admin dashboard before
-   they appear on the site.
+- `SUPABASE_URL`
+- `SUPABASE_SERVICE_ROLE_KEY`
+- `NEWS_SOURCE_NAME` (optional)
+- `NEWS_REGION` (optional: `telangana`, `andhra-pradesh`, `national`,
+  `international`)
+
+The workflow inserts new articles as `approval_status = 'pending'` and
+`status = 'draft'`. Items without a title or a valid `http(s)` link are
+skipped, duplicates are ignored by canonical URL, and HTML is stripped from
+summaries. Review and approve pending articles in the admin dashboard before
+they appear on the site. Once live Supabase news is available, the site shows
+those articles instead of the local sample news.
 
 ## Mandi prices
 

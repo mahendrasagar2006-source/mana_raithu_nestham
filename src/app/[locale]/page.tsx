@@ -435,7 +435,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
         <Container className="relative pb-10 pt-10 sm:pb-14 sm:pt-14 lg:pb-16 lg:pt-16">
           <div className="grid items-center gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14">
-            <div className="mrn-home-copy">
+            <div>
               <h1 className="max-w-2xl text-balance font-display text-[2.6rem] font-medium leading-[1.12] tracking-tight text-forest-dark sm:text-6xl sm:leading-[1.06] lg:text-[4.15rem]">
                 {dict.home.title}
               </h1>
@@ -473,7 +473,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               </p>
             </div>
 
-            <div className="mrn-home-visual relative">
+            <div className="relative">
               <div
                 aria-hidden
                 className="absolute -right-4 -top-4 hidden size-28 rounded-[1.75rem] border border-gold/30 bg-gold-soft/70 sm:block"

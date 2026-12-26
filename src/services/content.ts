@@ -205,9 +205,7 @@ export async function getNews(): Promise<NewsItem[]> {
     status: row.status,
   }));
 
-  const databaseIds = new Set(databaseNews.map((item) => item.id));
-  const fallbackNews = news.filter((item) => !databaseIds.has(item.id));
-  return [...databaseNews, ...fallbackNews];
+  return databaseNews.length > 0 ? databaseNews : news;
 }
 
 export async function getSchemes(): Promise<SchemeItem[]> {

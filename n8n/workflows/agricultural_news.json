@@ -3,7 +3,7 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## Agricultural news ingestion\n\n1. Enable the `Read RSS feed` node and replace the URL with a trusted agriculture news feed.\n2. Set these environment variables on the n8n host:\n   - `SUPABASE_URL`\n   - `SUPABASE_SERVICE_ROLE_KEY`\n   - `NEWS_SOURCE_NAME` (optional)\n   - `NEWS_REGION` (optional: `telangana`, `andhra-pradesh`, `national`, `international`)\n3. Rows are inserted with `approval_status = pending` and `status = draft`.\n4. Review and approve them in the admin dashboard before they appear on the site.",
+        "content": "## Daily agricultural news ingestion\n\n1. Replace the RSS URL with a trusted agriculture news feed if needed.\n2. Set these environment variables on the n8n host:\n   - `SUPABASE_URL`\n   - `SUPABASE_SERVICE_ROLE_KEY`\n   - `NEWS_SOURCE_NAME` (optional)\n   - `NEWS_REGION` (optional: `telangana`, `andhra-pradesh`, `national`, `international`)\n3. Activate this workflow in n8n after configuring the environment variables. It fetches the feed once a day and inserts new rows with `approval_status = pending` and `status = draft` through the Supabase REST API.\n4. Review and approve articles in the admin dashboard before they appear on the site.",
         "height": 320,
         "width": 460,
         "color": 4
@@ -19,14 +19,14 @@
         "rule": {
           "interval": [
             {
-              "field": "hours",
-              "hoursInterval": 6
+              "field": "days",
+              "daysInterval": 1
             }
           ]
         }
       },
       "id": "b1a1f1e0-0000-4000-8000-000000000002",
-      "name": "Every 6 hours",
+      "name": "Every day",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
       "position": [0, 0]
@@ -91,7 +91,7 @@
     }
   ],
   "connections": {
-    "Every 6 hours": {
+    "Every day": {
       "main": [
         [
           {
